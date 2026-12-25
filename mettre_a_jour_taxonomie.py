@@ -14,6 +14,9 @@ Usage:
 
 Ensuite, mettre à jour `fichiers: taxonomie:` dans config.yaml et relancer
 generer_tout.py.
+
+Avec la base ebird-db (config.yaml, voir donnees.py), ce script ne sert plus :
+`ebird-db taxonomie` archive la taxonomie de chaque année.
 """
 
 import csv

@@ -2,7 +2,8 @@
 """
 Vérificateur de médias eBird / Macaulay Library
 Vérifie si les fichiers sont des images (existent en 480) ou des sons
-Maintient un cache CSV avec possibilité d'exclusions manuelles
+Garde le résultat dans la base ebird-db (voir donnees.py), avec possibilité
+d'exclusions manuelles
 """
 
 import csv
@@ -12,12 +13,14 @@ from pathlib import Path
 from urllib.request import urlopen, Request
 from urllib.error import HTTPError, URLError
 
+import donnees
+
 
 # ============================================================================
 # CONFIGURATION
 # ============================================================================
 
-CACHE_FILE = "media_cache.csv"
+CACHE_FILE = donnees.BASE  # ou un fichier CSV
 REQUEST_TIMEOUT = 10  # secondes
 DELAY_BETWEEN_REQUESTS = 0.2  # secondes (pour ne pas surcharger le serveur)
 
@@ -69,10 +72,13 @@ def verifier_image_existe(ml_catalog_number: str) -> bool:
 
 def charger_cache(fichier_cache: str = CACHE_FILE) -> dict:
     """
-    Charge le cache depuis le fichier CSV
+    Charge le cache depuis la base ou le fichier CSV
     Format: ml_number,status,raison
     status: 'image', 'son', 'exclu_manuel'
     """
+    if fichier_cache == donnees.BASE:
+        return donnees.base().medias()
+
     cache = {}
     
     if not os.path.exists(fichier_cache):
@@ -97,8 +103,12 @@ def charger_cache(fichier_cache: str = CACHE_FILE) -> dict:
 
 def sauvegarder_cache(cache: dict, fichier_cache: str = CACHE_FILE):
     """
-    Sauvegarde le cache dans le fichier CSV
+    Sauvegarde le cache dans la base ou le fichier CSV
     """
+    if fichier_cache == donnees.BASE:
+        donnees.base().noter_medias(cache)
+        return
+
     try:
         with open(fichier_cache, 'w', newline='', encoding='utf-8') as f:
             fieldnames = ['ml_number', 'status', 'raison', 'date_verification']
@@ -155,6 +165,9 @@ def retirer_exclusion(ml_numbers: list, fichier_cache: str = CACHE_FILE):
             del cache[ml_number]
             print(f"  ✓ Retiré du cache: {ml_number}")
     
+    if fichier_cache == donnees.BASE:
+        donnees.base().oublier_medias([str(ml).strip() for ml in ml_numbers])
+        return
     sauvegarder_cache(cache, fichier_cache)
 
 

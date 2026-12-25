@@ -18,13 +18,15 @@ from datetime import datetime
 from urllib.request import urlopen, Request
 from jinja2 import Environment, FileSystemLoader
 
+import donnees
+
 
 # ============================================================================
 # CONFIGURATION
 # ============================================================================
 
-CACHE_FILE = "media_cache.csv"
-TAXONOMY_FILE = "eBird_taxonomy_v2026.csv"
+CACHE_FILE = donnees.BASE
+TAXONOMY_FILE = donnees.BASE
 TRADUCTIONS_FILE = "traductions_lieux.csv"
 SOUNDS_COMPILATION_FILE = "sons_par_espece.json"
 SOUNDS_ASSETS_DIR = "sons_sonogrammes"
@@ -142,7 +144,9 @@ def est_taxon_non_identifiable(sci_name: str, common_name: str = '') -> bool:
         ' sp$',           # fin en "sp"
         ' x ',            # hybrid: "Mallard x Black Duck"
         '/',              # slash: "Herring/Iceland Gull"
-        'hybrid',         # hybrid
+        'hybrid)',        # hybrid: "Mallard x Black Duck (hybrid)"
+        'hybride ',       # "Hybride Canard colvert x C. noir" ("hybrid" seul écartait
+                          # Chlidonias hybrida et Chloephaga hybrida, de vraies espèces)
         ' or ',           # "X or Y"
         'undescribed',    # forme non décrite
         '(domestic',      # domestic form
@@ -425,59 +429,57 @@ class EBirdTaxonomy:
     
     def _load_taxonomy(self):
         """Charge la taxonomie depuis le CSV"""
-        if not os.path.exists(self.taxonomy_file):
+        if not donnees.existe(self.taxonomy_file):
             print(f"⚠ Fichier taxonomie non trouvé: {self.taxonomy_file}")
             return
         
         print(f"📚 Chargement taxonomie: {self.taxonomy_file}...")
         
         try:
-            with open(self.taxonomy_file, 'r', encoding='utf-8-sig') as f:
-                reader = csv.DictReader(f)
-                for row in reader:
-                    category = row.get('CATEGORY', '')
-                    # Charger les espèces et sous-espèces identifiables
-                    if category not in ('species', 'issf'):
-                        continue
+            for row in donnees.lignes_taxonomie(self.taxonomy_file):
+                category = row.get('CATEGORY', '')
+                # Charger les espèces et sous-espèces identifiables
+                if category not in ('species', 'issf'):
+                    continue
+                
+                sci_name = row.get('SCI_NAME', '').strip()
+                family_raw = row.get('FAMILY', '').strip()
+                family_code = self._extract_family_code(family_raw)
+                taxon_order = int(row.get('TAXON_ORDER', 0) or 0)
+                
+                if sci_name:
+                    # Pour les sous-espèces, normaliser le nom pour le lookup
+                    sci_name_normalized = normaliser_nom_scientifique(sci_name)
                     
-                    sci_name = row.get('SCI_NAME', '').strip()
-                    family_raw = row.get('FAMILY', '').strip()
-                    family_code = self._extract_family_code(family_raw)
-                    taxon_order = int(row.get('TAXON_ORDER', 0) or 0)
+                    # Stocker avec le nom original
+                    self.species[sci_name] = {
+                        'taxon_order': taxon_order,
+                        'common_name_en': normaliser_nom_commun(row.get('PRIMARY_COM_NAME', '')),
+                        'sci_name': sci_name,
+                        'sci_name_normalized': sci_name_normalized,
+                        'order': row.get('ORDER', ''),
+                        'family': family_code,
+                        'family_full': family_raw,
+                        'species_code': row.get('SPECIES_CODE', ''),
+                        'category': category
+                    }
                     
-                    if sci_name:
-                        # Pour les sous-espèces, normaliser le nom pour le lookup
-                        sci_name_normalized = normaliser_nom_scientifique(sci_name)
+                    # Stocker aussi avec le nom normalisé (si différent et pas déjà présent)
+                    if sci_name_normalized != sci_name and sci_name_normalized not in self.species:
+                        self.species[sci_name_normalized] = self.species[sci_name]
+                    
+                    # Indexer par famille (seulement pour les espèces, pas les sous-espèces)
+                    if category == 'species':
+                        if family_code not in self.families:
+                            self.families[family_code] = []
+                            self.family_names[family_code] = family_raw
+                            self.family_order[family_code] = taxon_order
+                        self.families[family_code].append(sci_name)
                         
-                        # Stocker avec le nom original
-                        self.species[sci_name] = {
-                            'taxon_order': taxon_order,
-                            'common_name_en': normaliser_nom_commun(row.get('PRIMARY_COM_NAME', '')),
-                            'sci_name': sci_name,
-                            'sci_name_normalized': sci_name_normalized,
-                            'order': row.get('ORDER', ''),
-                            'family': family_code,
-                            'family_full': family_raw,
-                            'species_code': row.get('SPECIES_CODE', ''),
-                            'category': category
-                        }
-                        
-                        # Stocker aussi avec le nom normalisé (si différent et pas déjà présent)
-                        if sci_name_normalized != sci_name and sci_name_normalized not in self.species:
-                            self.species[sci_name_normalized] = self.species[sci_name]
-                        
-                        # Indexer par famille (seulement pour les espèces, pas les sous-espèces)
-                        if category == 'species':
-                            if family_code not in self.families:
-                                self.families[family_code] = []
-                                self.family_names[family_code] = family_raw
-                                self.family_order[family_code] = taxon_order
-                            self.families[family_code].append(sci_name)
-                            
-                            # Garder l'ordre le plus petit pour la famille
-                            if taxon_order < self.family_order[family_code]:
-                                self.family_order[family_code] = taxon_order
-            
+                        # Garder l'ordre le plus petit pour la famille
+                        if taxon_order < self.family_order[family_code]:
+                            self.family_order[family_code] = taxon_order
+        
             num_species = sum(1 for v in self.species.values() if v.get('category') == 'species')
             print(f"   ✓ {num_species} espèces, {len(self.families)} familles")
             
@@ -567,7 +569,10 @@ def verifier_type_media(ml_catalog_number: str) -> str:
 
 
 def charger_cache(fichier_cache: str = CACHE_FILE) -> dict:
-    """Charge le cache depuis le fichier CSV"""
+    """Charge le type des médias, de la base ou d'un fichier CSV"""
+    if fichier_cache == donnees.BASE:
+        return donnees.base().medias()
+
     cache = {}
     
     if not os.path.exists(fichier_cache):
@@ -591,7 +596,12 @@ def charger_cache(fichier_cache: str = CACHE_FILE) -> dict:
 
 
 def sauvegarder_cache(cache: dict, fichier_cache: str = CACHE_FILE):
-    """Sauvegarde le cache dans le fichier CSV"""
+    """Garde le type des médias, dans la base ou un fichier CSV"""
+    if fichier_cache == donnees.BASE:
+        donnees.base().noter_medias(cache)
+        print("✓ Types des médias gardés dans ebird-db")
+        return
+
     try:
         with open(fichier_cache, 'w', newline='', encoding='utf-8') as f:
             fieldnames = ['ml_number', 'status', 'raison', 'date_verification']
@@ -735,21 +745,19 @@ class EBirdGalleryGenerator:
         """Charge les données du fichier CSV eBird"""
         print(f"📂 Chargement de {self.csv_file}...")
 
-        with open(self.csv_file, 'r', encoding='utf-8') as f:
-            reader = csv.DictReader(f)
-            for row in reader:
-                ml_numbers = row.get('ML Catalog Numbers') or ''
-                ml_numbers = ml_numbers.strip()
-                if ml_numbers:
-                    # Nettoyer les noms dès la lecture, une fois pour toutes : enlever tout
-                    # segment entre parenthèses du nom commun et entre crochets/parenthèses
-                    # du nom scientifique, ex. "Cormoran impérial (groupe atriceps)" ->
-                    # "Cormoran impérial". Tout le reste du code lit ensuite des noms déjà propres.
-                    if row.get('Common Name'):
-                        row['Common Name'] = normaliser_nom_commun(row['Common Name'])
-                    if row.get('Scientific Name'):
-                        row['Scientific Name'] = normaliser_nom_scientifique(row['Scientific Name'])
-                    self.observations.append(row)
+        for row in donnees.lignes(self.csv_file, avec_medias=True):
+            ml_numbers = row.get('ML Catalog Numbers') or ''
+            ml_numbers = ml_numbers.strip()
+            if ml_numbers:
+                # Nettoyer les noms dès la lecture, une fois pour toutes : enlever tout
+                # segment entre parenthèses du nom commun et entre crochets/parenthèses
+                # du nom scientifique, ex. "Cormoran impérial (groupe atriceps)" ->
+                # "Cormoran impérial". Tout le reste du code lit ensuite des noms déjà propres.
+                if row.get('Common Name'):
+                    row['Common Name'] = normaliser_nom_commun(row['Common Name'])
+                if row.get('Scientific Name'):
+                    row['Scientific Name'] = normaliser_nom_scientifique(row['Scientific Name'])
+                self.observations.append(row)
 
         print(f"   ✓ {len(self.observations)} observations avec médias")
     
@@ -1705,16 +1713,14 @@ def verifier_tous_les_medias(csv_file: str, cache_file: str = CACHE_FILE,
     print("=" * 60)
 
     all_ml_numbers = []
-    with open(csv_file, 'r', encoding='utf-8') as f:
-        reader = csv.DictReader(f)
-        for row in reader:
-            ml_string = row.get('ML Catalog Numbers') or ''
-            ml_string = ml_string.strip()
-            if ml_string:
-                for ml in ml_string.replace(',', ' ').split():
-                    ml = ml.strip()
-                    if ml:
-                        all_ml_numbers.append(ml)
+    for row in donnees.lignes(csv_file, avec_medias=True):
+        ml_string = row.get('ML Catalog Numbers') or ''
+        ml_string = ml_string.strip()
+        if ml_string:
+            for ml in ml_string.replace(',', ' ').split():
+                ml = ml.strip()
+                if ml:
+                    all_ml_numbers.append(ml)
 
     all_ml_numbers = list(set(all_ml_numbers))
     print(f"\nTotal de médias uniques: {len(all_ml_numbers)}")
@@ -1824,7 +1830,7 @@ if __name__ == "__main__":
     
     if len(sys.argv) > 1:
         cmd = sys.argv[1].lower()
-        csv_file = sys.argv[2] if len(sys.argv) > 2 else "MyEBirdData.csv"
+        csv_file = sys.argv[2] if len(sys.argv) > 2 else donnees.BASE
         
         if cmd == "verifier":
             verifier_tous_les_medias(csv_file)

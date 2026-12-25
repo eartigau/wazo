@@ -3,8 +3,8 @@
 Serveur local pour l'interface de curation des photos.
 
 Lance un serveur HTTP qui sert admin_photos.html et expose une API
-pour lire/écrire photo_curation.csv directement, sans passer par un
-téléchargement manuel.
+pour lire/écrire la curation directement (dans la base ebird-db, ou dans un
+fichier CSV avec --curation), sans passer par un téléchargement manuel.
 
 Usage:
     python serve_admin_photos.py [--port 8766] [--curation photo_curation.csv]
@@ -19,6 +19,8 @@ from http import HTTPStatus
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any
+
+import donnees
 
 
 VALID_STATUSES = {"best", "include", "reject"}
@@ -86,6 +88,8 @@ class AdminPhotosHandler(SimpleHTTPRequestHandler):
     # ------------------------------------------------------------------
 
     def _read_curation_csv(self) -> dict[str, str]:
+        if str(self.curation_path) == donnees.BASE:
+            return donnees.base().curation()
         if not self.curation_path.exists():
             return {}
         result: dict[str, str] = {}
@@ -102,6 +106,9 @@ class AdminPhotosHandler(SimpleHTTPRequestHandler):
         return result
 
     def _write_curation_csv(self, curation: dict[str, str]) -> None:
+        if str(self.curation_path) == donnees.BASE:
+            donnees.base().noter_curation(curation)
+            return
         with self.curation_path.open("w", newline="", encoding="utf-8") as fh:
             writer = csv.DictWriter(fh, fieldnames=["ml_number", "status"])
             writer.writeheader()
@@ -139,8 +146,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--curation",
         type=Path,
-        default=Path("photo_curation.csv"),
-        help="Fichier CSV de curation (relatif à --root par défaut).",
+        default=Path(donnees.BASE),
+        help="Fichier CSV de curation, relatif à --root (défaut : la base ebird-db).",
     )
     return parser.parse_args()
 
@@ -148,7 +155,9 @@ def parse_args() -> argparse.Namespace:
 def main() -> None:
     args = parse_args()
     root = args.root.resolve()
-    curation_path = args.curation if args.curation.is_absolute() else root / args.curation
+    curation_path = args.curation
+    if str(curation_path) != donnees.BASE and not curation_path.is_absolute():
+        curation_path = root / curation_path
 
     handler = partial(AdminPhotosHandler, directory=str(root), curation_path=curation_path)
     with ThreadingHTTPServer((args.host, args.port), handler) as server:

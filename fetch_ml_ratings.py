@@ -13,8 +13,9 @@ Comment obtenir le cookie :
     5. Dans les Request Headers, copiez la valeur complète de "Cookie"
     6. Passez-la avec --cookie "..."
 
-Le script lit les ML catalog numbers depuis MyEBirdData.csv et
-enregistre les ratings dans ml_ratings.csv
+Le script lit les ML catalog numbers dans la base ebird-db (voir donnees.py)
+et y garde les ratings ; --ebird-csv et --output prennent des fichiers CSV à
+la place.
 """
 
 import csv
@@ -25,12 +26,14 @@ from pathlib import Path
 from urllib.request import urlopen, Request
 from urllib.error import HTTPError, URLError
 
+import donnees
+
 # ============================================================================
 # CONFIG
 # ============================================================================
 
-EBIRD_CSV = "MyEBirdData.csv"
-OUTPUT_FILE = "ml_ratings.csv"
+EBIRD_CSV = donnees.BASE
+OUTPUT_FILE = donnees.BASE
 API_URL = "https://media.ebird.org/api/v2/asset/{ml_id}"
 REQUEST_TIMEOUT = 10
 DELAY = 0.3  # secondes entre requêtes
@@ -41,23 +44,22 @@ DELAY = 0.3  # secondes entre requêtes
 # ============================================================================
 
 def charger_ml_ids(csv_file: str) -> list[str]:
-    """Lit tous les ML catalog numbers depuis MyEBirdData.csv"""
+    """Lit tous les ML catalog numbers de l'export eBird"""
     ml_ids = []
-    with open(csv_file, newline='', encoding='utf-8') as f:
-        reader = csv.DictReader(f)
-        for row in reader:
-            ml = row.get('ML Catalog Numbers', '').strip()
-            if ml and not ml.startswith('--'):
-                # Peut contenir plusieurs IDs séparés par des espaces
-                for m in ml.split():
-                    m = m.strip().rstrip(',')
-                    if m.isdigit():
-                        ml_ids.append(m)
+    for row in donnees.lignes(csv_file, avec_medias=True):
+        # Peut contenir plusieurs IDs séparés par des espaces
+        for m in (row.get('ML Catalog Numbers') or '').split():
+            m = m.strip().rstrip(',')
+            if m.isdigit():
+                ml_ids.append(m)
     return list(dict.fromkeys(ml_ids))  # dédoublonner en gardant l'ordre
 
 
 def charger_ratings_existants(output_file: str) -> dict:
     """Charge les ratings déjà récupérés pour ne pas re-fetcher"""
+    if output_file == donnees.BASE:
+        return {ml: {'ml_id': ml, 'rating': note, 'rating_count': nombre}
+                for ml, (note, nombre) in donnees.base().notes().items()}
     ratings = {}
     if not Path(output_file).exists():
         return ratings
@@ -110,7 +112,12 @@ def fetch_rating(ml_id: str, cookie: str) -> dict | None:
 
 
 def sauvegarder(output_file: str, ratings: dict):
-    """Sauvegarde tous les ratings dans le CSV"""
+    """Sauvegarde tous les ratings dans la base ou le CSV"""
+    if output_file == donnees.BASE:
+        donnees.base().noter_notes({ml: (float(r.get('rating') or 0) or None,
+                                         int(r.get('rating_count') or 0))
+                                    for ml, r in ratings.items()})
+        return
     fields = ['ml_id', 'rating', 'rating_count', 'common_name',
               'scientific_name', 'date', 'location', 'media_type']
     with open(output_file, 'w', newline='', encoding='utf-8') as f:
@@ -131,9 +138,9 @@ def main():
     parser.add_argument('--limit', type=int, default=0,
                         help='Limiter au N premiers IDs (0 = tous)')
     parser.add_argument('--ebird-csv', default=EBIRD_CSV,
-                        help=f'Fichier eBird CSV (défaut: {EBIRD_CSV})')
+                        help=f'Export eBird (défaut: la base {EBIRD_CSV})')
     parser.add_argument('--output', default=OUTPUT_FILE,
-                        help=f'Fichier de sortie (défaut: {OUTPUT_FILE})')
+                        help=f'Où garder les ratings (défaut: la base {OUTPUT_FILE})')
     args = parser.parse_args()
 
     print(f"\n📂 Lecture des ML IDs depuis {args.ebird_csv}...")

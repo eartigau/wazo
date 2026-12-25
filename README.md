@@ -21,25 +21,31 @@ Générateur de galeries photos bilingues (français/anglais) à partir de vos d
 pip install jinja2 pyyaml
 ```
 
-### Fichiers requis
+### Données
 
-1. **MyEBirdData.csv** - Vos données eBird
-   - Télécharger depuis: https://ebird.org/downloadMyData
-   
-2. **eBird_taxonomy_v2026.csv** - Taxonomie officielle
-   - Télécharger depuis: https://ebird.org/science/use-ebird-data/the-ebird-taxonomy
-   - Ou, plus simple : `python mettre_a_jour_taxonomie.py` (API eBird, version la plus récente)
-   - Mettre à jour chaque automne, dès que l'export eBird utilise la nouvelle nomenclature :
-     sinon les espèces renommées (splits, changements de genre) tombent dans « Autres »
+L'export eBird, la taxonomie, le type des médias (photo ou son) et la curation
+sont dans la base privée `ebird-db`, commune avec patchnames ; ce dépôt est
+public et n'en contient rien (`donnees.py` fait le lien) :
 
-3. **config.yaml** - Configuration (inclus, à personnaliser)
+```bash
+pip install --no-deps -e ~/Projets/Oiseaux/ebird-db
+ebird-db etat        # l'export est-il à jour ?
+ebird-db maj         # prendre un export plus récent
+ebird-db taxonomie   # la nomenclature de l'année (fait aussi par maj)
+```
+
+Sans cette base, `config.yaml` accepte aussi des chemins de fichiers :
+`MyEBirdData.csv` (https://ebird.org/downloadMyData), la taxonomie officielle
+(`python mettre_a_jour_taxonomie.py`), `photo_curation.csv` et `media_cache.csv`.
+
+`config.yaml` (inclus) contient tout le reste de la configuration.
 
 ## Utilisation
 
 ### Première utilisation
 
 ```bash
-# 1. Vérifier les médias (crée le cache)
+# 1. Vérifier les nouveaux médias (photo ou son)
 python generer_tout.py verifier
 
 # 2. Générer toutes les galeries
@@ -57,16 +63,18 @@ La page `admin_photos.html` permet de gérer vos photos :
    - ✓ **Inclus** : Photo normale (défaut)
    - ✗ **Rejeté** : Photo exclue des galeries
 4. Cliquez sur "Télécharger photo_curation.csv"
-5. Placez le fichier dans le dossier du projet
-6. Régénérez les galeries : `python generer_tout.py`
+5. Régénérez les galeries : `python generer_tout.py` prend le fichier dans
+   `~/Downloads` et le garde dans la base
 
 **Note** : Les photos "best" apparaissent automatiquement dans la galerie "Meilleures photos" (triées par ordre taxonomique) et servent de frontispice pour les voyages et les familles.
 
 ### Mises à jour
 
 ```bash
-# Régénérer après mise à jour des données
-python generer_tout.py
+ebird-db maj                       # un export plus récent, s'il y en a un
+python generer_tout.py verifier    # photo ou son, pour les nouveaux médias
+python generer_tout.py             # tout régénérer
+python generer_tout.py lifelist    # seulement la lifelist
 ```
 
 ## Configuration
@@ -76,9 +84,10 @@ Tous les paramètres sont dans `config.yaml`:
 ```yaml
 # Fichiers source
 fichiers:
-  donnees_ebird: "MyEBirdData.csv"
-  taxonomie: "eBird_taxonomy_v2026.csv"
-  curation: "photo_curation.csv"
+  donnees_ebird: "ebird-db"
+  taxonomie: "ebird-db"
+  cache_medias: "ebird-db"
+  curation: "ebird-db"
 
 # Site web
 site:
@@ -107,6 +116,7 @@ voyages:
 - `familles_index_fr.html` / `familles_index_en.html` - Index des familles
 - `voyage_*_fr.html` / `voyage_*_en.html` - Galeries par voyage
 - `gallery_*_fr.html` / `gallery_*_en.html` - Galeries par famille
+- `lifelist_fr.html` / `lifelist_en.html` - Toutes les observations sur une carte (non liée dans le menu)
 - `admin_photos.html` - Page admin (non liée dans le menu)
 
 ## Structure des fichiers
@@ -115,17 +125,16 @@ voyages:
 ├── config.yaml              # Configuration centralisée
 ├── generer_tout.py          # Script principal
 ├── generate_gallery.py      # Moteur de génération
+├── generate_lifelist.py     # Page lifelist
+├── donnees.py               # Lecture de la base ebird-db
 ├── gallery.css              # Styles (thème nature)
 ├── gallery_template.html    # Template galeries
 ├── species_list_template.html
 ├── voyages_index_template.html
 ├── familles_index_template.html
 ├── admin_template.html      # Template page admin
-├── traductions_lieux.csv    # Traductions pays/régions
-├── MyEBirdData.csv          # Vos données (à ajouter)
-├── eBird_taxonomy_v2026.csv # Taxonomie (à ajouter)
-├── media_cache.csv          # Cache médias (généré)
-└── photo_curation.csv       # Curation (généré via admin)
+├── lifelist_template.html
+└── traductions_lieux.csv    # Traductions pays/régions
 ```
 
 ## Cartes (clé CARTO)

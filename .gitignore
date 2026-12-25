@@ -5,3 +5,8 @@ carto-key.js
 
 __pycache__/
 .DS_Store
+
+# Données eBird : dans le dépôt privé ebird-db, jamais ici (ce dépôt est public)
+MyEBirdData*.csv
+photo_curation.csv
+media_cache.csv

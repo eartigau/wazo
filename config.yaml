@@ -10,22 +10,23 @@
 # FICHIERS SOURCE
 # ------------------------------------------------------------------------------
 fichiers:
-  # Données eBird exportées (télécharger depuis https://ebird.org/downloadMyData)
-  donnees_ebird: "wazo_codes/MyEBirdData.csv"
+  # "ebird-db" : la base privée commune avec patchnames (voir donnees.py et
+  # `ebird-db --help`). Un chemin de fichier CSV marche encore à la place.
+  # Ces données ne vont jamais dans ce dépôt, qui est public.
+  donnees_ebird: "ebird-db"
   
-  # Taxonomie eBird (télécharger depuis https://ebird.org/science/use-ebird-data/the-ebird-taxonomy)
-  # Mettre à jour chaque automne avec: python mettre_a_jour_taxonomie.py
-  taxonomie: "wazo_codes/eBird_taxonomy_v2026.csv"
+  # Taxonomie eBird (chaque automne : `ebird-db taxonomie`)
+  taxonomie: "ebird-db"
   
-  # Cache des vérifications de médias (généré automatiquement)
-  cache_medias: "wazo_codes/media_cache.csv"
+  # Type des médias, photo ou son (`python generer_tout.py verifier`)
+  cache_medias: "ebird-db"
   
   # Traductions des noms de lieux
   traductions_lieux: "traductions_lieux.csv"
   
   # Curation des photos (généré via la page admin)
   # Contient les statuts: best, include, reject
-  curation: "photo_curation.csv"
+  curation: "ebird-db"
 
 
 # ------------------------------------------------------------------------------
@@ -60,6 +61,16 @@ generation:
   
   # Limite de photos pour les galeries par famille
   limite_photos_famille: 500
+
+
+# ------------------------------------------------------------------------------
+# LIFELIST
+# ------------------------------------------------------------------------------
+# Page montrant toutes les observations sur une carte interactive. Les listes à
+# ne pas compter sont dans la base : `ebird-db exclure S123 "raison"`.
+# ------------------------------------------------------------------------------
+lifelist:
+  activer: true
 
 
 # ------------------------------------------------------------------------------

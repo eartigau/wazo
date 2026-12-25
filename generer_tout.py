@@ -30,6 +30,7 @@ try:
 except ImportError:
     openpyxl = None  # Optional - only for threatened species
 
+import donnees
 from generate_gallery import (
     EBirdGalleryGenerator,
     verifier_tous_les_medias,
@@ -42,6 +43,7 @@ from generate_gallery import (
     normaliser_nom_commun,
     normaliser_nom_scientifique
 )
+from generate_lifelist import LifelistGenerator
 
 
 # ============================================================================
@@ -408,8 +410,14 @@ def obtenir_frontispice(photos: list, curation: dict = None) -> str:
 def verifier_curation_downloads(curation_file: str):
     """
     Vérifie si le fichier de curation existe dans ~/Downloads et le copie
-    dans le répertoire courant si c'est le cas.
+    dans le répertoire courant (ou dans la base ebird-db) si c'est le cas.
     """
+    if curation_file == donnees.BASE:
+        pris = donnees.base().curation_telechargee()
+        if pris:
+            print(f"📥 Curation mise à jour depuis ~/Downloads/{pris[0].name} ({pris[1]} changements)")
+        return bool(pris)
+
     import shutil
     
     # Chemin vers ~/Downloads/photo_curation.csv
@@ -451,11 +459,11 @@ def generer_toutes_galeries():
     
     # Extraire les chemins des fichiers
     fichiers = config.get('fichiers', {})
-    CSV_FILE = fichiers.get('donnees_ebird', 'MyEBirdData.csv')
-    TAXONOMY_FILE = fichiers.get('taxonomie', 'eBird_taxonomy_v2026.csv')
-    MEDIA_CACHE = fichiers.get('cache_medias', 'media_cache.csv')
+    CSV_FILE = fichiers.get('donnees_ebird', donnees.BASE)
+    TAXONOMY_FILE = fichiers.get('taxonomie', donnees.BASE)
+    MEDIA_CACHE = fichiers.get('cache_medias', donnees.BASE)
     TRADUCTIONS_FILE = fichiers.get('traductions_lieux', 'traductions_lieux.csv')
-    CURATION_FILE = fichiers.get('curation', 'photo_curation.csv')
+    CURATION_FILE = fichiers.get('curation', donnees.BASE)
     
     # Vérifier si un nouveau fichier de curation est dans Downloads
     verifier_curation_downloads(CURATION_FILE)
@@ -479,12 +487,12 @@ def generer_toutes_galeries():
     SPECIES_LIST_TEMPLATE = 'species_list_template.html'
     
     # Vérifier les fichiers
-    if not Path(CSV_FILE).exists():
+    if not donnees.existe(CSV_FILE):
         print(f"\n❌ Fichier non trouvé: {CSV_FILE}")
         print("   Téléchargez depuis: https://ebird.org/downloadMyData")
         sys.exit(1)
     
-    if not Path(TAXONOMY_FILE).exists():
+    if not donnees.existe(TAXONOMY_FILE):
         print(f"\n❌ Fichier taxonomie non trouvé: {TAXONOMY_FILE}")
         print("   Téléchargez depuis: https://ebird.org/science/use-ebird-data/the-ebird-taxonomy")
         sys.exit(1)
@@ -1158,6 +1166,13 @@ def generer_toutes_galeries():
         total_galeries += 1
 
     # ========================================
+    # LIFELIST
+    # ========================================
+    if config.get('lifelist', {}).get('activer', True):
+        generer_lifelist(config, menu, curation)
+        total_galeries += 1
+
+    # ========================================
     # PAGE ADMIN (numéros ML)
     # ========================================
     print(f"\n🔧 Page admin...")
@@ -1178,6 +1193,9 @@ def generer_toutes_galeries():
 
 def charger_curation(fichier_curation: str) -> dict:
     """Charge le fichier de curation des photos"""
+    if fichier_curation == donnees.BASE:
+        return donnees.base().curation()
+
     curation = {}
     if not Path(fichier_curation).exists():
         return curation
@@ -1196,13 +1214,55 @@ def charger_curation(fichier_curation: str) -> dict:
     return curation
 
 
+def generer_lifelist(config, menu=None, curation=None):
+    """Génère la lifelist : toutes les observations, sur une carte et par site"""
+    fichiers = config.get('fichiers', {})
+    CSV_FILE = fichiers.get('donnees_ebird', donnees.BASE)
+    TAXONOMY_FILE = fichiers.get('taxonomie', donnees.BASE)
+    MEDIA_CACHE = fichiers.get('cache_medias', donnees.BASE)
+    TRADUCTIONS_FILE = fichiers.get('traductions_lieux', 'traductions_lieux.csv')
+
+    print(f"\n🗺️  Lifelist...")
+    if curation is None:
+        curation = charger_curation(fichiers.get('curation', donnees.BASE))
+    if menu is None:
+        menu = construire_menu(config, EBirdGalleryGenerator(
+            csv_file=CSV_FILE, taxonomy_file=TAXONOMY_FILE, media_cache_file=MEDIA_CACHE,
+            traductions_file=TRADUCTIONS_FILE), curation)[0]
+    # Les listes à ne pas compter (observations d'une autre personne, erreurs) :
+    # celles de la base (`ebird-db exclure S123 "raison"`) et de config.yaml
+    exclues = set(config.get('rejected_lists') or [])
+    if CSV_FILE == donnees.BASE:
+        exclues |= donnees.base().listes_exclues()
+
+    LifelistGenerator(
+        csv_file=CSV_FILE,
+        taxonomy_file=TAXONOMY_FILE,
+        media_cache_file=MEDIA_CACHE,
+        traductions_file=TRADUCTIONS_FILE,
+        rejected_lists=exclues
+    ).generate_lifelist_page(
+        # (la page n'est pas dans le menu des autres pages, seulement dans le sien)
+        menu=menu + [{'name_fr': 'Lifelist', 'name_en': 'Lifelist',
+                      'file_fr': 'lifelist_fr.html', 'file_en': 'lifelist_en.html'}],
+        curation=curation,
+        author=config.get('site', {}).get('auteur', 'Étienne Artigau')
+    )
+
+
+def envoyer_donnees(config):
+    """Envoie au dépôt privé d'ebird-db la curation et les médias nouveaux"""
+    if donnees.BASE in config.get('fichiers', {}).values():
+        donnees.base().envoyer('Curation et médias du site')
+
+
 def generer_page_admin(config):
     """Génère la page admin avec toutes les photos et numéros ML"""
     fichiers = config.get('fichiers', {})
-    CSV_FILE = fichiers.get('donnees_ebird', 'MyEBirdData.csv')
-    CACHE_FILE = fichiers.get('cache_medias', 'media_cache.csv')
-    TAXONOMY_FILE = fichiers.get('taxonomie', 'eBird_taxonomy_v2026.csv')
-    CURATION_FILE = fichiers.get('curation', 'photo_curation.csv')
+    CSV_FILE = fichiers.get('donnees_ebird', donnees.BASE)
+    CACHE_FILE = fichiers.get('cache_medias', donnees.BASE)
+    TAXONOMY_FILE = fichiers.get('taxonomie', donnees.BASE)
+    CURATION_FILE = fichiers.get('curation', donnees.BASE)
     
     # Charger le cache des médias
     media_cache = charger_cache(CACHE_FILE)
@@ -1214,54 +1274,50 @@ def generer_page_admin(config):
     
     # Charger la taxonomie pour les noms
     taxonomy = {}
-    if Path(TAXONOMY_FILE).exists():
-        with open(TAXONOMY_FILE, 'r', encoding='utf-8-sig') as f:
-            reader = csv.DictReader(f)
-            for row in reader:
-                sci_name = normaliser_nom_scientifique(row.get('SCI_NAME', ''))
-                taxonomy[sci_name] = {
-                    'common_name_en': normaliser_nom_commun(row.get('PRIMARY_COM_NAME', '')),
-                    'taxon_order': int(row.get('TAXON_ORDER', 999999))
-                }
+    if donnees.existe(TAXONOMY_FILE):
+        for row in donnees.lignes_taxonomie(TAXONOMY_FILE):
+            sci_name = normaliser_nom_scientifique(row.get('SCI_NAME', ''))
+            taxonomy[sci_name] = {
+                'common_name_en': normaliser_nom_commun(row.get('PRIMARY_COM_NAME', '')),
+                'taxon_order': int(row.get('TAXON_ORDER', 999999))
+            }
 
     # Lire toutes les observations avec photos
     all_photos = []
-    with open(CSV_FILE, 'r', encoding='utf-8') as f:
-        reader = csv.DictReader(f)
-        for row in reader:
-            ml_string = row.get('ML Catalog Numbers') or ''
-            ml_string = ml_string.strip()
-            if not ml_string:
-                continue
+    for row in donnees.lignes(CSV_FILE, avec_medias=True):
+        ml_string = row.get('ML Catalog Numbers') or ''
+        ml_string = ml_string.strip()
+        if not ml_string:
+            continue
 
-            # Nettoyer les noms dès la lecture : enlever tout segment entre parenthèses
-            # (nom commun) ou crochets (nom scientifique), ex. "Cormoran impérial
-            # (groupe atriceps)" -> "Cormoran impérial"
-            scientific_name = normaliser_nom_scientifique(row.get('Scientific Name', ''))
-            common_name_fr = normaliser_nom_commun(row.get('Common Name', ''))
-            common_name_en = taxonomy.get(scientific_name, {}).get('common_name_en', common_name_fr)
-            date_raw = row.get('Date', '')
-            
-            for ml in ml_string.replace(',', ' ').split():
-                ml = ml.strip()
-                if ml:
-                    # Ne garder que les images
-                    media_status = media_cache.get(ml, {}).get('status', 'unknown')
-                    if media_status != 'image':
-                        continue
-                    
-                    # Déterminer le statut de curation
-                    status = curation.get(ml, 'include')
-                    
-                    all_photos.append({
-                        'ml_catalog_number': ml,
-                        'scientific_name': scientific_name,
-                        'common_name_fr': common_name_fr,
-                        'common_name_en': common_name_en,
-                        'date_raw': date_raw,
-                        'status': status
-                    })
-    
+        # Nettoyer les noms dès la lecture : enlever tout segment entre parenthèses
+        # (nom commun) ou crochets (nom scientifique), ex. "Cormoran impérial
+        # (groupe atriceps)" -> "Cormoran impérial"
+        scientific_name = normaliser_nom_scientifique(row.get('Scientific Name', ''))
+        common_name_fr = normaliser_nom_commun(row.get('Common Name', ''))
+        common_name_en = taxonomy.get(scientific_name, {}).get('common_name_en', common_name_fr)
+        date_raw = row.get('Date', '')
+        
+        for ml in ml_string.replace(',', ' ').split():
+            ml = ml.strip()
+            if ml:
+                # Ne garder que les images
+                media_status = media_cache.get(ml, {}).get('status', 'unknown')
+                if media_status != 'image':
+                    continue
+                
+                # Déterminer le statut de curation
+                status = curation.get(ml, 'include')
+                
+                all_photos.append({
+                    'ml_catalog_number': ml,
+                    'scientific_name': scientific_name,
+                    'common_name_fr': common_name_fr,
+                    'common_name_en': common_name_en,
+                    'date_raw': date_raw,
+                    'status': status
+                })
+
     # Trier par date décroissante
     all_photos.sort(key=lambda x: x.get('date_raw', ''), reverse=True)
     
@@ -1292,8 +1348,8 @@ def verifier_medias():
     config = charger_config()
     fichiers = config.get('fichiers', {})
     
-    CSV_FILE = fichiers.get('donnees_ebird', 'MyEBirdData.csv')
-    MEDIA_CACHE = fichiers.get('cache_medias', 'media_cache.csv')
+    CSV_FILE = fichiers.get('donnees_ebird', donnees.BASE)
+    MEDIA_CACHE = fichiers.get('cache_medias', donnees.BASE)
     
     print("=" * 60)
     print("🔍 VÉRIFICATION DES MÉDIAS")
@@ -1320,20 +1376,16 @@ Commandes:
 
 Configuration: config.yaml
 
-Fichiers requis:
-  - MyEBirdData.csv (export eBird)
-  - eBird_taxonomy_v2026.csv (taxonomie)
-  - config.yaml (configuration)
-
-Étapes:
-  1. Téléchargez vos données depuis https://ebird.org/downloadMyData
-  2. Modifiez config.yaml selon vos besoins
-  3. Exécutez: python generer_tout.py verifier (première fois)
-  4. Exécutez: python generer_tout.py
+Les données viennent de la base ebird-db (export eBird, taxonomie, type des
+médias, curation) :
+  1. ebird-db maj                      prend un export plus récent s'il y en a un
+  2. python generer_tout.py verifier   dit si les nouveaux médias sont des photos
+  3. python generer_tout.py
 
 Options:
   python generer_tout.py           - Génère toutes les galeries
   python generer_tout.py admin     - Génère uniquement la page admin (rapide)
+  python generer_tout.py lifelist  - Génère uniquement la lifelist
   python generer_tout.py verifier  - Vérifie les médias en ligne
 """)
 
@@ -1356,8 +1408,11 @@ if __name__ == '__main__':
         commande = sys.argv[1].lower()
         if commande == 'verifier':
             verifier_medias()
+            envoyer_donnees(charger_config())
         elif commande == 'admin':
             generer_admin_seulement()
+        elif commande == 'lifelist':
+            generer_lifelist(charger_config())
         elif commande == 'help' or commande == '--help' or commande == '-h':
             afficher_aide()
         else:
@@ -1365,3 +1420,4 @@ if __name__ == '__main__':
             afficher_aide()
     else:
         generer_toutes_galeries()
+        envoyer_donnees(charger_config())
