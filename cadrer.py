@@ -8,9 +8,10 @@ netteté, forme de la photo. Le résultat va dans la base ebird-db, où
 vignette() et ranger() le prennent. Une photo qui n'a pas été regardée est
 cadrée au centre.
 
-La Macaulay Library ne sert que des photos entières : les vignettes des cartes
-sont donc découpées ici une fois pour toutes, dans vignettes/ (faire_vignettes,
-à chaque génération, pour celles qui manquent ou dont le cadre a changé).
+La Macaulay Library ne sert que des photos entières, et refuse tout pendant un
+moment à qui lui en demande trop : les vignettes de toutes les photos du site sont
+donc découpées ici une fois pour toutes, dans vignettes/ (faire_vignettes, à
+chaque génération, pour celles qui manquent ou dont le cadre a changé).
 
     python generer_tout.py cadrer        les nouvelles photos
     python cadrer.py NUMERO ...          regarder de nouveau celles-ci
@@ -20,6 +21,8 @@ import io
 import json
 import os
 import sys
+import time
+import urllib.error
 import urllib.request
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor, as_completed
 
@@ -103,7 +106,7 @@ def ranger(photos):
 
 
 # ---------------------------------------------------------------------------
-# Les vignettes des cartes
+# Les vignettes
 # ---------------------------------------------------------------------------
 
 #: où elles sont, {ml}.webp, et le cadre de chacune (dans CADRES_FAITS)
@@ -112,6 +115,9 @@ CADRES_FAITS = os.path.join(DOSSIER, 'cadres.json')
 #: leur taille en pixels : le double de celle d'une carte à l'écran
 TAILLE = (480, 360)
 QUALITE = 74
+#: secondes entre deux demandes à la Macaulay Library (1600 en une minute l'ont fait
+#: tout refuser à cette adresse pendant un quart d'heure)
+CADENCE = 0.4
 
 
 def decouper(ml, cadre):
@@ -128,15 +134,17 @@ def decouper(ml, cadre):
         image.resize(TAILLE, 1, box=boite).save(fichier + '.tmp', 'WEBP', quality=QUALITE, method=6)
         os.replace(fichier + '.tmp', fichier)
         return ml, None
+    except urllib.error.HTTPError as erreur:
+        return ml, erreur.code
     except Exception as erreur:
         return ml, f'{type(erreur).__name__}: {erreur}'
 
 
 def faire_vignettes(numeros):
-    """les vignettes de ces photos, toutes celles des cartes du site : celles qui
-    manquent ou dont le cadre a changé sont découpées, celles qui ne servent plus
-    sont retirées. Une photo sans vignette est montrée d'après la Macaulay Library
-    (voir vignette() dans gallery-common.js)."""
+    """les vignettes de ces photos, toutes celles du site : celles qui manquent ou
+    dont le cadre a changé sont découpées, celles qui ne servent plus sont retirées.
+    Une photo sans vignette est montrée d'après la Macaulay Library (voir
+    vignette() dans gallery-common.js)."""
     os.makedirs(DOSSIER, exist_ok=True)
     try:
         with open(CADRES_FAITS, encoding='utf-8') as f:
@@ -150,17 +158,29 @@ def faire_vignettes(numeros):
     faits = {ml: faits[ml] for ml in la & voulus.keys() if faits.get(ml) == voulus[ml]}
     manquent = [ml for ml in voulus if ml not in faits]
     rates = []
+
+    def noter():
+        with open(CADRES_FAITS, 'w', encoding='utf-8') as f:
+            f.write('{\n' + ',\n'.join(f'"{ml}": {json.dumps(faits[ml])}' for ml in sorted(faits, key=int)) + '\n}\n')
+
     if manquent:
-        print(f'   ✂️ {len(manquent)} vignettes à découper')
-        # (deux à la fois : au-delà, la Macaulay Library refuse tout pendant un moment)
-        with ThreadPoolExecutor(2) as pool:
-            for ml, erreur in pool.map(lambda ml: decouper(ml, voulus[ml]), manquent):
-                if erreur:
-                    rates.append((ml, erreur))
-                else:
-                    faits[ml] = voulus[ml]
-    with open(CADRES_FAITS, 'w', encoding='utf-8') as f:
-        f.write('{\n' + ',\n'.join(f'"{ml}": {json.dumps(faits[ml])}' for ml in sorted(faits, key=int)) + '\n}\n')
+        print(f'   ✂️ {len(manquent)} vignettes à découper (environ {len(manquent) * CADENCE / 60:.0f} min)', flush=True)
+    with ThreadPoolExecutor(3) as pool:
+        for debut in range(0, len(manquent), LOT):
+            taches = []
+            for ml in manquent[debut:debut + LOT]:
+                taches.append(pool.submit(decouper, ml, voulus[ml]))
+                time.sleep(CADENCE)
+            resultats = [tache.result() for tache in taches]
+            faits.update({ml: voulus[ml] for ml, erreur in resultats if not erreur})
+            rates += [(ml, erreur) for ml, erreur in resultats if erreur]
+            noter()
+            if sum(erreur == 403 for _, erreur in resultats) > 5:
+                print('   ⚠️ La Macaulay Library refuse pour le moment ; le reste à la prochaine génération')
+                break
+            if len(manquent) > LOT:
+                print(f'      {min(debut + LOT, len(manquent))} / {len(manquent)}', flush=True)
+    noter()
     print(f'   ✓ {DOSSIER}/ ({len(faits)} vignettes, {len(la - voulus.keys())} retirées)')
     for ml, erreur in rates[:10]:
         print(f'   ⚠️ {ml} : {erreur}')

@@ -5759,11 +5759,10 @@
     </footer>
 
     <!-- SCRIPTS -->
-    <script src="gallery-common.js?v=4"></script>
+    <script src="gallery-common.js?v=5"></script>
     <script>
         document.querySelectorAll('.card-image-wrapper[data-ml]').forEach(boite => {
-            const cadre = JSON.parse(boite.dataset.cadre);
-            boite.innerHTML = (cadre ? vignetteFaite : vignette)(boite.dataset.ml, cadre, 150, '');
+            boite.innerHTML = vignetteFaite(boite.dataset.ml, JSON.parse(boite.dataset.cadre), 150, '');
         });
         document.querySelectorAll('.sound-player').forEach(initSoundPlayer);
     </script>

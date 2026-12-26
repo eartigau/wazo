@@ -194,7 +194,7 @@
 
     <!-- FOOTER -->
     <footer>
-        <p>Données <a href="https://ebird.org" target="_blank">eBird</a> / <a href="https://macaulaylibrary.org" target="_blank">Macaulay Library</a> · Mise à jour : 26 décembre 2026 (14h52)</p>
+        <p>Données <a href="https://ebird.org" target="_blank">eBird</a> / <a href="https://macaulaylibrary.org" target="_blank">Macaulay Library</a> · Mise à jour : 26 décembre 2026 (17h29)</p>
         <p>© Étienne Artigau · <a href="https://eartigau.github.io/index_fr.html">eartigau.github.io</a></p>
     </footer>
 
@@ -207,7 +207,7 @@
     <script src="https://unpkg.com/leaflet.markercluster@1.4.1/dist/leaflet.markercluster.js"></script>
     <script src="carto-key.js"></script>
     
-    <script src="gallery-common.js?v=4"></script>
+    <script src="gallery-common.js?v=5"></script>
     <script>
         const currentLang = 'fr';
         const especes = [{"autre": "Graylag Goose", "c": [0.7, 0.2043, 0.3, 0.3379], "lieux": {"\u00c5rike Fyris": {"c": [0.7, 0.2043, 0.3, 0.3379], "ml": "666245773", "n": 1}}, "ml": "666245773", "n": 1, "nom": "Oie cendr\u00e9e", "sci": "Anser anser"}, {"autre": "Whooper Swan", "c": [0.0536, 0.3123, 0.4224, 0.4757], "lieux": {"\u00c5rike Fyris": {"c": [0.0536, 0.3123, 0.4224, 0.4757], "ml": "666245475", "n": 2}}, "ml": "666245475", "n": 2, "nom": "Cygne chanteur", "sci": "Cygnus cygnus"}, {"autre": "Eurasian Wigeon", "c": [0.0975, 0.0, 0.8878, 1.0], "lieux": {"Uppsala": {"c": [0.0975, 0.0, 0.8878, 1.0], "ml": "666412760", "n": 6}}, "ml": "666412760", "n": 6, "nom": "Canard siffleur", "sci": "Mareca penelope"}, {"autre": "Common Wood-Pigeon", "c": [0.1122, 0.0, 0.8878, 1.0], "lieux": {"Uppsala": {"c": [0.1122, 0.0, 0.8878, 1.0], "ml": "666412828", "n": 1}}, "ml": "666412828", "n": 1, "nom": "Pigeon ramier", "sci": "Columba palumbus"}, {"autre": "European Golden-Plover", "c": [0.0682, 0.0685, 0.827, 0.9315], "lieux": {"\u00c5rike Fyris": {"c": [0.0682, 0.0685, 0.827, 0.9315], "ml": "666245471", "n": 2}}, "ml": "666245471", "n": 2, "nom": "Pluvier dor\u00e9", "sci": "Pluvialis apricaria"}, {"autre": "Eurasian Jackdaw", "c": [0.111, 0.0, 0.8878, 1.0], "lieux": {"Uppsala": {"c": [0.111, 0.0, 0.8878, 1.0], "ml": "666412763", "n": 1}}, "ml": "666412763", "n": 1, "nom": "Choucas des tours", "sci": "Coloeus monedula"}, {"autre": "Eurasian Blue Tit", "c": [0.0319, 0.1542, 0.7509, 0.8458], "lieux": {"Uppsala": {"c": [0.0319, 0.1542, 0.7509, 0.8458], "ml": "666413375", "n": 1}}, "ml": "666413375", "n": 1, "nom": "M\u00e9sange bleue", "sci": "Cyanistes caeruleus"}, {"autre": "Great Tit", "c": [0.2258, 0.1202, 0.764, 0.8606], "lieux": {"Uppsala": {"c": [0.2258, 0.1202, 0.764, 0.8606], "ml": "666412898", "n": 2}}, "ml": "666412898", "n": 2, "nom": "M\u00e9sange charbonni\u00e8re", "sci": "Parus major"}, {"autre": "Eurasian Nuthatch", "c": [0.189, 0.0, 0.6876, 0.7746], "lieux": {"Uppsala": {"c": [0.189, 0.0, 0.6876, 0.7746], "ml": "666413271", "n": 1}}, "ml": "666413271", "n": 1, "nom": "Sittelle torchepot", "sci": "Sitta europaea"}, {"autre": "Eurasian Tree Sparrow", "c": [0.0052, 0.041, 0.8346, 0.9401], "lieux": {"Uppsala": {"c": [0.0052, 0.041, 0.8346, 0.9401], "ml": "666412717", "n": 2}}, "ml": "666412717", "n": 2, "nom": "Moineau friquet", "sci": "Passer montanus"}];
@@ -228,7 +228,7 @@
 
         // Les espèces vues en ce lieu, avec leur photo et leur compte de photos là
         function especesDuLieu(lieu) {
-            return especes.filter(sp => sp.lieux[lieu]).map(sp => ({ ...sp, ...sp.lieux[lieu], entiere: sp.lieux[lieu].ml !== sp.ml }));
+            return especes.filter(sp => sp.lieux[lieu]).map(sp => ({ ...sp, ...sp.lieux[lieu] }));
         }
 
         function countPhotosByLocation(lieu) {

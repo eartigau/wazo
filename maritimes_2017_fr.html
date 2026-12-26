@@ -190,7 +190,7 @@
 
     <!-- FOOTER -->
     <footer>
-        <p>Données <a href="https://ebird.org" target="_blank">eBird</a> / <a href="https://macaulaylibrary.org" target="_blank">Macaulay Library</a> · Mise à jour : 26 décembre 2026 (14h52)</p>
+        <p>Données <a href="https://ebird.org" target="_blank">eBird</a> / <a href="https://macaulaylibrary.org" target="_blank">Macaulay Library</a> · Mise à jour : 26 décembre 2026 (17h29)</p>
         <p>© Étienne Artigau · <a href="https://eartigau.github.io/index_fr.html">eartigau.github.io</a></p>
     </footer>
 
@@ -203,7 +203,7 @@
     <script src="https://unpkg.com/leaflet.markercluster@1.4.1/dist/leaflet.markercluster.js"></script>
     <script src="carto-key.js"></script>
     
-    <script src="gallery-common.js?v=4"></script>
+    <script src="gallery-common.js?v=5"></script>
     <script>
         const currentLang = 'fr';
         const especes = [{"autre": "Common Eider", "c": [0.1101, 0.3356, 0.4434, 0.4988], "lieux": {"Louisbourg Lighthouse": {"c": [0.1101, 0.3356, 0.4434, 0.4988], "ml": "66386661", "n": 1}}, "ml": "66386661", "n": 1, "nom": "Eider \u00e0 duvet", "sci": "Somateria mollissima"}, {"autre": "Hudsonian Whimbrel", "c": [0.1104, 0.2477, 0.5468, 0.6151], "lieux": {"Fortress of Louisbourg National Historic Site": {"c": [0.1104, 0.2477, 0.5468, 0.6151], "ml": "66386971", "n": 1}}, "ml": "66386971", "n": 1, "nom": "Courlis hudsonien", "sci": "Numenius hudsonicus"}, {"autre": "Red Phalarope", "c": [0.2505, 0.1703, 0.3, 0.3375], "lieux": {"Brier Island": {"c": [0.2505, 0.1703, 0.3, 0.3375], "ml": "65560761", "n": 2}}, "ml": "65560761", "n": 2, "nom": "Phalarope \u00e0 bec large", "sci": "Phalaropus fulicarius"}, {"autre": "Red-necked Phalarope", "c": [0.5868, 0.2994, 0.3, 0.3375], "lieux": {"Brier Island": {"c": [0.5868, 0.2994, 0.3, 0.3375], "ml": "65560431", "n": 1}}, "ml": "65560431", "n": 1, "nom": "Phalarope \u00e0 bec \u00e9troit", "sci": "Phalaropus lobatus"}, {"autre": "Sanderling", "c": [0.1216, 0.2475, 0.3972, 0.4469], "lieux": {"Cape Sable Island": {"c": [0.1216, 0.2475, 0.3972, 0.4469], "ml": "65721011", "n": 1}}, "ml": "65721011", "n": 1, "nom": "B\u00e9casseau sanderling", "sci": "Calidris alba"}, {"autre": "Atlantic Puffin", "c": [0.5027, 0.3399, 0.3, 0.3375], "lieux": {"Brier Island": {"c": [0.5027, 0.3399, 0.3, 0.3375], "ml": "65560811", "n": 1}}, "ml": "65560811", "n": 1, "nom": "Macareux moine", "sci": "Fratercula arctica"}, {"autre": "American Herring Gull", "c": [0.6318, 0.2762, 0.3, 0.3375], "lieux": {"Lower West Pubnico": {"c": [0.6318, 0.2762, 0.3, 0.3375], "ml": "72129111", "n": 1}}, "ml": "72129111", "n": 1, "nom": "Go\u00e9land hudsonien", "sci": "Larus smithsonianus"}, {"autre": "Common Loon", "c": [0.5036, 0.3363, 0.3, 0.3375], "lieux": {"Brier Island": {"c": [0.3314, 0.3585, 0.3, 0.3374], "ml": "65560211", "n": 1}, "Fortress of Louisbourg National Historic Site": {"c": [0.5036, 0.3363, 0.3, 0.3375], "ml": "66388331", "n": 1}}, "ml": "66388331", "n": 2, "nom": "Plongeon huard", "sci": "Gavia immer"}, {"autre": "Wilson\u0027s Storm-Petrel", "c": [0.4963, 0.214, 0.3274, 0.3683], "lieux": {"Brier Island": {"c": [0.4963, 0.214, 0.3274, 0.3683], "ml": "65560681", "n": 2}}, "ml": "65560681", "n": 2, "nom": "Oc\u00e9anite de Wilson", "sci": "Oceanites oceanicus"}, {"autre": "Great Shearwater", "c": [0.0997, 0.1562, 0.3611, 0.4063], "lieux": {"Brier Island": {"c": [0.0997, 0.1562, 0.3611, 0.4063], "ml": "65560631", "n": 2}}, "ml": "65560631", "n": 2, "nom": "Puffin majeur", "sci": "Ardenna gravis"}, {"autre": "Bald Eagle", "c": [0.3783, 0.2646, 0.4843, 0.5449], "lieux": {"Brier Island": {"c": [0.462, 0.2523, 0.3335, 0.3751], "ml": "65482241", "n": 1}, "Havenside Road, Louisbourg": {"c": [0.3783, 0.2646, 0.4843, 0.5449], "ml": "66386401", "n": 1}}, "ml": "66386401", "n": 2, "nom": "Pygargue \u00e0 t\u00eate blanche", "sci": "Haliaeetus leucocephalus"}, {"autre": "Blue-headed Vireo", "c": [0.0, 0.1546, 0.699, 0.7864], "lieux": {"Ingomar": {"c": [0.0, 0.1546, 0.699, 0.7864], "ml": "65721131", "n": 1}}, "ml": "65721131", "n": 1, "nom": "Vir\u00e9o \u00e0 t\u00eate bleue", "sci": "Vireo solitarius"}, {"autre": "Boreal Chickadee", "c": [0.1699, 0.0601, 0.8301, 0.9339], "lieux": {"Fortress of Louisbourg National Historic Site": {"c": [0.1699, 0.0601, 0.8301, 0.9339], "ml": "66387101", "n": 2}, "Long Island": {"c": [0.3665, 0.2317, 0.5738, 0.6456], "ml": "65478141", "n": 1}}, "ml": "66387101", "n": 3, "nom": "M\u00e9sange \u00e0 t\u00eate brune", "sci": "Poecile hudsonicus"}, {"autre": "Common Yellowthroat", "c": [0.112, 0.1937, 0.3962, 0.4457], "lieux": {"Fortress of Louisbourg National Historic Site": {"c": [0.112, 0.1937, 0.3962, 0.4457], "ml": "66387041", "n": 2}}, "ml": "66387041", "n": 2, "nom": "Paruline masqu\u00e9e", "sci": "Geothlypis trichas"}];
@@ -236,7 +236,7 @@
 
         // Les espèces vues en ce lieu, avec leur photo et leur compte de photos là
         function especesDuLieu(lieu) {
-            return especes.filter(sp => sp.lieux[lieu]).map(sp => ({ ...sp, ...sp.lieux[lieu], entiere: sp.lieux[lieu].ml !== sp.ml }));
+            return especes.filter(sp => sp.lieux[lieu]).map(sp => ({ ...sp, ...sp.lieux[lieu] }));
         }
 
         function countPhotosByLocation(lieu) {

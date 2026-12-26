@@ -37,9 +37,10 @@ function tailles(ml, rapport, offertes) {
     return offertes.map(t => `${CDN}${ml}/${t} ${Math.round(t * Math.min(1, rapport))}w`).join(', ');
 }
 
-// La vignette d'une carte, déjà découpée : vignettes/<numéro ML>.webp (voir cadrer.py). Si
+// La vignette d'une photo, déjà découpée : vignettes/<numéro ML>.webp (voir cadrer.py). Si
 // elle manque, la même chose tirée de la photo entière.
 function vignetteFaite(ml, cadre, largeur, nom) {
+    if (!cadre) return vignette(ml, cadre, largeur, nom);
     return `<img class="faite" alt="${html(nom || '')}" loading="lazy" decoding="async" src="vignettes/${ml}.webp"` +
         ` data-ml="${ml}" data-cadre="${html(JSON.stringify(cadre))}" data-largeur="${Math.round(largeur)}"` +
         ` onerror="this.outerHTML = vignette(this.dataset.ml, JSON.parse(this.dataset.cadre), this.dataset.largeur, this.alt)">`;
@@ -67,8 +68,7 @@ function vignette(ml, cadre, largeur, nom) {
 // ============================================================================
 // Grille d'espèces
 // ============================================================================
-// especes : [{sci, nom, autre, ml, c: cadre, n: nombre de photos, g: groupe}, ...] (vues.carte) ;
-//           entiere : cette photo-là n'a pas de vignette découpée
+// especes : [{sci, nom, autre, ml, c: cadre, n: nombre de photos, g: groupe}, ...] (vues.carte)
 // groupes : {code: {titre, detail, lien, pastille}}, ou null pour une grille sans titres ;
 //           les petits groupes se mettent côte à côte
 // feed    : la page par photo où mène chaque carte
@@ -86,7 +86,7 @@ function grilleEspeces({ conteneur, especes, groupes = null, feed, lang }) {
 
     function carte(sp, largeur) {
         return `<a class="species-card" href="${feed}?photo=${sp.ml}" data-species="${html(sp.sci)}">` +
-            `<span class="card-image-wrapper">${(sp.entiere || !sp.c ? vignette : vignetteFaite)(sp.ml, sp.c, largeur, sp.nom)}` +
+            `<span class="card-image-wrapper">${vignetteFaite(sp.ml, sp.c, largeur, sp.nom)}` +
             (sp.n > 1 ? `<span class="photo-count-badge">${sp.n}</span>` : '') +
             `</span><span class="species-common">${html(sp.nom)}</span>` +
             `<span class="species-sci">${html(sp.sci)}</span></a>`;

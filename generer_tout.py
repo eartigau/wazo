@@ -44,7 +44,7 @@ from generate_gallery import (
     normaliser_nom_commun,
     normaliser_nom_scientifique
 )
-from generate_lifelist import LifelistGenerator
+import generate_lifelist
 
 
 # ============================================================================
@@ -1134,7 +1134,7 @@ def generer_toutes_galeries():
         total_galeries += 1
 
     # ========================================
-    # VIGNETTES (de toutes les cartes ci-dessus)
+    # VIGNETTES (de toutes les photos ci-dessus)
     # ========================================
     print(f"\n✂️ Vignettes...")
     cadrer.faire_vignettes(vues.vignettes)
@@ -1195,39 +1195,25 @@ def charger_curation(fichier_curation: str) -> dict:
 
 
 def generer_lifelist(config, menu=None, curation=None):
-    """Génère la lifelist : toutes les observations, sur une carte et par site"""
+    """Génère la lifelist : une carte par espèce (vue, photographiée)"""
     fichiers = config.get('fichiers', {})
     CSV_FILE = fichiers.get('donnees_ebird', donnees.BASE)
-    TAXONOMY_FILE = fichiers.get('taxonomie', donnees.BASE)
-    MEDIA_CACHE = fichiers.get('cache_medias', donnees.BASE)
     TRADUCTIONS_FILE = fichiers.get('traductions_lieux', 'traductions_lieux.csv')
 
     print(f"\n🗺️  Lifelist...")
-    if curation is None:
-        curation = charger_curation(fichiers.get('curation', donnees.BASE))
+    if CSV_FILE != donnees.BASE:
+        print('   ⚠️ La lifelist demande la base ebird-db : pas refaite')
+        return
     if menu is None:
         menu = construire_menu(config, EBirdGalleryGenerator(
-            csv_file=CSV_FILE, taxonomy_file=TAXONOMY_FILE, media_cache_file=MEDIA_CACHE,
-            traductions_file=TRADUCTIONS_FILE), curation)[0]
-    # Les listes à ne pas compter (observations d'une autre personne, erreurs) :
-    # celles de la base (`ebird-db exclure S123 "raison"`) et de config.yaml
-    exclues = set(config.get('rejected_lists') or [])
-    if CSV_FILE == donnees.BASE:
-        exclues |= donnees.base().listes_exclues()
-
-    LifelistGenerator(
-        csv_file=CSV_FILE,
-        taxonomy_file=TAXONOMY_FILE,
-        media_cache_file=MEDIA_CACHE,
-        traductions_file=TRADUCTIONS_FILE,
-        rejected_lists=exclues
-    ).generate_lifelist_page(
-        # (la page n'est pas dans le menu des autres pages, seulement dans le sien)
-        menu=menu + [{'name_fr': 'Lifelist', 'name_en': 'Lifelist',
-                      'file_fr': 'lifelist_fr.html', 'file_en': 'lifelist_en.html'}],
-        curation=curation,
-        author=config.get('site', {}).get('auteur', 'Étienne Artigau')
-    )
+            csv_file=CSV_FILE, taxonomy_file=fichiers.get('taxonomie', donnees.BASE),
+            media_cache_file=fichiers.get('cache_medias', donnees.BASE),
+            traductions_file=TRADUCTIONS_FILE), curation or charger_curation(fichiers.get('curation', donnees.BASE)))[0]
+    # (la page n'est pas dans le menu des autres pages, seulement dans le sien)
+    generate_lifelist.generer(
+        menu + [{'name_fr': 'Lifelist', 'name_en': 'Lifelist',
+                 'file_fr': 'lifelist_fr.html', 'file_en': 'lifelist_en.html'}],
+        TRADUCTIONS_FILE, config.get('site', {}).get('auteur', 'Étienne Artigau'))
 
 
 def envoyer_donnees(config):

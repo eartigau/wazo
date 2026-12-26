@@ -51,7 +51,7 @@
             `<span class="latin">${html(sp.sci)}</span></div><div class="lieu"></div></div>` +
             (sp.photos.length > 1 ? `<div class="bande">${sp.photos.map((ph, p) =>
                 `<button type="button" class="mini" data-p="${p}" aria-label="Photo ${p + 1}">` +
-                `<span class="card-image-wrapper">${vignette(ph.ml, ph.c, 68, '')}</span></button>`).join('')}</div>` : '') +
+                `<span class="card-image-wrapper">${vignetteFaite(ph.ml, ph.c, 68, '')}</span></button>`).join('')}</div>` : '') +
             '</div>';
         rangee.classList.toggle('seule', sp.photos.length === 1);
         const piste = rangee.firstChild;
@@ -347,19 +347,13 @@
             photo.s && `<a href="https://ebird.org/checklist/${photo.s}" target="_blank" rel="noopener">${fr ? 'La liste sur eBird ↗' : 'The checklist on eBird ↗'}</a>`]
             .filter(Boolean).join('<br>');
 
-        $('ficheEspece').hidden = !vue;
         $('ficheEbird').hidden = !vue;
-        if (vue) {
-            $('fichePremiere').textContent = `${date(vue.d1)}, ${fr ? vue.l_fr : vue.l_en}`;
-            $('ficheDerniere').textContent = date(vue.d2);
-            $('ficheListes').textContent = vue.n.toLocaleString(fr ? 'fr-CA' : 'en-CA');
-            $('ficheEbird').href = `https://ebird.org/species/${vue.code}`;
-        }
+        if (vue) $('ficheEbird').href = `https://ebird.org/species/${vue.code}`;
         if (especeEnFiche !== sp.sci) {
             especeEnFiche = sp.sci;
             remplirSons((vue && vue.sons) || [], sp.sci);
         }
-        placerCarte(vue ? vue.pts : [], lieu);
+        placerCarte([...new Set(sp.photos.map(p => p.l))].map(l => lieux[l]), lieu);
     }
 
     function remplirSons(sons, sci) {
@@ -390,7 +384,8 @@
         return demandeLeaflet;
     }
 
-    function placerCarte(pts, lieu) {
+    // Où les photos de l'espèce ont été prises, et celle-ci (lieux : voir vues.py)
+    function placerCarte(autres, lieu) {
         chargerLeaflet().then(() => {
             if (fiche.hidden) return;
             if (!plan) {
@@ -404,8 +399,7 @@
             plan.invalidateSize();
             points.clearLayers();
             epingle.clearLayers();
-            const vus = [];
-            for (let i = 0; i < pts.length; i += 2) vus.push([pts[i] / 10, pts[i + 1] / 10]);
+            const vus = autres.filter(l => l[3] !== null && l[4] !== null).map(l => [l[3], l[4]]);
             vus.forEach(v => L.circleMarker(v, { radius: 3.5, weight: 0, fillColor: '#2d5a27', fillOpacity: .75 }).addTo(points));
             if (lieu[3] !== null && lieu[4] !== null) {
                 const v = [lieu[3], lieu[4]];

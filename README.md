@@ -12,7 +12,7 @@ Générateur de galeries photos bilingues (français/anglais) à partir de vos d
 - **Vignettes cadrées sur l'oiseau**, et la meilleure photo de chaque espèce en tête
 - **Page par photo** en plein écran : les photos d'une espèce de gauche à droite,
   les espèces de haut en bas, au doigt ou au clavier ; chaque photo a son adresse
-- **Fiche d'espèce** : première observation, nombre de listes, carte, chant
+- **Fiche d'espèce** : lieu et date de la photo, carte des photos de l'espèce, chant
 - **Bilingue** français/anglais avec basculement facile
 - **Page admin** pour la curation des photos (best/inclus/rejeté)
 
@@ -69,9 +69,11 @@ regarde de nouveau une photo. Sans patchnames, les vignettes sont cadrées au
 centre.
 
 La Macaulay Library ne sert que des photos entières. Pour que les grilles restent
-légères (environ 16 Ko par carte), chaque génération découpe dans `vignettes/`
-celles qui manquent ou dont le cadre a changé, et retire celles qui ne servent
-plus. Une carte sans vignette montre la photo entière, cadrée par la page.
+légères et ne lui demandent rien, chaque génération découpe dans `vignettes/`
+(480 x 360, environ 16 Ko) celles qui manquent ou dont le cadre a changé, et
+retire celles qui ne servent plus. Une photo sans vignette est demandée entière,
+et cadrée par la page. Trop de demandes d'un coup font refuser cette adresse par
+la Macaulay Library pendant un moment : le découpage va donc lentement.
 
 ### Adresses et clavier de la page par photo
 
@@ -153,8 +155,8 @@ voyages:
 - `gallery_*_fr.html` / `gallery_*_en.html` - Galeries par famille
 - `*_feed_fr.html` / `*_feed_en.html` - Page par photo de chaque galerie, données dans `*_feed_data.json`
 - `especes.json` - Fiches d'espèce
-- `vignettes/` - Vignette de chaque carte, et leurs cadres (`cadres.json`)
-- `lifelist_fr.html` / `lifelist_en.html` - Toutes les observations sur une carte (non liée dans le menu)
+- `vignettes/` - Vignette de chaque photo, et leurs cadres (`cadres.json`)
+- `lifelist_fr.html` / `lifelist_en.html` - Une carte par espèce, où elle a été vue et photographiée (non liée dans le menu ; données dans `lifelist_data.json`)
 - `admin_photos.html` - Page admin (non liée dans le menu)
 
 ## Structure des fichiers
@@ -163,7 +165,7 @@ voyages:
 ├── config.yaml              # Configuration centralisée
 ├── generer_tout.py          # Script principal
 ├── generate_gallery.py      # Moteur de génération
-├── generate_lifelist.py     # Page lifelist
+├── generate_lifelist.py     # Lifelist : données et pages (lifelist.css, lifelist.js, monde.svg)
 ├── donnees.py               # Lecture de la base ebird-db
 ├── cadrer.py                # Où est l'oiseau : cadre des vignettes, photo de l'espèce
 ├── vues.py                  # Cartes des grilles et données de la page par photo

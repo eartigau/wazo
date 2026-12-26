@@ -58,28 +58,10 @@ def cadres():
         return {}
 
 
-def especes():
-    """ce que toutes les listes disent de chaque espèce : {nom latin: {'code',
-    'premiere', 'derniere', 'listes', 'lieu' et 'region' de la première
-    observation, 'points': [[latitude, longitude], ...] en dixièmes de degré}}"""
+def codes():
+    """le code eBird de chaque espèce des listes, {nom latin: code}"""
     db = base().connecter()
     try:
-        lieux = {r['sid']: r for r in db.execute(
-            'SELECT sid, nom, region FROM listes JOIN lieux USING (lieu)')}
-        points = {}
-        for r in db.execute(
-                'SELECT DISTINCT espece, CAST(ROUND(lat * 10) AS INTEGER) AS lat, '
-                'CAST(ROUND(lon * 10) AS INTEGER) AS lon FROM v_observations '
-                'WHERE espece IS NOT NULL AND lat IS NOT NULL '
-                'AND sid NOT IN (SELECT sid FROM listes_exclues)'):
-            points.setdefault(r['espece'], []).append([r['lat'], r['lon']])
-        trouvees = {}
-        for r in db.execute('SELECT latin, espece, cle, premiere, derniere, listes FROM v_lifelist'):
-            lieu = lieux[r['cle'].split()[-1]]
-            trouvees[r['latin']] = {
-                'code': r['espece'], 'premiere': r['premiere'], 'derniere': r['derniere'],
-                'listes': r['listes'], 'lieu': lieu['nom'], 'region': lieu['region'],
-                'points': points.get(r['espece'], [])}
-        return trouvees
+        return {r['latin']: r['espece'] for r in db.execute('SELECT latin, espece FROM v_lifelist')}
     finally:
         db.close()

@@ -190,7 +190,7 @@
 
     <!-- FOOTER -->
     <footer>
-        <p>Données <a href="https://ebird.org" target="_blank">eBird</a> / <a href="https://macaulaylibrary.org" target="_blank">Macaulay Library</a> · Mise à jour : 26 décembre 2026 (14h52)</p>
+        <p>Données <a href="https://ebird.org" target="_blank">eBird</a> / <a href="https://macaulaylibrary.org" target="_blank">Macaulay Library</a> · Mise à jour : 26 décembre 2026 (17h29)</p>
         <p>© Étienne Artigau · <a href="https://eartigau.github.io/index_fr.html">eartigau.github.io</a></p>
     </footer>
 
@@ -203,7 +203,7 @@
     <script src="https://unpkg.com/leaflet.markercluster@1.4.1/dist/leaflet.markercluster.js"></script>
     <script src="carto-key.js"></script>
     
-    <script src="gallery-common.js?v=4"></script>
+    <script src="gallery-common.js?v=5"></script>
     <script>
         const currentLang = 'fr';
         const especes = [{"autre": "Egyptian Goose", "c": [0.0, 0.0, 0.8889, 1.0], "lieux": {"Ponte Vecchio": {"c": [0.0, 0.0, 0.8889, 1.0], "ml": "608679995", "n": 1}}, "ml": "608679995", "n": 1, "nom": "Ouette d\u0027\u00c9gypte", "sci": "Alopochen aegyptiaca"}, {"autre": "Rock Pigeon", "c": [0.1283, 0.072, 0.6381, 0.7178], "lieux": {"Piazza della Santissima Annunziata": {"c": [0.1283, 0.072, 0.6381, 0.7178], "ml": "608684974", "n": 1}}, "ml": "608684974", "n": 1, "nom": "Pigeon biset", "sci": "Columba livia"}, {"autre": "Common Wood-Pigeon", "c": [0.1868, 0.064, 0.8132, 0.9149], "lieux": {"Cattedrale Santa Maria del Fiore": {"c": [0.0745, 0.0073, 0.9255, 0.4628], "ml": "608685038", "n": 1}, "Ponte Vecchio": {"c": [0.1868, 0.064, 0.8132, 0.9149], "ml": "608611934", "n": 2}}, "ml": "608611934", "n": 3, "nom": "Pigeon ramier", "sci": "Columba palumbus"}, {"autre": "Common Sandpiper", "c": [0.1919, 0.2937, 0.3, 0.3375], "lieux": {"Lungarno (Arno river)": {"c": [0.1919, 0.2937, 0.3, 0.3375], "ml": "608632601", "n": 1}}, "ml": "608632601", "n": 1, "nom": "Chevalier guignette", "sci": "Actitis hypoleucos"}, {"autre": "Great Cormorant", "c": [0.2848, 0.1398, 0.494, 0.5557], "lieux": {"Lungarno (Arno river)": {"c": [0.2848, 0.1398, 0.494, 0.5557], "ml": "608632600", "n": 1}}, "ml": "608632600", "n": 1, "nom": "Grand Cormoran", "sci": "Phalacrocorax carbo"}, {"autre": "Gray Heron", "c": [0.304, 0.0958, 0.696, 0.7831], "lieux": {"Lungarno (Arno river)": {"c": [0.304, 0.0958, 0.696, 0.7831], "ml": "608680075", "n": 1}}, "ml": "608680075", "n": 1, "nom": "H\u00e9ron cendr\u00e9", "sci": "Ardea cinerea"}, {"autre": "Common Kingfisher", "c": [0.5089, 0.2889, 0.3587, 0.4035], "lieux": {"Giardino di Boboli": {"c": [0.5089, 0.2889, 0.3587, 0.4035], "ml": "608680094", "n": 1}}, "ml": "608680094", "n": 1, "nom": "Martin-p\u00eacheur d\u0027Europe", "sci": "Alcedo atthis"}, {"autre": "Hooded Crow", "c": [0.0027, 0.1025, 0.7746, 0.8714], "lieux": {"Lungarno (Arno river)": {"c": [0.0027, 0.1025, 0.7746, 0.8714], "ml": "608613724", "n": 1}, "Ponte Vecchio": {"c": [0.0, 0.0316, 0.8316, 0.9356], "ml": "608612452", "n": 1}}, "ml": "608613724", "n": 2, "nom": "Corneille mantel\u00e9e", "sci": "Corvus cornix"}, {"autre": "Cetti\u0027s Warbler", "c": [0.2574, 0.3387, 0.4179, 0.4701], "lieux": {"Lungarno (Arno river)": {"c": [0.2574, 0.3387, 0.4179, 0.4701], "ml": "608680063", "n": 1}}, "ml": "608680063", "n": 1, "nom": "Bouscarle de Cetti", "sci": "Cettia cetti"}, {"autre": "Eurasian Blackbird", "c": [0.0187, 0.169, 0.7387, 0.831], "lieux": {"Piazzale Michelangelo": {"c": [0.0187, 0.169, 0.7387, 0.831], "ml": "608613840", "n": 3}}, "ml": "608613840", "n": 3, "nom": "Merle noir", "sci": "Turdus merula"}, {"autre": "European Robin", "c": [0.2804, 0.1531, 0.7196, 0.8096], "lieux": {"Giardino di Boboli": {"c": [0.2804, 0.1531, 0.7196, 0.8096], "ml": "608680084", "n": 2}}, "ml": "608680084", "n": 2, "nom": "Rougegorge familier", "sci": "Erithacus rubecula"}, {"autre": "Italian Sparrow", "c": [0.2163, 0.1051, 0.7837, 0.8816], "lieux": {"Cattedrale Santa Maria del Fiore": {"c": [0.2163, 0.1051, 0.7837, 0.8816], "ml": "608610563", "n": 4}, "Lungarno (Arno river)": {"c": [0.315, 0.1296, 0.685, 0.7706], "ml": "608680080", "n": 3}, "Ponte Vecchio": {"c": [0.035, 0.2731, 0.6369, 0.7165], "ml": "608680146", "n": 4}}, "ml": "608610563", "n": 11, "nom": "Moineau cisalpin", "sci": "Passer italiae"}];
@@ -232,7 +232,7 @@
 
         // Les espèces vues en ce lieu, avec leur photo et leur compte de photos là
         function especesDuLieu(lieu) {
-            return especes.filter(sp => sp.lieux[lieu]).map(sp => ({ ...sp, ...sp.lieux[lieu], entiere: sp.lieux[lieu].ml !== sp.ml }));
+            return especes.filter(sp => sp.lieux[lieu]).map(sp => ({ ...sp, ...sp.lieux[lieu] }));
         }
 
         function countPhotosByLocation(lieu) {

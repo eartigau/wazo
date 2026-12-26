@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap">
-    <link rel="stylesheet" href="photo.css?v=1">
+    <link rel="stylesheet" href="photo.css?v=2">
 </head>
 <body>
 {% set fr = lang == 'fr' %}
@@ -48,16 +48,8 @@
             <p id="ficheStatut" hidden></p>
             <h3>{{ 'Cette photo' if fr else 'This photo' }}</h3>
             <p id="fichePhoto"></p>
-            <div id="ficheEspece" hidden>
-                <h3>{{ "L'espèce dans mes listes" if fr else 'The species in my lists' }}</h3>
-                <dl>
-                    <dt>{{ 'Première' if fr else 'First seen' }}</dt><dd id="fichePremiere"></dd>
-                    <dt>{{ 'Dernière' if fr else 'Last seen' }}</dt><dd id="ficheDerniere"></dd>
-                    <dt>{{ 'Listes' if fr else 'Checklists' }}</dt><dd id="ficheListes"></dd>
-                </dl>
-            </div>
             <div id="carte"></div>
-            <p class="petit">{{ '● observations, au dixième de degré&nbsp;&nbsp; <b>●</b> cette photo'|safe if fr else '● sightings, to a tenth of a degree&nbsp;&nbsp; <b>●</b> this photo'|safe }}</p>
+            <p class="petit">{{ '<b>●</b> cette photo&nbsp;&nbsp; ● les autres photos'|safe if fr else '<b>●</b> this photo&nbsp;&nbsp; ● the other photos'|safe }}</p>
             <div id="ficheSons" hidden>
                 <h3>{{ 'Chant' if fr else 'Song' }}</h3>
                 <div id="listeSons"></div>
@@ -74,7 +66,7 @@
         <div id="noms"></div>
     </div>
 
-    <script src="gallery-common.js?v=4"></script>
+    <script src="gallery-common.js?v=5"></script>
     <script src="carto-key.js"></script>
     <script>
         const PAGE = {
@@ -86,6 +78,6 @@
             sons: 'sounds_gallery_{{ lang }}.html'
         };
     </script>
-    <script src="photo.js?v=2"></script>
+    <script src="photo.js?v=4"></script>
 </body>
 </html>

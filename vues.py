@@ -10,7 +10,7 @@ import json
 
 import cadrer
 
-#: les photos des cartes de toutes les pages faites jusqu'ici (cadrer.faire_vignettes)
+#: les photos de toutes les pages faites jusqu'ici (cadrer.faire_vignettes)
 vignettes = set()
 
 
@@ -39,7 +39,6 @@ def carte(espece, lang, groupe=None, par_lieu=False):
 
     une = {'sci': espece['sci'], 'nom': espece[lang], 'autre': espece['en' if lang == 'fr' else 'fr'],
            **photo(espece['photos'])}
-    vignettes.add(une['ml'])
     if groupe is not None:
         une['g'] = groupe
     if par_lieu:
@@ -66,6 +65,7 @@ def ecrire_page_par_photo(env, nom, titre_fr, titre_en, especes, retour):
                 numeros[lieu] = len(lieux)
                 lieux.append(lieu)
             ml = p['ml_catalog_number']
+            vignettes.add(ml)
             photos.append({'ml': ml, 'r': cadrer.rapport(ml), 'c': cadrer.vignette(ml), 'l': numeros[lieu],
                            'd': p.get('date_raw') or '', 's': p.get('checklist_id') or ''})
         donnees.append({'sci': espece['sci'], 'fr': espece['fr'], 'en': espece['en'],

@@ -1,0 +1,116 @@
+/* La lifelist : la liste à gauche, la carte à droite, la page n'a pas d'ascenseur
+   (au téléphone : la carte en haut, la liste dessous) */
+
+:root { --vue: #2b6cb0; --photo: #e8741a; --trait: #dfe3da; }
+
+body.lifelist { display: flex; flex-direction: column; height: 100dvh; min-height: 0; overflow: hidden; background: #fbfaf6;
+    font-family: 'Manrope', sans-serif; font-size: 12px; line-height: 1.35; }
+.lifelist main { flex: 1; min-height: 0; display: grid; grid-template-columns: 400px 1fr; }
+
+/* ---------------------------------------------------------------- la liste */
+
+#cote { display: flex; flex-direction: column; min-height: 0; border-right: 1px solid var(--trait); }
+.outils { flex: none; display: grid; gap: 5px; padding: 7px 8px; border-bottom: 1px solid var(--trait); }
+.outils h1 { font-size: 14px; font-weight: 700; color: var(--forest-green-dark); }
+#compte { margin-left: 5px; font-size: 11px; font-weight: 500; color: var(--text-medium); }
+.outils input, .outils select { min-width: 0; height: 26px; padding: 0 7px; border: 1px solid #c9d0c3; border-radius: 5px; background: #fff;
+    font: 500 11px 'Manrope', sans-serif; color: var(--text-dark); }
+.outils input { width: 100%; }
+.outils input:focus-visible, .outils select:focus-visible { outline: 2px solid var(--vue); outline-offset: -1px; }
+.choix { display: grid; grid-template-columns: 1fr 1fr 1.2fr; gap: 5px; }
+#lieuChoisi { display: flex; align-items: center; gap: 6px; padding: 2px 3px 2px 8px; border-radius: 5px; background: #dfeaf5; font-size: 11px; font-weight: 600; }
+#lieuChoisi[hidden] { display: none; }
+#lieuChoisi span { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+#lieuChoisi button { width: 20px; height: 20px; border: 0; border-radius: 4px; background: none; font-size: 15px; line-height: 1; cursor: pointer; }
+#lieuChoisi button:hover { background: #c4d8ec; }
+
+#especes { flex: 1; min-height: 0; overflow-y: auto; outline: none; }
+#especes h2 { position: sticky; top: 0; z-index: 1; padding: 3px 8px; background: #eef0e8; font-size: 11px; font-weight: 700; color: var(--forest-green-dark);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#especes h2 span { font-weight: 500; color: var(--text-medium); }
+.espece { display: grid; grid-template-columns: 104px 1fr auto; align-items: center; gap: 0 9px; width: 100%; height: 47px; padding: 0 8px;
+    border: 0; border-bottom: 1px solid #eceee8; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer;
+    content-visibility: auto; contain-intrinsic-size: auto 47px; }
+.espece:hover { background: #f2f4ed; }
+.espece.ici { background: #dfeaf5; }
+.espece:focus-visible { outline: 2px solid var(--vue); outline-offset: -2px; }
+.espece .noms { min-width: 0; }
+.espece b, .espece i { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.espece b { font-weight: 600; }
+.espece i { font-size: 10.5px; color: var(--text-medium); }
+.espece .faits { font-size: 10.5px; color: var(--text-medium); text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.espece .faits strong { display: block; font-weight: 600; color: var(--text-dark); }
+.mini { display: block; width: 104px; height: 39px; border-radius: 3px; background: #eaf0f3 url(monde.svg) center / 100% 100%; }
+.mini path { fill: none; stroke-linecap: round; }
+.mini .v { stroke: var(--vue); stroke-width: 14; }
+.mini .p { stroke: var(--photo); stroke-width: 14; }
+.vide { padding: 24px 12px; text-align: center; color: var(--text-medium); }
+
+/* ---------------------------------------------------------------- la carte */
+
+#droite { position: relative; display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+#carte { flex: 1; min-height: 0; background: #d4dadc; font: inherit; }
+#carte .leaflet-popup-content-wrapper { border-radius: 7px; }
+#carte .leaflet-popup-content { margin: 9px 11px; font: 500 11px/1.4 'Manrope', sans-serif; }
+#carte .leaflet-popup-content b { display: block; padding-right: 12px; font-size: 12px; }
+#carte .leaflet-popup-content a { color: #1f5a96; font-weight: 600; }
+.bulle-photos { display: grid; grid-template-columns: repeat(3, 72px); gap: 4px; margin-top: 6px; }
+.bulle-photos a { display: block; line-height: 0; }
+.bulle-photos img { width: 72px; height: 54px; border-radius: 4px; object-fit: cover; background: #e4e8df; }
+#legende { position: absolute; top: 8px; left: 8px; z-index: 500; display: flex; gap: 11px; padding: 4px 9px; border-radius: 6px;
+    background: rgba(255, 255, 255, .92); box-shadow: 0 1px 4px rgba(0, 0, 0, .2); font-size: 11px; font-weight: 600; }
+#legende span::before { content: ''; display: inline-block; width: 9px; height: 9px; margin-right: 5px; border-radius: 50%; background: var(--vue); }
+#legende .p::before { background: var(--photo); }
+
+/* l'espèce choisie */
+#detail { flex: none; display: grid; grid-template-columns: auto 1fr auto; gap: 0 12px; align-items: center; padding: 8px 10px; border-top: 1px solid var(--trait); }
+#detail[hidden], #ensemble[hidden] { display: none; }
+#detail .portrait { display: block; line-height: 0; }
+#detail .portrait img { width: 120px; height: 90px; border-radius: 5px; object-fit: cover; background: #e4e8df; }
+#detail h2 { font-size: 14px; font-weight: 700; }
+#detail h2 i { margin-left: 5px; font-size: 12px; font-weight: 500; color: var(--text-medium); }
+#detail p { color: var(--text-medium); }
+#detail dl { display: grid; grid-template-columns: auto 1fr; gap: 1px 9px; margin-top: 4px; }
+#detail dt { color: var(--text-medium); }
+#detail dd { font-weight: 500; }
+#detail a { color: #1f5a96; font-weight: 600; }
+#detail .liens { display: grid; gap: 4px; align-self: start; text-align: right; white-space: nowrap; }
+#detail .liens button { justify-self: end; padding: 3px 9px; border: 1px solid #c9d0c3; border-radius: 5px; background: #fff; font: 600 11px 'Manrope', sans-serif; cursor: pointer; }
+#detail .liens button:hover { background: #f2f4ed; }
+
+/* aucune : la vue d'ensemble */
+#ensemble { flex: none; display: grid; grid-template-columns: 1fr minmax(260px, 30%); gap: 0 14px; padding: 7px 10px; border-top: 1px solid var(--trait); }
+.chiffres { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px 10px; }
+.chiffres div { min-width: 0; }
+.chiffres b { display: block; font-size: 15px; line-height: 1.2; color: var(--forest-green-dark); font-variant-numeric: tabular-nums; }
+.chiffres span { display: block; font-size: 10.5px; font-weight: 600; }
+.chiffres small { display: block; font-size: 10px; color: var(--text-medium); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.annees { display: flex; flex-direction: column; min-width: 0; }
+.annees h2 { font-size: 10.5px; font-weight: 600; }
+.barres { flex: 1; min-height: 52px; display: flex; align-items: flex-end; gap: 1px; border-bottom: 1px solid #b9c1b2; }
+.barres button { flex: 1; min-width: 0; height: 100%; display: flex; align-items: flex-end; padding: 0; border: 0; background: none; cursor: pointer; }
+.barres button:disabled { cursor: default; }
+.barres i { display: block; width: 100%; border-radius: 1.5px 1.5px 0 0; background: #6f9a68; }
+.barres button:hover i, .barres button:focus-visible i { background: var(--forest-green-dark); }
+.bornes { display: flex; justify-content: space-between; font-size: 10px; color: var(--text-medium); }
+
+@media (max-width: 1250px) { .lifelist main { grid-template-columns: 350px 1fr; } .chiffres { grid-template-columns: repeat(4, 1fr); } }
+
+@media (max-width: 820px) {
+    .lifelist main { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+    #droite { flex: none; height: auto; }
+    #carte { flex: none; height: 34dvh; }
+    #cote { flex: 1; border: 0; border-top: 1px solid var(--trait); }
+    .outils h1 { display: none; }
+    .outils input, .outils select { height: 32px; font-size: 16px; }
+    .outils select { font-size: 12px; }
+    #ensemble { display: block; padding: 5px 8px; overflow-x: auto; }
+    .chiffres { display: flex; gap: 14px; }
+    .chiffres div { flex: none; max-width: 120px; }
+    .annees { display: none; }
+    #detail { grid-template-columns: auto 1fr; padding: 6px 8px; }
+    #detail .portrait img { width: 84px; height: 63px; }
+    #detail .liens { grid-column: 1 / -1; display: flex; align-items: center; gap: 14px; margin-top: 4px; }
+    #detail .liens button { margin-left: auto; order: 9; }
+    #legende { top: auto; bottom: auto; top: 6px; left: 6px; }
+}

@@ -194,7 +194,7 @@
 
     <!-- FOOTER -->
     <footer>
-        <p>Data <a href="https://ebird.org" target="_blank">eBird</a> / <a href="https://macaulaylibrary.org" target="_blank">Macaulay Library</a> · Updated: December 26<sup>th</sup>, 2026 (14h52)</p>
+        <p>Data <a href="https://ebird.org" target="_blank">eBird</a> / <a href="https://macaulaylibrary.org" target="_blank">Macaulay Library</a> · Updated: December 26<sup>th</sup>, 2026 (17h29)</p>
         <p>© Étienne Artigau · <a href="https://eartigau.github.io/index_en.html">eartigau.github.io</a></p>
     </footer>
 
@@ -207,7 +207,7 @@
     <script src="https://unpkg.com/leaflet.markercluster@1.4.1/dist/leaflet.markercluster.js"></script>
     <script src="carto-key.js"></script>
     
-    <script src="gallery-common.js?v=4"></script>
+    <script src="gallery-common.js?v=5"></script>
     <script>
         const currentLang = 'en';
         const especes = [{"autre": "Canard mandarin", "c": [0.2567, 0.0706, 0.6999, 0.7874], "lieux": {"Baden-Baden": {"c": [0.2567, 0.0706, 0.6999, 0.7874], "ml": "22362341", "n": 1}}, "ml": "22362341", "n": 1, "nom": "Mandarin Duck", "sci": "Aix galericulata"}, {"autre": "Corneille noire", "c": [0.1111, 0.0, 0.8889, 1.0], "lieux": {"Baden-Baden": {"c": [0.1111, 0.0, 0.8889, 1.0], "ml": "22362321", "n": 1}}, "ml": "22362321", "n": 1, "nom": "Carrion Crow", "sci": "Corvus corone"}, {"autre": "Merle noir", "c": [0.1258, 0.0165, 0.8742, 0.9835], "lieux": {"Bad D\u00fcrkheim": {"c": [0.1258, 0.0165, 0.8742, 0.9835], "ml": "22462281", "n": 1}, "Speyer": {"c": [0.0, 0.0, 0.8889, 1.0], "ml": "22462181", "n": 1}}, "ml": "22462281", "n": 2, "nom": "Eurasian Blackbird", "sci": "Turdus merula"}, {"autre": "Bergeronnette des ruisseaux", "c": [0.3768, 0.3546, 0.4131, 0.4653], "lieux": {"Baden-Baden": {"c": [0.3768, 0.3546, 0.4131, 0.4653], "ml": "22362331", "n": 1}}, "ml": "22362331", "n": 1, "nom": "Gray Wagtail", "sci": "Motacilla cinerea"}, {"autre": "Bergeronnette grise", "c": [0.3819, 0.2204, 0.4787, 0.5392], "lieux": {"Mummelsee": {"c": [0.3819, 0.2204, 0.4787, 0.5392], "ml": "21099451", "n": 1}}, "ml": "21099451", "n": 1, "nom": "White Wagtail", "sci": "Motacilla alba"}];
@@ -232,7 +232,7 @@
 
         // Les espèces vues en ce lieu, avec leur photo et leur compte de photos là
         function especesDuLieu(lieu) {
-            return especes.filter(sp => sp.lieux[lieu]).map(sp => ({ ...sp, ...sp.lieux[lieu], entiere: sp.lieux[lieu].ml !== sp.ml }));
+            return especes.filter(sp => sp.lieux[lieu]).map(sp => ({ ...sp, ...sp.lieux[lieu] }));
         }
 
         function countPhotosByLocation(lieu) {

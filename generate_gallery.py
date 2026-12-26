@@ -1602,24 +1602,18 @@ class EBirdGalleryGenerator:
 
 
     def generate_fiches(self, fichier: str = 'especes.json', curation: dict = None):
-        """Les fiches d'espèce de la page par photo : première et dernière
-        observations, nombre de listes, carte (au dixième de degré) et chants,
-        {nom latin: fiche}, pour les espèces du site"""
+        """Les fiches d'espèce de la page par photo : code eBird et chants, {nom
+        latin: fiche}, pour les espèces du site (rien de la lifelist : la galerie
+        parle des photos)"""
         sons = {sp['sci_name']: sp['all_sounds'] for sp in self.get_sounds_list(curation=curation)}
-        listes = donnees.especes()
+        codes = donnees.codes()
         fiches = {}
         for sp in self.get_species_list(curation=curation):
-            vue = listes.get(sp['sci_name'])
-            if not vue:
+            code = codes.get(sp['sci_name'])
+            if not code:
                 print(f"   ⚠️ Pas de fiche pour {sp['sci_name']} : absente de la lifelist")
                 continue
-            lieu = nettoyer_nom_lieu(vue['lieu'] or '')
-            pays = (vue['region'] or '').split('-')[0]
-            fiches[sp['sci_name']] = {
-                'code': vue['code'], 'd1': vue['premiere'], 'd2': vue['derniere'], 'n': vue['listes'],
-                **{f'l_{lang}': ', '.join(x for x in (lieu, traduire_lieu(pays, self.traductions, lang)) if x)
-                   for lang in ('fr', 'en')},
-                'pts': [v for point in vue['points'] for v in point]}
+            fiches[sp['sci_name']] = {'code': code}
             chants = []
             for son in sons.get(sp['sci_name'], []):
                 sonogramme = generer_sonogramme(son['ml_catalog_number']) or {}

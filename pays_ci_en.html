@@ -194,7 +194,7 @@
 
     <!-- FOOTER -->
     <footer>
-        <p>Data <a href="https://ebird.org" target="_blank">eBird</a> / <a href="https://macaulaylibrary.org" target="_blank">Macaulay Library</a> · Updated: December 26<sup>th</sup>, 2026 (14h52)</p>
+        <p>Data <a href="https://ebird.org" target="_blank">eBird</a> / <a href="https://macaulaylibrary.org" target="_blank">Macaulay Library</a> · Updated: December 26<sup>th</sup>, 2026 (17h29)</p>
         <p>© Étienne Artigau · <a href="https://eartigau.github.io/index_en.html">eartigau.github.io</a></p>
     </footer>
 
@@ -207,7 +207,7 @@
     <script src="https://unpkg.com/leaflet.markercluster@1.4.1/dist/leaflet.markercluster.js"></script>
     <script src="carto-key.js"></script>
     
-    <script src="gallery-common.js?v=4"></script>
+    <script src="gallery-common.js?v=5"></script>
     <script>
         const currentLang = 'en';
         const especes = [{"autre": "Tourterelle maill\u00e9e", "c": [0.0467, 0.0, 0.9067, 1.0], "lieux": {"Korhogo": {"c": [0.0467, 0.0, 0.9067, 1.0], "ml": "187527441", "n": 1}}, "ml": "187527441", "n": 1, "nom": "Laughing Dove", "sci": "Spilopelia senegalensis"}, {"autre": "Tisserin noir et marron", "c": [0.3481, 0.3757, 0.3, 0.3249], "lieux": {"Ville de Dabou": {"c": [0.3481, 0.3757, 0.3, 0.3249], "ml": "187527681", "n": 1}}, "ml": "187527681", "n": 1, "nom": "Chestnut-and-black Weaver", "sci": "Ploceus castaneofuscus"}, {"autre": "Veuve dominicaine", "c": [0.5453, 0.2031, 0.3, 0.3309], "lieux": {"Lagune de Dabou": {"c": [0.5453, 0.2031, 0.3, 0.3309], "ml": "187528201", "n": 1}}, "ml": "187528201", "n": 1, "nom": "Pin-tailed Whydah", "sci": "Vidua macroura"}];
@@ -230,7 +230,7 @@
 
         // Les espèces vues en ce lieu, avec leur photo et leur compte de photos là
         function especesDuLieu(lieu) {
-            return especes.filter(sp => sp.lieux[lieu]).map(sp => ({ ...sp, ...sp.lieux[lieu], entiere: sp.lieux[lieu].ml !== sp.ml }));
+            return especes.filter(sp => sp.lieux[lieu]).map(sp => ({ ...sp, ...sp.lieux[lieu] }));
         }
 
         function countPhotosByLocation(lieu) {

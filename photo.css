@@ -146,7 +146,7 @@ button { cursor: pointer; }
     background: #2a2d2a;
 }
 .mini img { position: absolute; max-width: none; }
-.mini img.au-centre { inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.mini img.faite, .mini img.au-centre { inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
 /* ---------------------------------------------------------------- les boutons */
 
@@ -258,9 +258,6 @@ body.avec-fiche #ecran { right: var(--fiche); }
 .fiche-corps .petit { margin: 5px 0 12px; font-size: 11px; color: #97a094; }
 .fiche-corps .petit b { color: #ff9d3c; }
 
-.fiche-corps dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 14px; }
-.fiche-corps dt { color: #97a094; }
-.fiche-corps dd { color: #e4e8e2; }
 
 #ficheStatut { margin-bottom: 12px; }
 #ficheStatut span {
