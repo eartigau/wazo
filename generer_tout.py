@@ -30,7 +30,9 @@ try:
 except ImportError:
     openpyxl = None  # Optional - only for threatened species
 
+import cadrer
 import donnees
+import vues
 from generate_gallery import (
     EBirdGalleryGenerator,
     verifier_tous_les_medias,
@@ -39,7 +41,6 @@ from generate_gallery import (
     formater_plage_dates,
     formater_date,
     charger_cache,
-    ecrire_feed_json,
     normaliser_nom_commun,
     normaliser_nom_scientifique
 )
@@ -1070,17 +1071,13 @@ def generer_toutes_galeries():
                             'species': []
                         }
                     
-                    # Première photo comme représentative
-                    first_photo = sp_data['photos'][0]
-                    
                     statuses_data[statut]['species'].append({
-                        'sci_name': sci_name,
-                        'common_name_fr': sp_data['common_name_fr'],
-                        'common_name_en': sp_data['common_name_en'],
-                        'ml_catalog_number': first_photo.get('ml_catalog_number', ''),
-                        'photo_count': len(sp_data['photos']),
+                        'sci': sci_name,
+                        'fr': sp_data['common_name_fr'],
+                        'en': sp_data['common_name_en'],
+                        'iucn': statut,
                         'taxon_order': sp_data['taxon_order'],
-                        'all_photos': sp_data['photos']
+                        'photos': cadrer.ranger(sp_data['photos'])
                     })
                 
                 # Trier les statuts par ordre de gravité
@@ -1096,6 +1093,8 @@ def generer_toutes_galeries():
                 
                 print(f"   📊 {total_species} espèces menacées, {total_photos} photos")
                 
+                especes = [e for status in statuses_list for e in status['species']]
+                
                 # Générer la page
                 env = Environment(loader=FileSystemLoader('.'))
                 template = env.get_template('menacees_template.html')
@@ -1104,7 +1103,7 @@ def generer_toutes_galeries():
                     html = template.render(
                         lang=lang,
                         statuses=statuses_list,
-                        status_mapping=status_mapping,
+                        cartes=[vues.carte(e, lang, e['iucn']) for e in especes],
                         total_species=total_species,
                         total_photos=total_photos,
                         menu=menu,
@@ -1116,40 +1115,9 @@ def generer_toutes_galeries():
 
                 print(f"   ✓ menacees_fr.html / menacees_en.html")
 
-                # Feed plein écran couvrant toutes les espèces menacées, par ordre de gravité de statut
-                feed_photos = []
-                for status in statuses_list:
-                    for sp in status['species']:
-                        for photo in sp['all_photos']:
-                            feed_photos.append({
-                                'ml_catalog_number': photo.get('ml_catalog_number', ''),
-                                'common_name_fr': sp['common_name_fr'],
-                                'common_name_en': sp['common_name_en'],
-                                'scientific_name': sp['sci_name'],
-                                'location': photo.get('location', ''),
-                                'location_full_fr': photo.get('location_full_fr', ''),
-                                'location_full_en': photo.get('location_full_en', ''),
-                                'date_fr': photo.get('date_fr', ''),
-                                'date_en': photo.get('date_en', ''),
-                                'latitude': photo.get('latitude'),
-                                'longitude': photo.get('longitude'),
-                                'checklist_id': photo.get('checklist_id', ''),
-                                'iucn_status': status['code']
-                            })
-
-                feed_template = env.get_template('gallery_feed_template.html')
-                ecrire_feed_json(feed_photos, 'menacees_feed_data.json')
-                with open('menacees_feed_fr.html', 'w', encoding='utf-8') as f:
-                    f.write(feed_template.render(
-                        lang='fr', gallery_title='Espèces menacées', photos=feed_photos, back_url='menacees_fr.html',
-                        data_url='menacees_feed_data.json'
-                    ))
-                with open('menacees_feed_en.html', 'w', encoding='utf-8') as f:
-                    f.write(feed_template.render(
-                        lang='en', gallery_title='Endangered species', photos=feed_photos, back_url='menacees_en.html',
-                        data_url='menacees_feed_data.json'
-                    ))
-                print(f"   ✓ menacees_feed_fr.html / menacees_feed_en.html (feed plein écran, {len(feed_photos)} photos)")
+                # La page par photo des espèces menacées, par ordre de gravité de statut
+                vues.ecrire_page_par_photo(env, 'menacees', 'Espèces menacées', 'Endangered species',
+                                           especes, retour='menacees')
     
     # ========================================
     # GALERIE DES SONS
@@ -1164,6 +1132,12 @@ def generer_toutes_galeries():
             curation=curation
         )
         total_galeries += 1
+
+    # ========================================
+    # FICHES D'ESPÈCE (page par photo)
+    # ========================================
+    if CSV_FILE == donnees.BASE:
+        generator.generate_fiches(curation=curation)
 
     # ========================================
     # LIFELIST
@@ -1356,6 +1330,8 @@ def verifier_medias():
     print("=" * 60)
     
     verifier_tous_les_medias(CSV_FILE, MEDIA_CACHE)
+    if CSV_FILE == donnees.BASE:
+        cadrer.cadrer()
 
 
 # ============================================================================
@@ -1371,7 +1347,8 @@ Usage: python generer_tout.py [commande]
 
 Commandes:
   (aucune)    Génère toutes les galeries
-  verifier    Vérifie tous les médias et met à jour le cache
+  verifier    Vérifie tous les médias, puis cherche l'oiseau dans les nouvelles photos
+  cadrer      Cherche seulement l'oiseau dans les nouvelles photos
   help        Affiche cette aide
 
 Configuration: config.yaml
@@ -1379,7 +1356,8 @@ Configuration: config.yaml
 Les données viennent de la base ebird-db (export eBird, taxonomie, type des
 médias, curation) :
   1. ebird-db maj                      prend un export plus récent s'il y en a un
-  2. python generer_tout.py verifier   dit si les nouveaux médias sont des photos
+  2. python generer_tout.py verifier   dit si les nouveaux médias sont des photos,
+                                       et où est l'oiseau (vignettes cadrées)
   3. python generer_tout.py
 
 Options:
@@ -1387,6 +1365,7 @@ Options:
   python generer_tout.py admin     - Génère uniquement la page admin (rapide)
   python generer_tout.py lifelist  - Génère uniquement la lifelist
   python generer_tout.py verifier  - Vérifie les médias en ligne
+  python generer_tout.py cadrer    - Cherche l'oiseau dans les nouvelles photos
 """)
 
 
@@ -1408,6 +1387,9 @@ if __name__ == '__main__':
         commande = sys.argv[1].lower()
         if commande == 'verifier':
             verifier_medias()
+            envoyer_donnees(charger_config())
+        elif commande == 'cadrer':
+            cadrer.cadrer()
             envoyer_donnees(charger_config())
         elif commande == 'admin':
             generer_admin_seulement()

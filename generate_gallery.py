@@ -18,7 +18,9 @@ from datetime import datetime
 from urllib.request import urlopen, Request
 from jinja2 import Environment, FileSystemLoader
 
+import cadrer
 import donnees
+import vues
 
 
 # ============================================================================
@@ -679,43 +681,6 @@ def verifier_medias(ml_numbers: list, fichier_cache: str = CACHE_FILE,
 
 
 # ============================================================================
-# DONNÉES DU FEED PLEIN ÉCRAN (fichier JSON séparé, chargé en fetch() côté client)
-# ============================================================================
-
-def construire_donnees_feed(photos: list) -> list:
-    """
-    Construit la liste de dictionnaires pour le JSON du feed plein écran, avec les mêmes
-    champs que l'ancien bloc JS en ligne dans gallery_feed_template.html (photosData).
-    """
-    data = []
-    for photo in photos:
-        lat = photo.get('latitude')
-        lng = photo.get('longitude')
-        data.append({
-            'ml': photo.get('ml_catalog_number', ''),
-            'name_fr': photo.get('common_name_fr', ''),
-            'name_en': photo.get('common_name_en', ''),
-            'scientific': photo.get('scientific_name', ''),
-            'location': photo.get('location', '') or '',
-            'location_fr': photo.get('location_full_fr', '') or '',
-            'location_en': photo.get('location_full_en', '') or '',
-            'date_fr': photo.get('date_fr', ''),
-            'date_en': photo.get('date_en', ''),
-            'lat': lat if lat else None,
-            'lng': lng if lng else None,
-            'checklist_id': photo.get('checklist_id', ''),
-            'iucn_status': photo.get('iucn_status', '') or '',
-        })
-    return data
-
-
-def ecrire_feed_json(photos: list, chemin_fichier: str):
-    """Écrit le JSON des données photo du feed plein écran (une fois par langue, mêmes données)."""
-    with open(chemin_fichier, 'w', encoding='utf-8') as f:
-        json.dump(construire_donnees_feed(photos), f, ensure_ascii=False, separators=(',', ':'))
-
-
-# ============================================================================
 # CLASSE PRINCIPALE
 # ============================================================================
 
@@ -935,24 +900,13 @@ class EBirdGalleryGenerator:
             if not photos:
                 continue
             
-            # Sélectionner la photo représentative:
-            # 1. Photo 'best' la plus récente
-            # 2. Sinon, photo la plus récente
-            best_photos = [p for p in photos if p.get('curation_status') == 'best']
-            if best_photos:
-                best_photos.sort(key=lambda x: x['date_raw'], reverse=True)
-                representative = best_photos[0]
-            else:
-                photos.sort(key=lambda x: x['date_raw'], reverse=True)
-                representative = photos[0]
-            
-            # Trier toutes les photos: best d'abord (par date desc), puis autres (par date desc)
-            best_sorted = sorted([p for p in photos if p.get('curation_status') == 'best'], 
-                                key=lambda x: x['date_raw'], reverse=True)
-            other_sorted = sorted([p for p in photos if p.get('curation_status') != 'best'], 
-                                 key=lambda x: x['date_raw'], reverse=True)
-            all_photos_sorted = best_sorted + other_sorted
-            
+            # Les favorites d'abord, puis les autres, de la plus récente à la plus
+            # ancienne ; en tête, celle qui représente l'espèce
+            photos.sort(key=lambda x: x['date_raw'], reverse=True)
+            photos.sort(key=lambda x: x.get('curation_status') != 'best')
+            all_photos_sorted = cadrer.ranger(photos)
+            representative = all_photos_sorted[0]
+
             species_list.append({
                 'sci_name': info['sci_name'],
                 'common_name_fr': info['common_name_fr'],
@@ -960,7 +914,7 @@ class EBirdGalleryGenerator:
                 'taxon_order': info['taxon_order'],
                 'family': info['family'],
                 'family_full': info['family_full'],
-                # Photo représentative (best ou plus récente)
+                # Photo représentative (voir cadrer.ranger)
                 'ml_catalog_number': representative['ml_catalog_number'],
                 'date_raw': representative['date_raw'],
                 'date_fr': representative['date_fr'],
@@ -970,7 +924,7 @@ class EBirdGalleryGenerator:
                 'latitude': representative['latitude'],
                 'longitude': representative['longitude'],
                 'checklist_id': representative['checklist_id'],
-                # Toutes les photos (triées: best d'abord)
+                # Toutes les photos, la représentative en tête
                 'all_photos': all_photos_sorted,
                 'photo_count': len(all_photos_sorted)
             })
@@ -1150,6 +1104,7 @@ class EBirdGalleryGenerator:
         # Générer (ou réutiliser depuis le cache disque) le sonogramme de chaque son
         print(f"   🎙️ Sonogrammes ({total_sounds} sons)...")
         for sp in sounds_list:
+            sp['cadre'] = cadrer.vignette(sp['best_photo_ml'])
             for sound in sp['all_sounds']:
                 resultat = generer_sonogramme(sound['ml_catalog_number'])
                 sound['sonogram_path'] = resultat['path'] if resultat else None
@@ -1460,11 +1415,7 @@ class EBirdGalleryGenerator:
         if gallery_id is None:
             gallery_id = output_base
         
-        # Ajouter statut IUCN à chaque photo
-        if iucn_statuts:
-            for photo in photos:
-                sci_name = photo.get('scientific_name', '')
-                photo['iucn_status'] = iucn_statuts.get(sci_name, '')
+        especes = vues.grouper(photos, iucn_statuts)
         
         # Date de mise à jour (aujourd'hui)
         today = datetime.now()
@@ -1479,6 +1430,7 @@ class EBirdGalleryGenerator:
             gallery_subtitle=subtitle_fr,
             gallery_id=gallery_id,
             photos=photos,
+            cartes=[vues.carte(e, 'fr', par_lieu=bool(trip_locations)) for e in especes],
             menu=menu or [],
             current_page=output_fr,
             other_lang_page=output_en,
@@ -1503,6 +1455,7 @@ class EBirdGalleryGenerator:
             gallery_subtitle=subtitle_en,
             gallery_id=gallery_id,
             photos=photos,
+            cartes=[vues.carte(e, 'en', par_lieu=bool(trip_locations)) for e in especes],
             menu=menu or [],
             current_page=output_en,
             other_lang_page=output_fr,
@@ -1522,31 +1475,8 @@ class EBirdGalleryGenerator:
 
         print(f"   ✓ {output_fr} / {output_en} ({len(photos)} photos)")
 
-        # Galerie plein écran "infinite scroll" associée : mêmes photos, un feed style
-        # Reels au lieu de la grille. La grille redirige vers ce feed au clic sur une espèce.
-        # Les données photo vont dans un JSON séparé (chargé en fetch() côté client) plutôt
-        # que dans le HTML : pour les grosses galeries, ça évite de bloquer le rendu initial
-        # le temps de parser un gros bloc JS en ligne.
-        feed_template = env.get_template('gallery_feed_template.html')
-        feed_fr = f"{output_base}_feed_fr.html"
-        feed_en = f"{output_base}_feed_en.html"
-        feed_data_file = f"{output_base}_feed_data.json"
-
-        ecrire_feed_json(photos, feed_data_file)
-
-        with open(feed_fr, 'w', encoding='utf-8') as f:
-            f.write(feed_template.render(
-                lang='fr', gallery_title=title_fr, photos=photos, back_url=output_fr,
-                data_url=feed_data_file
-            ))
-
-        with open(feed_en, 'w', encoding='utf-8') as f:
-            f.write(feed_template.render(
-                lang='en', gallery_title=title_en, photos=photos, back_url=output_en,
-                data_url=feed_data_file
-            ))
-
-        print(f"   ✓ {feed_fr} / {feed_en} (feed plein écran)")
+        # La page par photo de cette galerie : la grille y mène au clic sur une espèce
+        vues.ecrire_page_par_photo(env, output_base, title_fr, title_en, especes, retour=output_base)
 
         return output_fr, output_en
     
@@ -1608,6 +1538,11 @@ class EBirdGalleryGenerator:
         # Trier les familles par ordre phylogénétique
         sorted_families = sorted(families.values(), key=lambda x: x['order'])
         
+        # Les espèces dans l'ordre des familles, avec leur famille
+        especes = [({'sci': sp['sci_name'], 'fr': sp['common_name_fr'], 'en': sp['common_name_en'],
+                     'iucn': sp.get('iucn_status', ''), 'photos': sp['all_photos']}, fam['code'])
+                   for fam in sorted_families for sp in fam['species']]
+        
         env = Environment(loader=FileSystemLoader('.'))
         template = env.get_template(template_file)
         
@@ -1620,6 +1555,7 @@ class EBirdGalleryGenerator:
         # Version française
         html_fr = template.render(
             lang='fr',
+            cartes=[vues.carte(e, 'fr', famille) for e, famille in especes],
             families=sorted_families,
             total_species=len(species_list),
             total_families=len(sorted_families),
@@ -1638,6 +1574,7 @@ class EBirdGalleryGenerator:
         # Version anglaise
         html_en = template.render(
             lang='en',
+            cartes=[vues.carte(e, 'en', famille) for e, famille in especes],
             families=sorted_families,
             total_species=len(species_list),
             total_families=len(sorted_families),
@@ -1655,52 +1592,43 @@ class EBirdGalleryGenerator:
 
         print(f"   ✓ {output_fr} / {output_en} ({len(species_list)} espèces, {len(sorted_families)} familles)")
 
-        # Feed plein écran couvrant TOUTES les espèces, dans l'ordre des familles (phylogénétique)
-        feed_photos = []
-        for fam_data in sorted_families:
-            for sp in fam_data['species']:
-                for photo in sp['all_photos']:
-                    feed_photos.append({
-                        'ml_catalog_number': photo['ml_catalog_number'],
-                        'common_name_fr': sp['common_name_fr'],
-                        'common_name_en': sp['common_name_en'],
-                        'scientific_name': sp['sci_name'],
-                        'location': photo.get('location', ''),
-                        'location_full_fr': photo['location_full_fr'],
-                        'location_full_en': photo['location_full_en'],
-                        'date_fr': photo['date_fr'],
-                        'date_en': photo['date_en'],
-                        'latitude': photo['latitude'],
-                        'longitude': photo['longitude'],
-                        'checklist_id': photo['checklist_id'],
-                        'iucn_status': sp.get('iucn_status', '')
-                    })
-
-        feed_template = env.get_template('gallery_feed_template.html')
-        feed_fr = f"{output_base}_feed_fr.html"
-        feed_en = f"{output_base}_feed_en.html"
-        feed_data_file = f"{output_base}_feed_data.json"
-
-        # Données dans un JSON séparé (fetch() côté client) : cette galerie couvre TOUTES
-        # les espèces du site (des milliers de photos), un bloc JS en ligne de cette taille
-        # bloquait le rendu initial le temps d'être parsé au complet.
-        ecrire_feed_json(feed_photos, feed_data_file)
-
-        with open(feed_fr, 'w', encoding='utf-8') as f:
-            f.write(feed_template.render(
-                lang='fr', gallery_title='Toutes les espèces', photos=feed_photos, back_url=output_fr,
-                data_url=feed_data_file
-            ))
-
-        with open(feed_en, 'w', encoding='utf-8') as f:
-            f.write(feed_template.render(
-                lang='en', gallery_title='All species', photos=feed_photos, back_url=output_en,
-                data_url=feed_data_file
-            ))
-
-        print(f"   ✓ {feed_fr} / {feed_en} (feed plein écran, {len(feed_photos)} photos)")
+        # La page par photo de toutes les espèces, dans le même ordre
+        vues.ecrire_page_par_photo(env, output_base, 'Toutes les espèces', 'All species',
+                                   [e for e, _ in especes], retour=output_base)
 
         return output_fr, output_en
+
+
+    def generate_fiches(self, fichier: str = 'especes.json', curation: dict = None):
+        """Les fiches d'espèce de la page par photo : première et dernière
+        observations, nombre de listes, carte (au dixième de degré) et chants,
+        {nom latin: fiche}, pour les espèces du site"""
+        sons = {sp['sci_name']: sp['all_sounds'] for sp in self.get_sounds_list(curation=curation)}
+        listes = donnees.especes()
+        fiches = {}
+        for sp in self.get_species_list(curation=curation):
+            vue = listes.get(sp['sci_name'])
+            if not vue:
+                print(f"   ⚠️ Pas de fiche pour {sp['sci_name']} : absente de la lifelist")
+                continue
+            lieu = nettoyer_nom_lieu(vue['lieu'] or '')
+            pays = (vue['region'] or '').split('-')[0]
+            fiches[sp['sci_name']] = {
+                'code': vue['code'], 'd1': vue['premiere'], 'd2': vue['derniere'], 'n': vue['listes'],
+                **{f'l_{lang}': ', '.join(x for x in (lieu, traduire_lieu(pays, self.traductions, lang)) if x)
+                   for lang in ('fr', 'en')},
+                'pts': [v for point in vue['points'] for v in point]}
+            chants = []
+            for son in sons.get(sp['sci_name'], []):
+                sonogramme = generer_sonogramme(son['ml_catalog_number']) or {}
+                chants.append({'ml': son['ml_catalog_number'], 'd': son['date_raw'],
+                               'fr': son['location_full_fr'], 'en': son['location_full_en'],
+                               'img': sonogramme.get('path'), 't': sonogramme.get('duration')})
+            if chants:
+                fiches[sp['sci_name']]['sons'] = chants
+        with open(fichier, 'w', encoding='utf-8') as f:
+            json.dump(fiches, f, ensure_ascii=False, separators=(',', ':'))
+        print(f"\n🪪 {fichier} ({len(fiches)} fiches, {sum('sons' in f for f in fiches.values())} avec un chant)")
 
 
 def verifier_tous_les_medias(csv_file: str, cache_file: str = CACHE_FILE,

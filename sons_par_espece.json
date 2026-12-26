@@ -6,7 +6,7 @@
     "taxon_order": 276,
     "family": "Anatidae",
     "family_full": "Anatidae (Ducks, Geese, and Waterfowl)",
-    "best_photo_ml": "666245773",
+    "best_photo_ml": "466012691",
     "all_sounds": [
       {
         "ml_catalog_number": "666234487",
@@ -94,7 +94,7 @@
     "taxon_order": 1981,
     "family": "Columbidae",
     "family_full": "Columbidae (Pigeons and Doves)",
-    "best_photo_ml": "661280180",
+    "best_photo_ml": "661280257",
     "all_sounds": [
       {
         "ml_catalog_number": "661071779",
@@ -283,7 +283,7 @@
     "taxon_order": 5801,
     "family": "Recurvirostridae",
     "family_full": "Recurvirostridae (Stilts and Avocets)",
-    "best_photo_ml": "621754497",
+    "best_photo_ml": "466034941",
     "all_sounds": [
       {
         "ml_catalog_number": "621569008",
@@ -308,7 +308,7 @@
     "taxon_order": 6029,
     "family": "Jacanidae",
     "family_full": "Jacanidae (Jacanas)",
-    "best_photo_ml": "660541585",
+    "best_photo_ml": "660545263",
     "all_sounds": [
       {
         "ml_catalog_number": "660541710",
@@ -333,7 +333,7 @@
     "taxon_order": 6504,
     "family": "Laridae",
     "family_full": "Laridae (Gulls, Terns, and Skimmers)",
-    "best_photo_ml": "360394741",
+    "best_photo_ml": "121247351",
     "all_sounds": [
       {
         "ml_catalog_number": "366597921",
@@ -434,7 +434,7 @@
     "taxon_order": 8337,
     "family": "Accipitridae",
     "family_full": "Accipitridae (Hawks, Eagles, and Kites)",
-    "best_photo_ml": "656125609",
+    "best_photo_ml": "625363066",
     "all_sounds": [
       {
         "ml_catalog_number": "665454395",
@@ -485,7 +485,7 @@
     "taxon_order": 9282,
     "family": "Strigidae",
     "family_full": "Strigidae (Owls)",
-    "best_photo_ml": "634963168",
+    "best_photo_ml": "634963194",
     "all_sounds": [
       {
         "ml_catalog_number": "634960470",
@@ -560,7 +560,7 @@
     "taxon_order": 11197,
     "family": "Picidae",
     "family_full": "Picidae (Woodpeckers)",
-    "best_photo_ml": "628686776",
+    "best_photo_ml": "34433131",
     "all_sounds": [
       {
         "ml_catalog_number": "393259391",
@@ -585,7 +585,7 @@
     "taxon_order": 11504,
     "family": "Picidae",
     "family_full": "Picidae (Woodpeckers)",
-    "best_photo_ml": "401588511",
+    "best_photo_ml": "87498771",
     "all_sounds": [
       {
         "ml_catalog_number": "142444811",
@@ -635,7 +635,7 @@
     "taxon_order": 11840,
     "family": "Picidae",
     "family_full": "Picidae (Woodpeckers)",
-    "best_photo_ml": "635778299",
+    "best_photo_ml": "520261551",
     "all_sounds": [
       {
         "ml_catalog_number": "351672811",
@@ -748,7 +748,7 @@
     "taxon_order": 12902,
     "family": "Psittacidae",
     "family_full": "Psittacidae (New World and African Parrots)",
-    "best_photo_ml": "615370840",
+    "best_photo_ml": "435155281",
     "all_sounds": [
       {
         "ml_catalog_number": "439461251",
@@ -848,7 +848,7 @@
     "taxon_order": 14683,
     "family": "Furnariidae",
     "family_full": "Furnariidae (Ovenbirds and Woodcreepers)",
-    "best_photo_ml": "437664041",
+    "best_photo_ml": "22451221",
     "all_sounds": [
       {
         "ml_catalog_number": "437792601",
@@ -886,7 +886,7 @@
     "taxon_order": 16063,
     "family": "Tityridae",
     "family_full": "Tityridae (Tityras and Allies)",
-    "best_photo_ml": "661342821",
+    "best_photo_ml": "661342914",
     "all_sounds": [
       {
         "ml_catalog_number": "661072013",
@@ -1037,7 +1037,7 @@
     "taxon_order": 17224,
     "family": "Tyrannidae",
     "family_full": "Tyrannidae (Tyrant Flycatchers)",
-    "best_photo_ml": "437271541",
+    "best_photo_ml": "22449341",
     "all_sounds": [
       {
         "ml_catalog_number": "436100911",
@@ -1113,7 +1113,7 @@
     "taxon_order": 17428,
     "family": "Tyrannidae",
     "family_full": "Tyrannidae (Tyrant Flycatchers)",
-    "best_photo_ml": "635598737",
+    "best_photo_ml": "22450441",
     "all_sounds": [
       {
         "ml_catalog_number": "635542607",
@@ -1138,7 +1138,7 @@
     "taxon_order": 17429,
     "family": "Tyrannidae",
     "family_full": "Tyrannidae (Tyrant Flycatchers)",
-    "best_photo_ml": "660612178",
+    "best_photo_ml": "660612393",
     "all_sounds": [
       {
         "ml_catalog_number": "660611398",
@@ -1188,7 +1188,7 @@
     "taxon_order": 17553,
     "family": "Tyrannidae",
     "family_full": "Tyrannidae (Tyrant Flycatchers)",
-    "best_photo_ml": "660281980",
+    "best_photo_ml": "660284712",
     "all_sounds": [
       {
         "ml_catalog_number": "661152077",
@@ -1277,7 +1277,7 @@
     "taxon_order": 19319,
     "family": "Vireonidae",
     "family_full": "Vireonidae (Vireos, Shrike-Babblers, and Erpornis)",
-    "best_photo_ml": "598288891",
+    "best_photo_ml": "598310281",
     "all_sounds": [
       {
         "ml_catalog_number": "598318091",
@@ -1302,7 +1302,7 @@
     "taxon_order": 19322,
     "family": "Vireonidae",
     "family_full": "Vireonidae (Vireos, Shrike-Babblers, and Erpornis)",
-    "best_photo_ml": "657179300",
+    "best_photo_ml": "65721131",
     "all_sounds": [
       {
         "ml_catalog_number": "586982411",
@@ -1491,7 +1491,7 @@
     "taxon_order": 21395,
     "family": "Corvidae",
     "family_full": "Corvidae (Crows, Jays, and Magpies)",
-    "best_photo_ml": "34748961",
+    "best_photo_ml": "34434891",
     "all_sounds": [
       {
         "ml_catalog_number": "616038955",
@@ -1516,7 +1516,7 @@
     "taxon_order": 21410,
     "family": "Corvidae",
     "family_full": "Corvidae (Crows, Jays, and Magpies)",
-    "best_photo_ml": "540020891",
+    "best_photo_ml": "538022651",
     "all_sounds": [
       {
         "ml_catalog_number": "538019431",
@@ -1591,7 +1591,7 @@
     "taxon_order": 21656,
     "family": "Corvidae",
     "family_full": "Corvidae (Crows, Jays, and Magpies)",
-    "best_photo_ml": "615578145",
+    "best_photo_ml": "118099751",
     "all_sounds": [
       {
         "ml_catalog_number": "665906437",
@@ -1629,7 +1629,7 @@
     "taxon_order": 21669,
     "family": "Corvidae",
     "family_full": "Corvidae (Crows, Jays, and Magpies)",
-    "best_photo_ml": "51320101",
+    "best_photo_ml": "51320111",
     "all_sounds": [
       {
         "ml_catalog_number": "643131317",
@@ -1693,7 +1693,7 @@
     "taxon_order": 21674,
     "family": "Corvidae",
     "family_full": "Corvidae (Crows, Jays, and Magpies)",
-    "best_photo_ml": "639815601",
+    "best_photo_ml": "22576691",
     "all_sounds": [
       {
         "ml_catalog_number": "465526651",
@@ -1718,7 +1718,7 @@
     "taxon_order": 21721,
     "family": "Corvidae",
     "family_full": "Corvidae (Crows, Jays, and Magpies)",
-    "best_photo_ml": "598310941",
+    "best_photo_ml": "360391651",
     "all_sounds": [
       {
         "ml_catalog_number": "537687041",
@@ -1856,7 +1856,7 @@
     "taxon_order": 22370,
     "family": "Remizidae",
     "family_full": "Remizidae (Penduline-Tits)",
-    "best_photo_ml": "540369241",
+    "best_photo_ml": "540370271",
     "all_sounds": [
       {
         "ml_catalog_number": "537686371",
@@ -1981,7 +1981,7 @@
     "taxon_order": 25542,
     "family": "Paradoxornithidae",
     "family_full": "Paradoxornithidae (Parrotbills)",
-    "best_photo_ml": "599886571",
+    "best_photo_ml": "599887001",
     "all_sounds": [
       {
         "ml_catalog_number": "551449281",
@@ -2006,7 +2006,7 @@
     "taxon_order": 26992,
     "family": "Regulidae",
     "family_full": "Regulidae (Kinglets)",
-    "best_photo_ml": "222904191",
+    "best_photo_ml": "21099101",
     "all_sounds": [
       {
         "ml_catalog_number": "665454394",
@@ -2057,7 +2057,7 @@
     "taxon_order": 27033,
     "family": "Sittidae",
     "family_full": "Sittidae (Nuthatches)",
-    "best_photo_ml": "669942474",
+    "best_photo_ml": "22578001",
     "all_sounds": [
       {
         "ml_catalog_number": "647020831",
@@ -2120,7 +2120,7 @@
     "taxon_order": 27114,
     "family": "Sittidae",
     "family_full": "Sittidae (Nuthatches)",
-    "best_photo_ml": "666413271",
+    "best_photo_ml": "107355151",
     "all_sounds": [
       {
         "ml_catalog_number": "666284582",
@@ -2170,7 +2170,7 @@
     "taxon_order": 27175,
     "family": "Certhiidae",
     "family_full": "Certhiidae (Treecreepers)",
-    "best_photo_ml": "656125494",
+    "best_photo_ml": "22493271",
     "all_sounds": [
       {
         "ml_catalog_number": "665841601",
@@ -2208,7 +2208,7 @@
     "taxon_order": 27193,
     "family": "Certhiidae",
     "family_full": "Certhiidae (Treecreepers)",
-    "best_photo_ml": "622239692",
+    "best_photo_ml": "622239806",
     "all_sounds": [
       {
         "ml_catalog_number": "468711541",
@@ -2284,7 +2284,7 @@
     "taxon_order": 27288,
     "family": "Polioptilidae",
     "family_full": "Polioptilidae (Gnatcatchers)",
-    "best_photo_ml": "540020591",
+    "best_photo_ml": "540021701",
     "all_sounds": [
       {
         "ml_catalog_number": "539933971",
@@ -2334,7 +2334,7 @@
     "taxon_order": 27347,
     "family": "Troglodytidae",
     "family_full": "Troglodytidae (Wrens)",
-    "best_photo_ml": "592886881",
+    "best_photo_ml": "170290661",
     "all_sounds": [
       {
         "ml_catalog_number": "375796821",
@@ -2422,7 +2422,7 @@
     "taxon_order": 27455,
     "family": "Troglodytidae",
     "family_full": "Troglodytidae (Wrens)",
-    "best_photo_ml": "487486761",
+    "best_photo_ml": "234518641",
     "all_sounds": [
       {
         "ml_catalog_number": "666791080",
@@ -2460,7 +2460,7 @@
     "taxon_order": 27495,
     "family": "Troglodytidae",
     "family_full": "Troglodytidae (Wrens)",
-    "best_photo_ml": "34523661",
+    "best_photo_ml": "34523671",
     "all_sounds": [
       {
         "ml_catalog_number": "452601141",
@@ -2485,7 +2485,7 @@
     "taxon_order": 27505,
     "family": "Troglodytidae",
     "family_full": "Troglodytidae (Wrens)",
-    "best_photo_ml": "105332801",
+    "best_photo_ml": "71488601",
     "all_sounds": [
       {
         "ml_catalog_number": "635542536",
@@ -2548,7 +2548,7 @@
     "taxon_order": 27986,
     "family": "Sturnidae",
     "family_full": "Sturnidae (Starlings)",
-    "best_photo_ml": "627963894",
+    "best_photo_ml": "22461941",
     "all_sounds": [
       {
         "ml_catalog_number": "402654911",
@@ -2598,7 +2598,7 @@
     "taxon_order": 28280,
     "family": "Mimidae",
     "family_full": "Mimidae (Mockingbirds and Thrashers)",
-    "best_photo_ml": "660638678",
+    "best_photo_ml": "660552261",
     "all_sounds": [
       {
         "ml_catalog_number": "660687908",
@@ -2711,7 +2711,7 @@
     "taxon_order": 28511,
     "family": "Turdidae",
     "family_full": "Turdidae (Thrushes and Allies)",
-    "best_photo_ml": "646147892",
+    "best_photo_ml": "627969728",
     "all_sounds": [
       {
         "ml_catalog_number": "634343176",
@@ -2749,7 +2749,7 @@
     "taxon_order": 28525,
     "family": "Turdidae",
     "family_full": "Turdidae (Thrushes and Allies)",
-    "best_photo_ml": "657857981",
+    "best_photo_ml": "619303910",
     "all_sounds": [
       {
         "ml_catalog_number": "576031631",
@@ -2787,7 +2787,7 @@
     "taxon_order": 28954,
     "family": "Turdidae",
     "family_full": "Turdidae (Thrushes and Allies)",
-    "best_photo_ml": "661280299",
+    "best_photo_ml": "660545456",
     "all_sounds": [
       {
         "ml_catalog_number": "660408497",
@@ -2825,7 +2825,7 @@
     "taxon_order": 29005,
     "family": "Muscicapidae",
     "family_full": "Muscicapidae (Old World Flycatchers)",
-    "best_photo_ml": "467459241",
+    "best_photo_ml": "107521541",
     "all_sounds": [
       {
         "ml_catalog_number": "464817851",
@@ -2850,7 +2850,7 @@
     "taxon_order": 29820,
     "family": "Muscicapidae",
     "family_full": "Muscicapidae (Old World Flycatchers)",
-    "best_photo_ml": "639035501",
+    "best_photo_ml": "107408211",
     "all_sounds": [
       {
         "ml_catalog_number": "468549361",
@@ -2925,7 +2925,7 @@
     "taxon_order": 32333,
     "family": "Fringillidae",
     "family_full": "Fringillidae (Finches, Euphonias, and Allies)",
-    "best_photo_ml": "132014461",
+    "best_photo_ml": "132014471",
     "all_sounds": [
       {
         "ml_catalog_number": "635604549",
@@ -3026,7 +3026,7 @@
     "taxon_order": 32823,
     "family": "Fringillidae",
     "family_full": "Fringillidae (Finches, Euphonias, and Allies)",
-    "best_photo_ml": "468714461",
+    "best_photo_ml": "22435681",
     "all_sounds": [
       {
         "ml_catalog_number": "468714251",
@@ -3051,7 +3051,7 @@
     "taxon_order": 32849,
     "family": "Fringillidae",
     "family_full": "Fringillidae (Finches, Euphonias, and Allies)",
-    "best_photo_ml": "166075251",
+    "best_photo_ml": "22586551",
     "all_sounds": [
       {
         "ml_catalog_number": "642655878",
@@ -3102,7 +3102,7 @@
     "taxon_order": 32928,
     "family": "Calcariidae",
     "family_full": "Calcariidae (Longspurs and Snow Buntings)",
-    "best_photo_ml": "419403411",
+    "best_photo_ml": "274727591",
     "all_sounds": [
       {
         "ml_catalog_number": "629034237",
@@ -3227,7 +3227,7 @@
     "taxon_order": 33455,
     "family": "Passerellidae",
     "family_full": "Passerellidae (New World Sparrows)",
-    "best_photo_ml": "648712417",
+    "best_photo_ml": "505588871",
     "all_sounds": [
       {
         "ml_catalog_number": "665001260",
@@ -3252,7 +3252,7 @@
     "taxon_order": 33598,
     "family": "Passerellidae",
     "family_full": "Passerellidae (New World Sparrows)",
-    "best_photo_ml": "620948255",
+    "best_photo_ml": "551280611",
     "all_sounds": [
       {
         "ml_catalog_number": "551008011",
@@ -3277,7 +3277,7 @@
     "taxon_order": 34020,
     "family": "Icteridae",
     "family_full": "Icteridae (Troupials and Allies)",
-    "best_photo_ml": "656125714",
+    "best_photo_ml": "161918121",
     "all_sounds": [
       {
         "ml_catalog_number": "619391197",
@@ -3315,7 +3315,7 @@
     "taxon_order": 34081,
     "family": "Icteridae",
     "family_full": "Icteridae (Troupials and Allies)",
-    "best_photo_ml": "660930044",
+    "best_photo_ml": "660181854",
     "all_sounds": [
       {
         "ml_catalog_number": "660280323",
@@ -3340,7 +3340,7 @@
     "taxon_order": 34170,
     "family": "Icteridae",
     "family_full": "Icteridae (Troupials and Allies)",
-    "best_photo_ml": "439462321",
+    "best_photo_ml": "439463111",
     "all_sounds": [
       {
         "ml_catalog_number": "435531621",
@@ -3365,7 +3365,7 @@
     "taxon_order": 34192,
     "family": "Parulidae",
     "family_full": "Parulidae (New World Warblers)",
-    "best_photo_ml": "234518741",
+    "best_photo_ml": "213653481",
     "all_sounds": [
       {
         "ml_catalog_number": "635360544",
@@ -3390,7 +3390,7 @@
     "taxon_order": 34211,
     "family": "Parulidae",
     "family_full": "Parulidae (New World Warblers)",
-    "best_photo_ml": "450793781",
+    "best_photo_ml": "360324361",
     "all_sounds": [
       {
         "ml_catalog_number": "636338802",
@@ -3428,7 +3428,7 @@
     "taxon_order": 34220,
     "family": "Parulidae",
     "family_full": "Parulidae (New World Warblers)",
-    "best_photo_ml": "22493731",
+    "best_photo_ml": "22493741",
     "all_sounds": [
       {
         "ml_catalog_number": "621062273",
@@ -3453,7 +3453,7 @@
     "taxon_order": 34268,
     "family": "Parulidae",
     "family_full": "Parulidae (New World Warblers)",
-    "best_photo_ml": "665963686",
+    "best_photo_ml": "22362501",
     "all_sounds": [
       {
         "ml_catalog_number": "658042252",
@@ -3478,7 +3478,7 @@
     "taxon_order": 34297,
     "family": "Parulidae",
     "family_full": "Parulidae (New World Warblers)",
-    "best_photo_ml": "657179114",
+    "best_photo_ml": "657301801",
     "all_sounds": [
       {
         "ml_catalog_number": "348696581",
@@ -3503,7 +3503,7 @@
     "taxon_order": 34298,
     "family": "Parulidae",
     "family_full": "Parulidae (New World Warblers)",
-    "best_photo_ml": "487486751",
+    "best_photo_ml": "161684461",
     "all_sounds": [
       {
         "ml_catalog_number": "457378691",
@@ -3616,7 +3616,7 @@
     "taxon_order": 34460,
     "family": "Parulidae",
     "family_full": "Parulidae (New World Warblers)",
-    "best_photo_ml": "666714490",
+    "best_photo_ml": "34930871",
     "all_sounds": [
       {
         "ml_catalog_number": "634655230",
@@ -3666,7 +3666,7 @@
     "taxon_order": 34768,
     "family": "Cardinalidae",
     "family_full": "Cardinalidae (Cardinals and Allies)",
-    "best_photo_ml": "649626137",
+    "best_photo_ml": "404455671",
     "all_sounds": [
       {
         "ml_catalog_number": "665174183",
@@ -3730,7 +3730,7 @@
     "taxon_order": 34862,
     "family": "Cardinalidae",
     "family_full": "Cardinalidae (Cardinals and Allies)",
-    "best_photo_ml": "351793661",
+    "best_photo_ml": "351795171",
     "all_sounds": [
       {
         "ml_catalog_number": "351761651",
@@ -3755,7 +3755,7 @@
     "taxon_order": 35622,
     "family": "Thraupidae",
     "family_full": "Thraupidae (Tanagers and Allies)",
-    "best_photo_ml": "437653441",
+    "best_photo_ml": "435156631",
     "all_sounds": [
       {
         "ml_catalog_number": "436361121",

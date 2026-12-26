@@ -9,7 +9,10 @@ Générateur de galeries photos bilingues (français/anglais) à partir de vos d
 - **Galeries par famille taxonomique** avec icônes
 - **Ajouts récents** (3 derniers mois ou 50 dernières photos)
 - **Meilleures photos** - galerie des photos marquées "best"
-- **Lightbox** avec carte de localisation et navigation
+- **Vignettes cadrées sur l'oiseau**, et la meilleure photo de chaque espèce en tête
+- **Page par photo** en plein écran : les photos d'une espèce de gauche à droite,
+  les espèces de haut en bas, au doigt ou au clavier ; chaque photo a son adresse
+- **Fiche d'espèce** : première observation, nombre de listes, carte, chant
 - **Bilingue** français/anglais avec basculement facile
 - **Page admin** pour la curation des photos (best/inclus/rejeté)
 
@@ -45,12 +48,39 @@ Sans cette base, `config.yaml` accepte aussi des chemins de fichiers :
 ### Première utilisation
 
 ```bash
-# 1. Vérifier les nouveaux médias (photo ou son)
+# 1. Vérifier les nouveaux médias (photo ou son) et y chercher l'oiseau
 python generer_tout.py verifier
 
 # 2. Générer toutes les galeries
 python generer_tout.py
 ```
+
+### Vignettes et photo de chaque espèce
+
+`cadrer.py` regarde chaque photo une fois (environ 0,4 s) avec le détecteur
+d'oiseaux et d'yeux de patchnames (`pip install --no-deps -e` de son dossier) :
+place de l'oiseau, œil, netteté. Le résultat est gardé dans `ebird-db`
+(`donnees/cadres.csv`). Il sert à cadrer les vignettes et à choisir la photo qui
+représente l'espèce quand aucune n'est marquée "best" : l'oiseau grand, net,
+entier, l'œil visible ; à peu près égales, la plus récente.
+`python generer_tout.py verifier` le fait pour les nouvelles photos,
+`python generer_tout.py cadrer` ne fait que cela, `python cadrer.py NUMERO`
+regarde de nouveau une photo. Sans patchnames, les vignettes sont cadrées au
+centre.
+
+### Adresses et clavier de la page par photo
+
+`species_list_feed_fr.html?photo=<numéro ML>` ouvre une photo ; l'adresse suit la
+photo affichée et ne change pas quand des espèces s'ajoutent. Les anciennes
+adresses (`?s=<rang>`) marchent encore.
+
+| touche | |
+|---|---|
+| ← → | photo précédente, suivante |
+| ↑ ↓ | espèce précédente, suivante |
+| espace, maj + espace | avancer, reculer |
+| i | la fiche de l'espèce |
+| Échap | fermer la fiche, sinon revenir à la galerie |
 
 ### Curation des photos
 
@@ -116,6 +146,8 @@ voyages:
 - `familles_index_fr.html` / `familles_index_en.html` - Index des familles
 - `voyage_*_fr.html` / `voyage_*_en.html` - Galeries par voyage
 - `gallery_*_fr.html` / `gallery_*_en.html` - Galeries par famille
+- `*_feed_fr.html` / `*_feed_en.html` - Page par photo de chaque galerie, données dans `*_feed_data.json`
+- `especes.json` - Fiches d'espèce
 - `lifelist_fr.html` / `lifelist_en.html` - Toutes les observations sur une carte (non liée dans le menu)
 - `admin_photos.html` - Page admin (non liée dans le menu)
 
@@ -127,8 +159,13 @@ voyages:
 ├── generate_gallery.py      # Moteur de génération
 ├── generate_lifelist.py     # Page lifelist
 ├── donnees.py               # Lecture de la base ebird-db
+├── cadrer.py                # Où est l'oiseau : cadre des vignettes, photo de l'espèce
+├── vues.py                  # Cartes des grilles et données de la page par photo
 ├── gallery.css              # Styles (thème nature)
+├── gallery-common.js        # Grille d'espèces, recherche, vignettes, lecteur de chant
+├── photo.css, photo.js      # Page par photo
 ├── gallery_template.html    # Template galeries
+├── gallery_feed_template.html   # Template de la page par photo
 ├── species_list_template.html
 ├── voyages_index_template.html
 ├── familles_index_template.html

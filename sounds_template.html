@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <title>{% if lang == 'fr' %}Sons{% else %}Sounds{% endif %}</title>
-    <link rel="stylesheet" href="gallery.css?v=2">
+    <link rel="stylesheet" href="gallery.css?v=3">
     <style>
         .sound-species {
             display: flex;
@@ -14,24 +14,18 @@
             padding: 14px 0;
             border-bottom: 1px solid var(--sage-light, #ddd);
         }
-        .sound-species-photo-wrapper {
-            flex: 0 0 110px;
-            width: 110px;
-            border-radius: 10px;
-            overflow: hidden;
-            background: var(--bg-white);
-            display: flex;
-            align-items: center;
-            justify-content: center;
+        .sound-species-list {
+            max-width: 760px;
+            padding: 0 20px;
         }
-        .sound-species-photo-wrapper img {
-            width: 100%;
-            height: auto;
-            display: block;
+        .sound-species-photo-wrapper {
+            flex: 0 0 150px;
         }
         .sound-species-photo-wrapper .no-photo-icon {
             width: 100%;
-            height: 80px;
+            aspect-ratio: 4 / 3;
+            border-radius: 6px;
+            background: #e4e8df;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -46,15 +40,16 @@
             margin-bottom: 8px;
         }
         .sound-species-name .species-common {
-            font-family: 'Lora', Georgia, serif;
-            font-size: 19px;
+            display: inline;
+            padding: 0;
+            font-size: 17px;
             font-weight: 600;
             color: var(--forest-green, #2d5a27);
             margin-right: 8px;
         }
         .sound-species-name .species-sci {
-            font-style: italic;
-            color: var(--text-medium, #777);
+            display: inline;
+            padding: 0;
             font-size: 14px;
         }
         .sound-list {
@@ -103,7 +98,9 @@
         }
         @media (max-width: 600px) {
             .sound-species { flex-direction: column; gap: 12px; }
-            .sound-species-photo-wrapper { width: 90px; height: 90px; }
+            .sound-species-body { width: 100%; }
+            .sound-player { max-width: none; }
+            .sound-species-photo-wrapper { flex: none; width: 150px; }
         }
     </style>
 </head>
@@ -124,13 +121,13 @@
             </ul>
 
             <!-- Sélecteur de langue -->
-            <div class="lang-switch" style="display: flex; flex-direction: row; align-items: center; gap: 0; background: #f5f3f0; border-radius: 20px; padding: 4px;">
+            <div class="lang-switch">
                 {% if lang == 'fr' %}
-                <span class="lang-btn active" style="display: inline-flex; align-items: center; justify-content: center; padding: 6px 14px; border-radius: 16px; font-size: 13px; font-weight: 600; background: #2d5a27; color: white;">FR</span>
-                <a href="{{ other_lang_page }}" class="lang-btn" title="English" style="display: inline-flex; align-items: center; justify-content: center; padding: 6px 14px; border-radius: 16px; font-size: 13px; font-weight: 600; background: transparent; color: #7a8a7a; text-decoration: none;">EN</a>
+                <span class="lang-btn active">FR</span>
+                <a href="{{ other_lang_page }}" class="lang-btn" title="English">EN</a>
                 {% else %}
-                <a href="{{ other_lang_page }}" class="lang-btn" title="Français" style="display: inline-flex; align-items: center; justify-content: center; padding: 6px 14px; border-radius: 16px; font-size: 13px; font-weight: 600; background: transparent; color: #7a8a7a; text-decoration: none;">FR</a>
-                <span class="lang-btn active" style="display: inline-flex; align-items: center; justify-content: center; padding: 6px 14px; border-radius: 16px; font-size: 13px; font-weight: 600; background: #2d5a27; color: white;">EN</span>
+                <a href="{{ other_lang_page }}" class="lang-btn" title="Français">FR</a>
+                <span class="lang-btn active">EN</span>
                 {% endif %}
             </div>
         </div>
@@ -146,13 +143,14 @@
     </div>
 
     <!-- LISTE DES ESPÈCES AVEC SONS -->
-    <div class="species-list-container" style="max-width: 900px; margin: 0 auto; padding: 0 20px;">
+    <div class="sound-species-list">
         {% for sp in species_list %}
-        <div class="sound-species">
+        <div class="sound-species" id="{{ sp.sci_name|replace(' ', '_') }}">
             <div class="sound-species-photo-wrapper">
                 {% if sp.best_photo_ml %}
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/{{ sp.best_photo_ml }}/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_{{ lang }}.html?photo={{ sp.best_photo_ml }}"
+                   data-ml="{{ sp.best_photo_ml }}" data-cadre='{{ sp.cadre|tojson }}'
+                   aria-label="{% if lang == 'fr' %}Photos : {{ sp.common_name_fr }}{% else %}Photos: {{ sp.common_name_en }}{% endif %}"></a>
                 {% else %}
                 <span class="no-photo-icon">🎵</span>
                 {% endif %}
@@ -195,74 +193,11 @@
     </footer>
 
     <!-- SCRIPTS -->
-    <script src="gallery-common.js"></script>
+    <script src="gallery-common.js?v=3"></script>
     <script>
-        // Sonogramme défilant synchronisé avec la lecture. Le sonogramme CDN de Cornell
-        // ne correspond pas dans le temps au fichier mp3 réel : les sonogrammes ici sont
-        // générés côté serveur avec ffmpeg à partir du mp3 exact (mêmes px/seconde que
-        // le calcul ci-dessous), et la durée exacte est passée via data-duration.
-        const PLAYHEAD_FRACTION = 0.35;
-        // Écart résiduel constaté entre la durée mesurée (ffprobe) et la fin réelle de la
-        // lecture dans le navigateur (décodeur mp3 différent) : le son se termine un peu
-        // avant la durée rapportée, donc on comprime légèrement l'échelle pour rester
-        // synchronisé jusqu'à la toute fin.
-        const END_TRIM_SECONDS = 0.3;
-
-        function initSoundPlayer(playerEl) {
-            const audio = playerEl.querySelector('audio');
-            const sonoImg = playerEl.querySelector('.sono-img');
-            const playhead = playerEl.querySelector('.playhead');
-            const wrap = playerEl.querySelector('.sono-wrap');
-            if (!audio) return;
-
-            const serverDuration = parseFloat(playerEl.dataset.duration) || 0;
-            let pxPerSec = 0;
-            let rafId = null;
-
-            function setupScale() {
-                if (!wrap || !sonoImg || !sonoImg.naturalWidth || !serverDuration) return;
-                const containerHeight = wrap.clientHeight;
-                const renderedWidth = sonoImg.naturalWidth * (containerHeight / sonoImg.naturalHeight);
-                sonoImg.style.width = renderedWidth + 'px';
-                sonoImg.style.height = containerHeight + 'px';
-                const effectiveDuration = Math.max(0.1, serverDuration - END_TRIM_SECONDS);
-                pxPerSec = renderedWidth / effectiveDuration;
-            }
-
-            function updateFrame() {
-                if (pxPerSec > 0 && wrap) {
-                    const containerWidth = wrap.clientWidth;
-                    const playheadX = containerWidth * PLAYHEAD_FRACTION;
-                    const offset = playheadX - audio.currentTime * pxPerSec;
-                    sonoImg.style.transform = `translateX(${offset}px)`;
-                    playhead.style.left = playheadX + 'px';
-                }
-                rafId = requestAnimationFrame(updateFrame);
-            }
-
-            if (sonoImg) {
-                if (sonoImg.complete && sonoImg.naturalWidth) setupScale();
-                sonoImg.addEventListener('load', setupScale);
-            }
-
-            audio.addEventListener('play', () => { if (!rafId) rafId = requestAnimationFrame(updateFrame); });
-            audio.addEventListener('pause', () => { if (rafId) { cancelAnimationFrame(rafId); rafId = null; } });
-            audio.addEventListener('ended', () => { if (rafId) { cancelAnimationFrame(rafId); rafId = null; } });
-
-            if (wrap) {
-                wrap.addEventListener('click', (e) => {
-                    if (pxPerSec <= 0) return;
-                    const rect = wrap.getBoundingClientRect();
-                    const containerWidth = wrap.clientWidth;
-                    const clickX = e.clientX - rect.left;
-                    const currentOffset = containerWidth * PLAYHEAD_FRACTION - audio.currentTime * pxPerSec;
-                    const t = (clickX - currentOffset) / pxPerSec;
-                    audio.currentTime = Math.min(Math.max(t, 0), serverDuration);
-                    if (audio.paused) audio.play();
-                });
-            }
-        }
-
+        document.querySelectorAll('.card-image-wrapper[data-ml]').forEach(boite => {
+            boite.innerHTML = vignette(boite.dataset.ml, JSON.parse(boite.dataset.cadre), 150, '');
+        });
         document.querySelectorAll('.sound-player').forEach(initSoundPlayer);
     </script>
 </body>

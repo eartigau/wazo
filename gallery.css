@@ -3,7 +3,6 @@
    Design inspiré de la forêt et de l'ornithologie
    ============================================ */
 
-@import url('https://api.fontshare.com/v2/css?f[]=ogg@300,400,700,300i,400i,700i&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap');
 
 :root {
@@ -88,19 +87,6 @@ body {
     min-height: 100vh;
 }
 
-/* Subtle texture overlay */
-body::before {
-    content: '';
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%234a7c39' fill-opacity='0.02'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-    pointer-events: none;
-    z-index: -1;
-}
-
 a {
     color: var(--forest-green);
     text-decoration: none;
@@ -124,8 +110,6 @@ nav {
 }
 
 .nav-container {
-    max-width: 1800px;
-    margin: 0 auto;
     padding: 0 24px;
     display: flex;
     justify-content: center;
@@ -327,67 +311,38 @@ a.dropdown-toggle.dropdown-link:hover {
    ============================================ */
 
 .gallery-header {
-    text-align: center;
-    padding: 36px 20px 32px;
-    background: linear-gradient(180deg, rgba(255,255,255,0.95) 0%, rgba(250,248,245,0.9) 100%);
-    border-bottom: 1px solid var(--border-light);
-    position: relative;
-}
-
-.gallery-header::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 3px;
-    background: var(--gradient-forest);
-}
-
-.gallery-header::after {
-    content: '🌿';
-    position: absolute;
-    bottom: -14px;
-    left: 50%;
-    transform: translateX(-50%);
-    font-size: 24px;
-    background: var(--bg-cream);
-    padding: 0 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 16px;
+    padding: 16px 20px 12px;
 }
 
 .gallery-header h1 {
-    font-family: 'Ogg', 'Manrope', Georgia, serif;
-    font-size: 40px;
-    font-weight: 600;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.25;
     color: var(--text-dark);
-    margin-bottom: 12px;
-    letter-spacing: -0.5px;
+    letter-spacing: -0.3px;
 }
 
 .gallery-header .stats {
-    font-size: 15px;
+    font-size: 13.5px;
     color: var(--text-medium);
     font-weight: 500;
 }
 
 .gallery-subtitle {
-    font-family: 'Ogg', 'Manrope', Georgia, serif;
-    font-size: 20px;
+    font-size: 15px;
     color: var(--forest-green);
-    margin-bottom: 12px;
     font-style: italic;
 }
 
 .back-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
+    flex-basis: 100%;
     color: var(--forest-green);
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 500;
-    margin-bottom: 12px;
-    text-decoration: none;
-    transition: color var(--transition-fast);
 }
 
 .back-link:hover {
@@ -399,9 +354,7 @@ a.dropdown-toggle.dropdown-link:hover {
    ============================================ */
 
 .gallery-container {
-    max-width: 1900px;
     margin: 0 auto;
-    padding: 48px 24px;
 }
 
 .masonry-grid {
@@ -756,74 +709,76 @@ a.dropdown-toggle.dropdown-link:hover {
    LISTE DES ESPÈCES
    ============================================ */
 
-/* Recherche d'espèces */
+/* Recherche d'espèces, à droite de l'en-tête */
 .search-container {
-    max-width: 540px;
-    margin: 0 auto 32px auto;
-    padding: 0 20px;
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.search-box {
     position: relative;
+    width: 260px;
+}
+
+.search-box svg {
+    position: absolute;
+    left: 11px;
+    top: 50%;
+    width: 16px;
+    height: 16px;
+    transform: translateY(-50%);
+    fill: none;
+    stroke: var(--text-light);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    pointer-events: none;
 }
 
 #species-search {
     width: 100%;
-    padding: 16px 50px 16px 50px;
-    font-size: 16px;
-    border: 2px solid var(--border-color);
-    border-radius: 28px;
+    height: 36px;
+    padding: 0 34px;
+    font: 500 14px 'Manrope', sans-serif;
+    color: var(--text-dark);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
     outline: none;
-    transition: all var(--transition-smooth);
     background: var(--bg-white);
-    box-shadow: var(--shadow-soft);
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 #species-search:focus {
     border-color: var(--forest-green);
-    box-shadow: 0 0 0 4px rgba(45, 90, 39, 0.1), var(--shadow-md);
+    box-shadow: 0 0 0 3px rgba(45, 90, 39, 0.12);
 }
 
 #species-search::placeholder {
-    color: var(--text-muted);
+    color: var(--text-light);
 }
 
-.search-icon {
+#search-clear {
     position: absolute;
-    left: 40px;
-    top: 50%;
-    transform: translateY(-50%);
+    right: 4px;
+    top: 4px;
+    width: 28px;
+    height: 28px;
+    border: 0;
+    background: none;
     font-size: 18px;
-    pointer-events: none;
-    color: var(--text-muted);
-}
-
-.search-clear {
-    position: absolute;
-    right: 35px;
-    top: 50%;
-    transform: translateY(-50%);
-    font-size: 18px;
+    line-height: 1;
     color: var(--text-light);
     cursor: pointer;
-    padding: 5px;
-    border-radius: 50%;
-    transition: background 0.2s;
 }
 
-.search-clear:hover {
-    background: var(--bg-light);
+#search-clear:hover {
     color: var(--text-dark);
 }
 
 .search-results {
-    display: none;
-    text-align: center;
-    margin-top: 10px;
-    font-size: 14px;
+    font-size: 13px;
     color: var(--text-medium);
-}
-
-/* Highlight des résultats de recherche */
-.species-card.search-highlight {
-    box-shadow: 0 0 0 3px var(--ebird-green);
 }
 
 .species-toc {
@@ -872,175 +827,201 @@ a.dropdown-toggle.dropdown-link:hover {
     font-size: 13px;
 }
 
+/* La grille : --cols colonnes d'espèces dans toute la largeur de la fenêtre. Une famille
+   prend autant de colonnes qu'elle a d'espèces (--n), les petites se mettent donc côte à
+   côte ; leurs cartes restent sur les colonnes de la page (subgrid). */
 .species-list-container {
-    max-width: 1800px;
-    margin: 0 auto;
-    padding: 0 20px 40px;
+    --cols: 2;
+    display: grid;
+    grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+    gap: 24px 12px;
+    align-items: start;
+    padding: 8px 20px 40px;
 }
+
+@media (min-width: 560px) { .species-list-container { --cols: 3; } }
+@media (min-width: 800px) { .species-list-container { --cols: 4; } }
+@media (min-width: 1050px) { .species-list-container { --cols: 5; } }
+@media (min-width: 1300px) { .species-list-container { --cols: 6; } }
+@media (min-width: 1600px) { .species-list-container { --cols: 7; } }
+@media (min-width: 1900px) { .species-list-container { --cols: 8; } }
+@media (min-width: 2300px) { .species-list-container { --cols: 10; } }
 
 .family-section {
-    margin-bottom: 40px;
+    grid-column: 1 / -1;
+    min-width: 0;
     scroll-margin-top: 80px;
-}
-
-.family-title {
-    font-family: 'Ogg', 'Manrope', Georgia, serif;
-    font-size: 24px;
-    font-weight: 600;
-    color: var(--forest-green-dark);
-    padding: 12px 0;
-    border-bottom: 2px solid var(--forest-green);
-    margin-bottom: 20px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    letter-spacing: 0.3px;
-}
-
-.family-title::before {
-    content: '🪶';
-    font-size: 20px;
 }
 
 .species-grid {
     display: grid;
-    grid-template-columns: repeat(8, 1fr);
-    gap: 10px;
+    grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+    gap: 14px 12px;
 }
 
-.species-card {
-    background: var(--bg-white);
-    border-radius: 16px;
+@supports (grid-template-columns: subgrid) and (grid-column: span min(2, 3)) {
+    .family-section {
+        grid-column: span min(var(--n), var(--cols));
+        display: grid;
+        grid-template-columns: subgrid;
+    }
+
+    .family-section > * {
+        grid-column: 1 / -1;
+        min-width: 0;
+    }
+
+    .species-grid {
+        grid-template-columns: subgrid;
+    }
+}
+
+.family-title {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 6px;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--forest-green-dark);
+    white-space: nowrap;
+}
+
+.family-link {
+    min-width: 0;
     overflow: hidden;
-    box-shadow: var(--shadow-soft);
-    transition: all var(--transition-out);
-    border: 1px solid var(--border-light);
-    position: relative;
+    text-overflow: ellipsis;
+    color: inherit;
 }
 
-.species-card::before {
-    content: '';
+a.family-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.family-detail {
+    font-weight: 500;
+    color: var(--text-medium);
+}
+
+.family-count {
+    flex: none;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-light);
+}
+
+/* Statut UICN des espèces menacées */
+.status-badge {
+    flex: none;
+    padding: 1px 7px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    background: #9e9e9e;
+    color: #fff;
+}
+.status-CR { background: #d32f2f; }
+.status-EN { background: #c75d00; }
+.status-VU { background: #fbc02d; color: #333; }
+.status-NT { background: #81c784; color: #243524; }
+.status-EW { background: #6a1b9a; }
+.status-EX { background: #000; }
+
+/* Une espèce : la vignette cadrée sur l'oiseau, le nom dessous */
+.species-card {
+    display: block;
+    min-width: 0;
+    color: var(--text-dark);
+}
+
+.card-image-wrapper {
+    display: block;
+    position: relative;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: 6px;
+    background: #e4e8df;
+}
+
+/* (la photo entière dépasse de la boîte, qui n'en montre que le cadre : voir vignette()
+   dans gallery-common.js) */
+.card-image-wrapper img {
     position: absolute;
+    max-width: none;
+    transition: filter var(--transition-fast);
+}
+
+.card-image-wrapper img.au-centre {
     inset: 0;
-    background: var(--gradient-card-hover);
-    opacity: 0;
-    transition: opacity var(--transition-smooth);
-    pointer-events: none;
-    z-index: 1;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.species-card:hover img {
+    filter: brightness(1.07);
+}
+
+.species-card:hover .species-common {
+    color: var(--forest-green);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.species-card:focus-visible {
+    outline: 2px solid var(--forest-green);
+    outline-offset: 3px;
+    border-radius: 6px;
 }
 
 .photo-count-badge {
     position: absolute;
-    top: 3px;
-    right: 3px;
-    z-index: 3;
-    min-width: 17px;
-    height: 17px;
-    padding: 0 4px;
-    border-radius: 999px;
-    background: rgba(15, 22, 15, 0.55);
-    backdrop-filter: blur(4px);
-    -webkit-backdrop-filter: blur(4px);
+    top: 6px;
+    right: 6px;
+    min-width: 20px;
+    padding: 0 6px;
+    border-radius: 10px;
+    background: rgba(0, 0, 0, 0.5);
     color: #fff;
-    font-size: 9.5px;
-    font-weight: 700;
-    font-family: 'Manrope', 'Inter', sans-serif;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    line-height: 1;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
-}
-
-/* Bandeau légende façon eBird : barre sombre sous la photo avec nom + nom latin,
-   plutôt qu'une zone claire avec juste le nom commun */
-.species-info {
-    padding: 9px 12px 10px;
-    background: rgba(20, 28, 18, 0.95);
-}
-
-.species-card:hover {
-    box-shadow: var(--shadow-xl);
-    transform: translateY(-6px);
-    border-color: var(--ebird-slate-light);
-}
-
-/* Repère bref la carte visée au retour du feed plein écran (?species=...) */
-.species-card.return-highlight {
-    animation: return-highlight-pulse 1.6s ease-out;
-}
-@keyframes return-highlight-pulse {
-    0%, 100% { box-shadow: var(--shadow-soft); border-color: var(--border-light); }
-    25% { box-shadow: 0 0 0 3px var(--sage), var(--shadow-lg); border-color: var(--sage); }
-}
-
-.species-card:hover::before {
-    opacity: 1;
-}
-
-/* petite marge intérieure entre la photo et le cadre de la carte. Le fond du
-   panier est exactement la couleur de la carte (pas un dégradé gris) pour que
-   le letterboxing (quand la photo n'est pas en 3:2) soit invisible : ce sont
-   les coins de la PHOTO elle-même (taille auto, pas 100%) qui sont arrondis,
-   pas ceux d'un panier qui inclurait une bande de fond visible. Ratio fixe et
-   uniforme (3:2, plus large que haut) pour toutes les cartes : une photo
-   portrait est encadrée avec de la marge horizontale plutôt que de faire
-   varier la hauteur de la case d'une carte à l'autre. */
-.card-image-wrapper {
-    position: relative;
-    margin: 6px 6px 6px;
-    aspect-ratio: 3/2;
-    overflow: hidden;
-    border-radius: 10px;
-    background: var(--bg-white);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-/* Taille de secours avant que le JS (onload) ne calcule les dimensions exactes :
-   Safari ne résout pas correctement width:auto/height:auto + max-width/max-height
-   sur un enfant flex (il ignore parfois max-height), ce qui rognait certaines
-   photos portrait. Le calcul se fait donc en JS plutôt qu'en laissant le
-   navigateur deviner. */
-.species-card img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    border-radius: 10px;
-    transition: transform var(--transition-out);
-}
-
-.species-card:hover img {
-    transform: scale(1.03);
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 20px;
+    text-align: center;
 }
 
 .species-common {
     display: block;
+    padding: 5px 2px 0;
+    font-size: 13px;
+    font-weight: 650;
+    line-height: 1.3;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-    margin: 0;
-    color: #fff;
-    font-family: 'Manrope', 'Inter', sans-serif;
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.01em;
-    line-height: 1.3;
 }
 
 .species-sci {
     display: block;
+    padding: 0 2px;
+    font-size: 11.5px;
+    font-style: italic;
+    line-height: 1.35;
+    color: var(--text-medium);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-    margin: 2px 0 0;
-    color: rgba(255, 255, 255, 0.7);
-    font-family: 'Manrope', 'Inter', sans-serif;
-    font-style: italic;
-    font-weight: 500;
-    font-size: 10.5px;
-    line-height: 1.2;
+}
+
+/* L'espèce d'où l'on revient (?species=...) */
+.species-card.return-highlight .card-image-wrapper {
+    animation: return-highlight-pulse 1.6s ease-out;
+}
+@keyframes return-highlight-pulse {
+    0%, 100% { box-shadow: none; }
+    25% { box-shadow: 0 0 0 4px var(--leaf); }
 }
 
 .photo-counter {
@@ -1319,13 +1300,6 @@ footer a:hover {
 }
 
 @media (max-width: 700px) {
-    .nav-container {
-        flex-direction: column;
-        height: auto;
-        padding: 12px 16px;
-        gap: 12px;
-    }
-    
     .nav-menu {
         flex-wrap: wrap;
         justify-content: center;
@@ -1337,23 +1311,9 @@ footer a:hover {
         font-size: 14px;
     }
     
-    .lang-switch {
-        position: static;
-        display: flex !important;
-        flex-direction: row !important;
-    }
-    
-    .gallery-header h1 {
-        font-size: 24px;
-    }
-    
     .masonry-grid {
         grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
         gap: 10px;
-    }
-    
-    .species-grid {
-        grid-template-columns: repeat(3, 1fr);
     }
     
     .index-grid {
@@ -1370,15 +1330,13 @@ footer a:hover {
    ============================================ */
 
 .index-container {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 30px 20px;
+    padding: 12px 20px 40px;
 }
 
 .index-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
-    gap: 24px;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 20px;
 }
 
 .index-card {
@@ -1464,9 +1422,7 @@ footer a:hover {
    ============================================ */
 
 .families-index-container {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 30px 20px;
+    padding: 12px 20px 40px;
 }
 
 .families-index-grid {
@@ -1549,7 +1505,7 @@ footer a:hover {
     justify-content: space-between;
     gap: 16px;
     padding: 12px 20px;
-    margin-bottom: 20px;
+    margin: 8px 20px 16px;
     background: linear-gradient(90deg, #ffffff 0%, #f0f7f0 30%, var(--forest-green) 100%);
     border: 1px solid var(--forest-green);
     border-radius: 12px;
@@ -1700,14 +1656,17 @@ footer a:hover {
     color: #fff;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 1080px) {      /* (en dessous, le menu ne tient pas sur une ligne) */
     .mobile-menu-toggle {
         display: block;
     }
     
     .nav-container {
         flex-wrap: wrap;
-        padding: 12px 16px;
+        justify-content: flex-start;
+        height: auto;
+        min-height: 52px;
+        padding: 4px 8px;
     }
     
     .nav-menu {
@@ -1717,7 +1676,7 @@ footer a:hover {
         gap: 0;
         background: var(--bg-white);
         border-radius: 12px;
-        margin-top: 12px;
+        margin: 4px 0 8px;
         box-shadow: var(--shadow-md);
         overflow: hidden;
     }
@@ -1753,52 +1712,53 @@ footer a:hover {
 
     .lang-switch {
         position: absolute;
-        right: 60px;
-        top: 50%;
-        transform: translateY(-50%);
+        right: 12px;
+        top: 7px;
         display: flex !important;
         flex-direction: row !important;
     }
 }
 
-/* --- Header mobile --- */
-@media (max-width: 600px) {
+/* --- En-tête et recherche mobiles --- */
+@media (max-width: 700px) {
     .gallery-header {
-        padding: 24px 16px;
+        padding: 14px 12px 10px;
     }
-    
+
     .gallery-header h1 {
-        font-size: 22px;
+        font-size: 21px;
     }
-    
+
     .gallery-subtitle {
         font-size: 14px;
     }
-    
-    .stats {
-        font-size: 13px;
-    }
-}
 
-/* --- Recherche mobile --- */
-@media (max-width: 600px) {
     .search-container {
-        padding: 0 16px;
-        margin-bottom: 20px;
+        flex-basis: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+        margin: 6px 0 0;
     }
-    
+
+    .search-box {
+        width: 100%;
+        order: -1;
+    }
+
     #species-search {
+        height: 42px;
         font-size: 16px; /* Empêche le zoom auto sur iOS */
-        padding: 14px 50px 14px 20px;
+        border-radius: 21px;
+    }
+
+    #search-clear {
+        top: 7px;
     }
 }
 
 /* --- Grille photos mobile --- */
 @media (max-width: 600px) {
-    .gallery-container {
-        padding: 0 12px;
-    }
-    
     .masonry-grid {
         grid-template-columns: repeat(2, 1fr);
         gap: 8px;
@@ -1818,31 +1778,18 @@ footer a:hover {
 }
 
 /* --- Grille espèces mobile --- */
-@media (max-width: 600px) {
+@media (max-width: 700px) {
     .species-list-container {
-        padding: 0 12px;
+        padding: 4px 12px 32px;
+        gap: 20px 10px;
     }
-    
-    .family-section {
-        padding: 20px 12px;
-    }
-    
-    .family-title {
-        font-size: 16px;
-        padding-left: 0;
-    }
-    
+
     .species-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 10px;
-    }
-    
-    .species-card {
-        border-radius: 10px;
+        gap: 12px 10px;
     }
 
     .species-common {
-        font-size: 11px;
+        font-size: 12.5px;
     }
 }
 

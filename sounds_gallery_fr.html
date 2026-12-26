@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <title>Sons</title>
-    <link rel="stylesheet" href="gallery.css?v=2">
+    <link rel="stylesheet" href="gallery.css?v=3">
     <style>
         .sound-species {
             display: flex;
@@ -14,24 +14,18 @@
             padding: 14px 0;
             border-bottom: 1px solid var(--sage-light, #ddd);
         }
-        .sound-species-photo-wrapper {
-            flex: 0 0 110px;
-            width: 110px;
-            border-radius: 10px;
-            overflow: hidden;
-            background: var(--bg-white);
-            display: flex;
-            align-items: center;
-            justify-content: center;
+        .sound-species-list {
+            max-width: 760px;
+            padding: 0 20px;
         }
-        .sound-species-photo-wrapper img {
-            width: 100%;
-            height: auto;
-            display: block;
+        .sound-species-photo-wrapper {
+            flex: 0 0 150px;
         }
         .sound-species-photo-wrapper .no-photo-icon {
             width: 100%;
-            height: 80px;
+            aspect-ratio: 4 / 3;
+            border-radius: 6px;
+            background: #e4e8df;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -46,15 +40,16 @@
             margin-bottom: 8px;
         }
         .sound-species-name .species-common {
-            font-family: 'Lora', Georgia, serif;
-            font-size: 19px;
+            display: inline;
+            padding: 0;
+            font-size: 17px;
             font-weight: 600;
             color: var(--forest-green, #2d5a27);
             margin-right: 8px;
         }
         .sound-species-name .species-sci {
-            font-style: italic;
-            color: var(--text-medium, #777);
+            display: inline;
+            padding: 0;
             font-size: 14px;
         }
         .sound-list {
@@ -103,7 +98,9 @@
         }
         @media (max-width: 600px) {
             .sound-species { flex-direction: column; gap: 12px; }
-            .sound-species-photo-wrapper { width: 90px; height: 90px; }
+            .sound-species-body { width: 100%; }
+            .sound-player { max-width: none; }
+            .sound-species-photo-wrapper { flex: none; width: 150px; }
         }
     </style>
 </head>
@@ -173,10 +170,10 @@
             </ul>
 
             <!-- Sélecteur de langue -->
-            <div class="lang-switch" style="display: flex; flex-direction: row; align-items: center; gap: 0; background: #f5f3f0; border-radius: 20px; padding: 4px;">
+            <div class="lang-switch">
                 
-                <span class="lang-btn active" style="display: inline-flex; align-items: center; justify-content: center; padding: 6px 14px; border-radius: 16px; font-size: 13px; font-weight: 600; background: #2d5a27; color: white;">FR</span>
-                <a href="sounds_gallery_en.html" class="lang-btn" title="English" style="display: inline-flex; align-items: center; justify-content: center; padding: 6px 14px; border-radius: 16px; font-size: 13px; font-weight: 600; background: transparent; color: #7a8a7a; text-decoration: none;">EN</a>
+                <span class="lang-btn active">FR</span>
+                <a href="sounds_gallery_en.html" class="lang-btn" title="English">EN</a>
                 
             </div>
         </div>
@@ -192,13 +189,14 @@
     </div>
 
     <!-- LISTE DES ESPÈCES AVEC SONS -->
-    <div class="species-list-container" style="max-width: 900px; margin: 0 auto; padding: 0 20px;">
+    <div class="sound-species-list">
         
-        <div class="sound-species">
+        <div class="sound-species" id="Anser_anser">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/666245773/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=466012691"
+                   data-ml="466012691" data-cadre='[0.1111, 0.0, 0.8889, 1.0]'
+                   aria-label="Photos : Oie cendrée"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -248,11 +246,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Ortalis_vetula">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/661335314/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=661335314"
+                   data-ml="661335314" data-cadre='[0.0, 0.0, 0.8878, 1.0]'
+                   aria-label="Photos : Ortalide chacamel"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -284,11 +283,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Colinus_nigrogularis">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/660639114/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=660639114"
+                   data-ml="660639114" data-cadre='[0.3106, 0.1831, 0.6722, 0.7572]'
+                   aria-label="Photos : Colin à gorge noire"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -320,11 +320,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Patagioenas_flavirostris">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/661280180/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=661280257"
+                   data-ml="661280257" data-cadre='[0.1069, 0.0, 0.8878, 1.0]'
+                   aria-label="Photos : Pigeon à bec rouge"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -392,7 +393,7 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Leptotila_jamaicensis">
             <div class="sound-species-photo-wrapper">
                 
                 <span class="no-photo-icon">🎵</span>
@@ -445,7 +446,7 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Dromococcyx_phasianellus">
             <div class="sound-species-photo-wrapper">
                 
                 <span class="no-photo-icon">🎵</span>
@@ -480,7 +481,7 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Coccyzus_minor">
             <div class="sound-species-photo-wrapper">
                 
                 <span class="no-photo-icon">🎵</span>
@@ -515,7 +516,7 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Chaetura_vauxi">
             <div class="sound-species-photo-wrapper">
                 
                 <span class="no-photo-icon">🎵</span>
@@ -550,7 +551,7 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Rallus_aquaticus">
             <div class="sound-species-photo-wrapper">
                 
                 <span class="no-photo-icon">🎵</span>
@@ -585,11 +586,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Himantopus_himantopus">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/621570147/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=621570147"
+                   data-ml="621570147" data-cadre='[0.1756, 0.1301, 0.7732, 0.8699]'
+                   aria-label="Photos : Échasse blanche"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -621,11 +623,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Jacana_spinosa">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/660541585/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=660541585"
+                   data-ml="660541585" data-cadre='[0.0, 0.0, 0.8889, 1.0]'
+                   aria-label="Photos : Jacana du Mexique"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -657,11 +660,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Chroicocephalus_philadelphia">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/360394741/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=121247351"
+                   data-ml="121247351" data-cadre='[0.0842, 0.0234, 0.8681, 0.9766]'
+                   aria-label="Photos : Mouette de Bonaparte"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -693,11 +697,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Botaurus_exilis">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/663150168/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=663150168"
+                   data-ml="663150168" data-cadre='[0.2901, 0.2104, 0.3176, 0.3578]'
+                   aria-label="Photos : Petit Blongios"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -765,11 +770,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Accipiter_nisus">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/468713461/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=468713461"
+                   data-ml="468713461" data-cadre='[0.2592, 0.1121, 0.6238, 0.7018]'
+                   aria-label="Photos : Épervier d'Europe"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -801,11 +807,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Astur_cooperii">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/656125609/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=625363066"
+                   data-ml="625363066" data-cadre='[0.0, 0.0, 0.8889, 1.0]'
+                   aria-label="Photos : Épervier de Cooper"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -873,11 +880,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Strix_varia">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/634963168/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=634963194"
+                   data-ml="634963194" data-cadre='[0.2168, 0.0302, 0.7832, 0.8811]'
+                   aria-label="Photos : Chouette rayée"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -909,11 +917,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Trogon_melanocephalus">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/661281009/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=661281009"
+                   data-ml="661281009" data-cadre='[0.1134, 0.0, 0.8866, 1.0]'
+                   aria-label="Photos : Trogon à tête noire"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -945,7 +954,7 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Momotus_lessonii">
             <div class="sound-species-photo-wrapper">
                 
                 <span class="no-photo-icon">🎵</span>
@@ -980,11 +989,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Sphyrapicus_varius">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/628686776/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=34433131"
+                   data-ml="34433131" data-cadre='[0.0, 0.1122, 1.0, 0.5]'
+                   aria-label="Photos : Pic maculé"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -1016,11 +1026,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Leuconotopicus_villosus">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/401588511/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=87498771"
+                   data-ml="87498771" data-cadre='[0.1111, 0.0, 0.8889, 1.0]'
+                   aria-label="Photos : Pic chevelu"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -1052,7 +1063,7 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Picus_viridis">
             <div class="sound-species-photo-wrapper">
                 
                 <span class="no-photo-icon">🎵</span>
@@ -1087,11 +1098,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Dryocopus_pileatus">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/635778299/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=520261551"
+                   data-ml="520261551" data-cadre='[0.1111, 0.0, 0.8889, 1.0]'
+                   aria-label="Photos : Grand Pic"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -1123,11 +1135,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Falco_columbarius">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/615415289/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=615415289"
+                   data-ml="615415289" data-cadre='[0.3648, 0.355, 0.5283, 0.5943]'
+                   aria-label="Photos : Faucon émerillon"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -1177,11 +1190,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Falco_peregrinus">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/209876781/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=209876781"
+                   data-ml="209876781" data-cadre='[0.3137, 0.1565, 0.6863, 0.775]'
+                   aria-label="Photos : Faucon pèlerin"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -1213,7 +1227,7 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Nymphicus_hollandicus">
             <div class="sound-species-photo-wrapper">
                 
                 <span class="no-photo-icon">🎵</span>
@@ -1248,11 +1262,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Myiopsitta_monachus">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/434980971/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=434980971"
+                   data-ml="434980971" data-cadre='[0.1437, 0.0134, 0.8563, 0.9633]'
+                   aria-label="Photos : Conure veuve"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -1284,11 +1299,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Cyanoliseus_patagonus">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/214757311/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=214757311"
+                   data-ml="214757311" data-cadre='[0.1746, 0.0455, 0.8254, 0.9321]'
+                   aria-label="Photos : Conure de Patagonie"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -1320,11 +1336,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Eupsittula_nana">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/661274164/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=661274164"
+                   data-ml="661274164" data-cadre='[0.2453, 0.1275, 0.7028, 0.7917]'
+                   aria-label="Photos : Conure naine"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -1356,11 +1373,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Thectocercus_acuticaudatus">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/621818506/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=621818506"
+                   data-ml="621818506" data-cadre='[0.569, 0.1681, 0.3781, 0.4254]'
+                   aria-label="Photos : Conure à tête bleue"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -1392,11 +1410,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Geositta_rufipennis">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/437664041/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=22451221"
+                   data-ml="22451221" data-cadre='[0.1134, 0.0, 0.8866, 1.0]'
+                   aria-label="Photos : Géositte à ailes rousses"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -1446,11 +1465,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Tityra_semifasciata">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/661342821/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=661342914"
+                   data-ml="661342914" data-cadre='[0.0373, 0.1142, 0.7864, 0.8858]'
+                   aria-label="Photos : Tityre masqué"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -1482,11 +1502,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Pachyramphus_aglaiae">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/661276100/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=661276100"
+                   data-ml="661276100" data-cadre='[0.0794, 0.0, 0.8878, 1.0]'
+                   aria-label="Photos : Bécarde à gorge rose"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -1518,11 +1539,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Contopus_virens">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/482929491/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=482929491"
+                   data-ml="482929491" data-cadre='[0.3682, 0.2664, 0.5823, 0.6551]'
+                   aria-label="Photos : Pioui de l'Est"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -1572,11 +1594,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Empidonax_flaviventris">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/586881761/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=586881761"
+                   data-ml="586881761" data-cadre='[0.1967, 0.281, 0.4858, 0.5465]'
+                   aria-label="Photos : Moucherolle à ventre jaune"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -1608,11 +1631,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Empidonax_difficilis">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/165815141/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=165815141"
+                   data-ml="165815141" data-cadre='[0.4224, 0.4107, 0.3412, 0.3853]'
+                   aria-label="Photos : Moucherolle obscur"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -1662,11 +1686,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Agriornis_montanus">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/437271541/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=22449341"
+                   data-ml="22449341" data-cadre='[0.0, 0.0, 0.91, 1.0]'
+                   aria-label="Photos : Gaucho à bec noir"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -1698,7 +1723,7 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Attila_spadiceus">
             <div class="sound-species-photo-wrapper">
                 
                 <span class="no-photo-icon">🎵</span>
@@ -1769,11 +1794,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Myiarchus_crinitus">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/635598737/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=22450441"
+                   data-ml="22450441" data-cadre='[0.0, 0.1903, 1.0, 0.7025]'
+                   aria-label="Photos : Tyran huppé"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -1805,11 +1831,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Myiarchus_tyrannulus">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/660612178/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=660612393"
+                   data-ml="660612393" data-cadre='[0.0, 0.0, 0.8711, 1.0]'
+                   aria-label="Photos : Tyran de Wied"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -1841,11 +1868,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Pitangus_sulphuratus">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/661342029/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=661342029"
+                   data-ml="661342029" data-cadre='[0.0, 0.0, 0.8878, 1.0]'
+                   aria-label="Photos : Tyran quiquivi"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -1877,11 +1905,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Tyrannus_couchii">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/660281980/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=660284712"
+                   data-ml="660284712" data-cadre='[0.2705, 0.1269, 0.6749, 0.7593]'
+                   aria-label="Photos : Tyran de Couch"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -1949,11 +1978,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Vireo_pallens">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/660184500/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=660184500"
+                   data-ml="660184500" data-cadre='[0.2238, 0.1561, 0.4633, 0.5213]'
+                   aria-label="Photos : Viréo des mangroves"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -2003,11 +2033,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Vireo_cassinii">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/598288891/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=598310281"
+                   data-ml="598310281" data-cadre='[0.1849, 0.1022, 0.798, 0.8978]'
+                   aria-label="Photos : Viréo de Cassin"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -2039,11 +2070,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Vireo_solitarius">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/657179300/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=65721131"
+                   data-ml="65721131" data-cadre='[0.0, 0.1546, 0.699, 0.7864]'
+                   aria-label="Photos : Viréo à tête bleue"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -2075,11 +2107,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Vireo_olivaceus">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/164012711/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=164012711"
+                   data-ml="164012711" data-cadre='[0.3738, 0.1259, 0.6037, 0.6792]'
+                   aria-label="Photos : Viréo aux yeux rouges"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -2111,7 +2144,7 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Vireo_flavoviridis">
             <div class="sound-species-photo-wrapper">
                 
                 <span class="no-photo-icon">🎵</span>
@@ -2200,11 +2233,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Lanius_borealis">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/429346631/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=429346631"
+                   data-ml="429346631" data-cadre='[0.1276, 0.1715, 0.5662, 0.6369]'
+                   aria-label="Photos : Pie-grièche boréale"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -2236,11 +2270,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Perisoreus_canadensis">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/587059801/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=587059801"
+                   data-ml="587059801" data-cadre='[0.1393, 0.0317, 0.8607, 0.9683]'
+                   aria-label="Photos : Mésangeai du Canada"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -2272,11 +2307,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Cyanocorax_morio">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/661280120/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=661280120"
+                   data-ml="661280120" data-cadre='[0.0, 0.0, 0.8878, 1.0]'
+                   aria-label="Photos : Geai enfumé"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -2308,11 +2344,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Cyanocitta_cristata">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/34748961/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=34434891"
+                   data-ml="34434891" data-cadre='[0.1052, 0.0, 0.8866, 1.0]'
+                   aria-label="Photos : Geai bleu"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -2344,11 +2381,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Aphelocoma_woodhouseii">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/540020891/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=538022651"
+                   data-ml="538022651" data-cadre='[0.0586, 0.2357, 0.6237, 0.7017]'
+                   aria-label="Photos : Geai de Woodhouse"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -2380,11 +2418,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Garrulus_glandarius">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/622062705/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=622062705"
+                   data-ml="622062705" data-cadre='[0.24, 0.1885, 0.7154, 0.8049]'
+                   aria-label="Photos : Geai des chênes"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -2416,11 +2455,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Coloeus_monedula">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/666412763/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=666412763"
+                   data-ml="666412763" data-cadre='[0.111, 0.0, 0.8878, 1.0]'
+                   aria-label="Photos : Choucas des tours"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -2452,11 +2492,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Corvus_brachyrhynchos">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/615578145/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=118099751"
+                   data-ml="118099751" data-cadre='[0.1111, 0.0, 0.8889, 1.0]'
+                   aria-label="Photos : Corneille d'Amérique"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -2506,11 +2547,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Corvus_ossifragus">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/51320101/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=51320111"
+                   data-ml="51320111" data-cadre='[0.0, 0.1044, 1.0, 0.51]'
+                   aria-label="Photos : Corneille de rivage"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -2596,11 +2638,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Corvus_corone">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/639815601/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=22576691"
+                   data-ml="22576691" data-cadre='[0.0, 0.0, 0.8889, 1.0]'
+                   aria-label="Photos : Corneille noire"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -2632,11 +2675,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Corvus_corax">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/598310941/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=360391651"
+                   data-ml="360391651" data-cadre='[0.1144, 0.0, 0.8856, 1.0]'
+                   aria-label="Photos : Grand Corbeau"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -2686,7 +2730,7 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Periparus_ater">
             <div class="sound-species-photo-wrapper">
                 
                 <span class="no-photo-icon">🎵</span>
@@ -2721,7 +2765,7 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Poecile_palustris">
             <div class="sound-species-photo-wrapper">
                 
                 <span class="no-photo-icon">🎵</span>
@@ -2756,11 +2800,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Baeolophus_wollweberi">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/56261461/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=56261461"
+                   data-ml="56261461" data-cadre='[0.5109, 0.348, 0.4088, 0.4599]'
+                   aria-label="Photos : Mésange arlequin"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -2792,11 +2837,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Parus_major">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/666412898/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=666412898"
+                   data-ml="666412898" data-cadre='[0.2258, 0.1202, 0.764, 0.8606]'
+                   aria-label="Photos : Mésange charbonnière"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -2828,11 +2874,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Auriparus_flaviceps">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/540369241/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=540370271"
+                   data-ml="540370271" data-cadre='[0.0142, 0.2259, 0.6881, 0.7741]'
+                   aria-label="Photos : Auripare verdin"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -2864,11 +2911,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Phylloscopus_collybita">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/639209792/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=639209792"
+                   data-ml="639209792" data-cadre='[0.4786, 0.2908, 0.4162, 0.4682]'
+                   aria-label="Photos : Pouillot véloce"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -2900,11 +2948,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Cettia_cetti">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/608680063/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=608680063"
+                   data-ml="608680063" data-cadre='[0.2574, 0.3387, 0.4179, 0.4701]'
+                   aria-label="Photos : Bouscarle de Cetti"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -2936,11 +2985,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Sylvia_atricapilla">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/22482881/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=22482881"
+                   data-ml="22482881" data-cadre='[0.0, 0.3889, 1.0, 0.5]'
+                   aria-label="Photos : Fauvette à tête noire"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -2972,11 +3022,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Curruca_melanocephala">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/622076838/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=622076838"
+                   data-ml="622076838" data-cadre='[0.3352, 0.2015, 0.6648, 0.7479]'
+                   aria-label="Photos : Fauvette mélanocéphale"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -3008,11 +3059,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Chamaea_fasciata">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/599886571/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=599887001"
+                   data-ml="599887001" data-cadre='[0.1644, 0.2053, 0.6021, 0.6774]'
+                   aria-label="Photos : Cama brune"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -3044,11 +3096,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Regulus_satrapa">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/222904191/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=21099101"
+                   data-ml="21099101" data-cadre='[0.0299, 0.3492, 0.5444, 0.6125]'
+                   aria-label="Photos : Roitelet à couronne dorée"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -3116,11 +3169,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Sitta_carolinensis">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/628099976/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=628099976"
+                   data-ml="628099976" data-cadre='[0.1111, 0.0, 0.8889, 1.0]'
+                   aria-label="Photos : Sittelle à poitrine blanche"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -3170,11 +3224,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Sitta_canadensis">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/100328301/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=100328301"
+                   data-ml="100328301" data-cadre='[0.4533, 0.2227, 0.4396, 0.4945]'
+                   aria-label="Photos : Sittelle à poitrine rousse"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -3206,11 +3261,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Sitta_europaea">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/666413271/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=107355151"
+                   data-ml="107355151" data-cadre='[0.3709, 0.2665, 0.5485, 0.6171]'
+                   aria-label="Photos : Sittelle torchepot"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -3242,7 +3298,7 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Certhia_familiaris">
             <div class="sound-species-photo-wrapper">
                 
                 <span class="no-photo-icon">🎵</span>
@@ -3277,11 +3333,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Certhia_americana">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/656125494/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=22493271"
+                   data-ml="22493271" data-cadre='[0.0, 0.2732, 1.0, 0.5]'
+                   aria-label="Photos : Grimpereau brun"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -3331,11 +3388,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Certhia_brachydactyla">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/622239692/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=622239806"
+                   data-ml="622239806" data-cadre='[0.0726, 0.1179, 0.5721, 0.6436]'
+                   aria-label="Photos : Grimpereau des jardins"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -3403,11 +3461,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Polioptila_albiventris">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/660662214/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=660662214"
+                   data-ml="660662214" data-cadre='[0.1701, 0.4101, 0.3151, 0.355]'
+                   aria-label="Photos : Gobemoucheron du Yucatan"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -3439,11 +3498,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Polioptila_melanura">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/540020591/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=540021701"
+                   data-ml="540021701" data-cadre='[0.2293, 0.1329, 0.7707, 0.8671]'
+                   aria-label="Photos : Gobemoucheron à queue noire"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -3475,11 +3535,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Polioptila_californica">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/620935893/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=620935893"
+                   data-ml="620935893" data-cadre='[0.3018, 0.287, 0.5712, 0.6426]'
+                   aria-label="Photos : Gobemoucheron de Californie"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -3511,11 +3572,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Troglodytes_aedon">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/592886881/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=170290661"
+                   data-ml="170290661" data-cadre='[0.0, 0.0, 0.8856, 1.0]'
+                   aria-label="Photos : Troglodyte familier"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -3547,11 +3609,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Troglodytes_musculus">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/435253081/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=435253081"
+                   data-ml="435253081" data-cadre='[0.0685, 0.2523, 0.6074, 0.6833]'
+                   aria-label="Photos : Troglodyte austral"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -3583,11 +3646,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Nannus_troglodytes">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/34749021/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=34749021"
+                   data-ml="34749021" data-cadre='[0.5624, 0.1805, 0.3693, 0.4154]'
+                   aria-label="Photos : Troglodyte mignon"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -3637,11 +3701,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Nannus_hiemalis">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/487486761/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=234518641"
+                   data-ml="234518641" data-cadre='[0.1565, 0.0459, 0.8435, 0.9525]'
+                   aria-label="Photos : Troglodyte des forêts"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -3691,11 +3756,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Cistothorus_palustris">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/34523661/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=34523671"
+                   data-ml="34523671" data-cadre='[0.0, 0.0, 0.8889, 1.0]'
+                   aria-label="Photos : Troglodyte des marais"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -3727,11 +3793,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Thryothorus_ludovicianus">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/105332801/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=71488601"
+                   data-ml="71488601" data-cadre='[0.2747, 0.151, 0.7148, 0.8042]'
+                   aria-label="Photos : Troglodyte de Caroline"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -3781,7 +3848,7 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Pheugopedius_maculipectus">
             <div class="sound-species-photo-wrapper">
                 
                 <span class="no-photo-icon">🎵</span>
@@ -3816,11 +3883,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Sturnus_vulgaris">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/627963902/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=627963902"
+                   data-ml="627963902" data-cadre='[0.0, 0.0037, 0.8856, 0.9963]'
+                   aria-label="Photos : Étourneau sansonnet"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -3852,11 +3920,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Sturnus_unicolor">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/638391795/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=638391795"
+                   data-ml="638391795" data-cadre='[0.3746, 0.2702, 0.3762, 0.4232]'
+                   aria-label="Photos : Étourneau unicolore"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -3888,11 +3957,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Mimus_gilvus">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/660638678/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=660552261"
+                   data-ml="660552261" data-cadre='[0.0, 0.0, 0.8889, 1.0]'
+                   aria-label="Photos : Moqueur des savanes"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -3924,11 +3994,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Sialia_sialis">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/629727392/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=629727392"
+                   data-ml="629727392" data-cadre='[0.4073, 0.2246, 0.5409, 0.6085]'
+                   aria-label="Photos : Merlebleu de l'Est"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -3960,11 +4031,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Catharus_minimus">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/665283540/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=665283540"
+                   data-ml="665283540" data-cadre='[0.3837, 0.3107, 0.4292, 0.4835]'
+                   aria-label="Photos : Grive à joues grises"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -4014,11 +4086,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Catharus_bicknelli">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/22594111/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=22594111"
+                   data-ml="22594111" data-cadre='[0.3479, 0.2774, 0.3164, 0.3747]'
+                   aria-label="Photos : Grive de Bicknell"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -4050,11 +4123,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Catharus_guttatus">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/646147892/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=627969728"
+                   data-ml="627969728" data-cadre='[0.0, 0.0287, 0.8634, 0.9713]'
+                   aria-label="Photos : Grive solitaire"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -4104,11 +4178,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Hylocichla_mustelina">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/657857981/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=619303910"
+                   data-ml="619303910" data-cadre='[0.055, 0.2821, 0.5632, 0.6336]'
+                   aria-label="Photos : Grive des bois"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -4158,11 +4233,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Turdus_grayi">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/661280299/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=660545456"
+                   data-ml="660545456" data-cadre='[0.0, 0.0856, 0.8128, 0.9144]'
+                   aria-label="Photos : Merle fauve"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -4212,11 +4288,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Muscicapa_striata">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/467459241/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=107521541"
+                   data-ml="107521541" data-cadre='[0.3263, 0.1775, 0.6737, 0.7579]'
+                   aria-label="Photos : Gobemouche gris"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -4248,11 +4325,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Phoenicurus_phoenicurus">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/639035501/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=107408211"
+                   data-ml="107408211" data-cadre='[0.1986, 0.3065, 0.3, 0.3375]'
+                   aria-label="Photos : Rougequeue à front blanc"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -4284,11 +4362,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Anthus_trivialis">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/621374884/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=621374884"
+                   data-ml="621374884" data-cadre='[0.195, 0.3721, 0.3, 0.3375]'
+                   aria-label="Photos : Pipit des arbres"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -4320,11 +4399,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Anthus_rubescens">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/624479092/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=624479092"
+                   data-ml="624479092" data-cadre='[0.1278, 0.295, 0.489, 0.5501]'
+                   aria-label="Photos : Pipit d'Amérique"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -4356,11 +4436,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Hesperiphona_vespertina">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/132014461/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=132014471"
+                   data-ml="132014471" data-cadre='[0.1111, 0.0, 0.8889, 1.0]'
+                   aria-label="Photos : Gros-bec errant"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -4428,11 +4509,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Haemorhous_mexicanus">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/630075692/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=630075692"
+                   data-ml="630075692" data-cadre='[0.1188, 0.0087, 0.8812, 0.9913]'
+                   aria-label="Photos : Roselin familier"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -4464,11 +4546,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Carduelis_carduelis">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/111092651/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=111092651"
+                   data-ml="111092651" data-cadre='[0.3309, 0.1699, 0.5968, 0.6714]'
+                   aria-label="Photos : Chardonneret élégant"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -4500,11 +4583,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Serinus_serinus">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/468714461/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=22435681"
+                   data-ml="22435681" data-cadre='[0.0, 0.1855, 0.6571, 0.7439]'
+                   aria-label="Photos : Serin cini"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -4536,11 +4620,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Spinus_pinus">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/166075251/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=22586551"
+                   data-ml="22586551" data-cadre='[0.0, 0.0, 0.8889, 1.0]'
+                   aria-label="Photos : Tarin des pins"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -4608,11 +4693,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Plectrophenax_nivalis">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/419403411/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=274727591"
+                   data-ml="274727591" data-cadre='[0.4681, 0.0978, 0.4575, 0.5166]'
+                   aria-label="Photos : Plectrophane des neiges"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -4644,11 +4730,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Emberiza_cirlus">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/622237312/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=622237312"
+                   data-ml="622237312" data-cadre='[0.492, 0.3537, 0.3, 0.3375]'
+                   aria-label="Photos : Bruant zizi"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -4680,11 +4767,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Peucaea_carpalis">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/538114091/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=538114091"
+                   data-ml="538114091" data-cadre='[0.0325, 0.14, 0.7074, 0.7958]'
+                   aria-label="Photos : Bruant à épaulettes"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -4716,7 +4804,7 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Arremonops_rufivirgatus">
             <div class="sound-species-photo-wrapper">
                 
                 <span class="no-photo-icon">🎵</span>
@@ -4751,11 +4839,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Spizella_pusilla">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/635598738/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=635598738"
+                   data-ml="635598738" data-cadre='[0.0578, 0.1774, 0.6765, 0.761]'
+                   aria-label="Photos : Bruant des champs"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -4787,11 +4876,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Zonotrichia_albicollis">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/648712417/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=505588871"
+                   data-ml="505588871" data-cadre='[0.1111, 0.0, 0.8889, 1.0]'
+                   aria-label="Photos : Bruant à gorge blanche"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -4823,11 +4913,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Melozone_crissalis">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/620948255/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=551280611"
+                   data-ml="551280611" data-cadre='[0.0, 0.0215, 0.8698, 0.9785]'
+                   aria-label="Photos : Tohi de Californie"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -4859,11 +4950,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Agelaius_phoeniceus">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/656125714/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=161918121"
+                   data-ml="161918121" data-cadre='[0.1111, 0.0, 0.8889, 1.0]'
+                   aria-label="Photos : Carouge à épaulettes"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -4913,11 +5005,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Dives_dives">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/660930044/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=660181854"
+                   data-ml="660181854" data-cadre='[0.0, 0.0, 0.8889, 1.0]'
+                   aria-label="Photos : Quiscale chanteur"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -4949,11 +5042,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Agelasticus_thilius">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/439462321/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=439463111"
+                   data-ml="439463111" data-cadre='[0.0964, 0.0, 0.8889, 1.0]'
+                   aria-label="Photos : Carouge galonné"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -4985,11 +5079,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Parkesia_noveboracensis">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/234518741/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=213653481"
+                   data-ml="213653481" data-cadre='[0.4398, 0.3894, 0.49, 0.5533]'
+                   aria-label="Photos : Paruline des ruisseaux"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -5021,11 +5116,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Leiothlypis_peregrina">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/450793781/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=360324361"
+                   data-ml="360324361" data-cadre='[0.0104, 0.077, 0.8174, 0.923]'
+                   aria-label="Photos : Paruline obscure"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -5075,11 +5171,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Leiothlypis_ruficapilla">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/22493731/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=22493741"
+                   data-ml="22493741" data-cadre='[0.3198, 0.1601, 0.6791, 0.7669]'
+                   aria-label="Photos : Paruline à joues grises"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -5111,11 +5208,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Geothlypis_trichas">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/665963686/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=22362501"
+                   data-ml="22362501" data-cadre='[0.0027, 0.1021, 0.6503, 0.7316]'
+                   aria-label="Photos : Paruline masquée"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -5147,11 +5245,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Setophaga_citrina">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/657179114/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=657301801"
+                   data-ml="657301801" data-cadre='[0.4143, 0.2957, 0.5103, 0.5741]'
+                   aria-label="Photos : Paruline à capuchon"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -5183,11 +5282,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Setophaga_ruticilla">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/487486751/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=161684461"
+                   data-ml="161684461" data-cadre='[0.1111, 0.0, 0.8889, 1.0]'
+                   aria-label="Photos : Paruline flamboyante"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -5219,7 +5319,7 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Setophaga_fusca">
             <div class="sound-species-photo-wrapper">
                 
                 <span class="no-photo-icon">🎵</span>
@@ -5254,7 +5354,7 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Setophaga_petechia">
             <div class="sound-species-photo-wrapper">
                 
                 <span class="no-photo-icon">🎵</span>
@@ -5307,11 +5407,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Setophaga_striata">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/586902591/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=586902591"
+                   data-ml="586902591" data-cadre='[0.0975, 0.3514, 0.4597, 0.5172]'
+                   aria-label="Photos : Paruline rayée"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -5343,11 +5444,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Setophaga_virens">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/666714490/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=34930871"
+                   data-ml="34930871" data-cadre='[0.1804, 0.0926, 0.8066, 0.9074]'
+                   aria-label="Photos : Paruline à gorge noire"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -5379,11 +5481,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Piranga_olivacea">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/641877501/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=641877501"
+                   data-ml="641877501" data-cadre='[0.0074, 0.1098, 0.7913, 0.8902]'
+                   aria-label="Photos : Piranga écarlate"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -5415,11 +5518,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Cardinalis_cardinalis">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/649626137/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=404455671"
+                   data-ml="404455671" data-cadre='[0.1111, 0.0, 0.8889, 1.0]'
+                   aria-label="Photos : Cardinal rouge"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -5505,11 +5609,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Passerina_cyanea">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/351793661/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=351795171"
+                   data-ml="351795171" data-cadre='[0.1494, 0.2373, 0.4216, 0.4761]'
+                   aria-label="Photos : Passerin indigo"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -5541,11 +5646,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Diuca_diuca">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/22491191/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=22491191"
+                   data-ml="22491191" data-cadre='[0.0735, 0.0, 0.8866, 1.0]'
+                   aria-label="Photos : Diuca gris"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -5572,11 +5678,12 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Sporophila_morelleti">
             <div class="sound-species-photo-wrapper">
                 
-                <img src="https://cdn.download.ams.birds.cornell.edu/api/v2/asset/660233987/480"
-                     alt="" loading="lazy">
+                <a class="card-image-wrapper" href="species_list_feed_fr.html?photo=660233987"
+                   data-ml="660233987" data-cadre='[0.2108, 0.5197, 0.3, 0.3375]'
+                   aria-label="Photos : Sporophile de Morelet"></a>
                 
             </div>
             <div class="sound-species-body">
@@ -5608,7 +5715,7 @@
             </div>
         </div>
         
-        <div class="sound-species">
+        <div class="sound-species" id="Saltator_grandis">
             <div class="sound-species-photo-wrapper">
                 
                 <span class="no-photo-icon">🎵</span>
@@ -5652,74 +5759,11 @@
     </footer>
 
     <!-- SCRIPTS -->
-    <script src="gallery-common.js"></script>
+    <script src="gallery-common.js?v=3"></script>
     <script>
-        // Sonogramme défilant synchronisé avec la lecture. Le sonogramme CDN de Cornell
-        // ne correspond pas dans le temps au fichier mp3 réel : les sonogrammes ici sont
-        // générés côté serveur avec ffmpeg à partir du mp3 exact (mêmes px/seconde que
-        // le calcul ci-dessous), et la durée exacte est passée via data-duration.
-        const PLAYHEAD_FRACTION = 0.35;
-        // Écart résiduel constaté entre la durée mesurée (ffprobe) et la fin réelle de la
-        // lecture dans le navigateur (décodeur mp3 différent) : le son se termine un peu
-        // avant la durée rapportée, donc on comprime légèrement l'échelle pour rester
-        // synchronisé jusqu'à la toute fin.
-        const END_TRIM_SECONDS = 0.3;
-
-        function initSoundPlayer(playerEl) {
-            const audio = playerEl.querySelector('audio');
-            const sonoImg = playerEl.querySelector('.sono-img');
-            const playhead = playerEl.querySelector('.playhead');
-            const wrap = playerEl.querySelector('.sono-wrap');
-            if (!audio) return;
-
-            const serverDuration = parseFloat(playerEl.dataset.duration) || 0;
-            let pxPerSec = 0;
-            let rafId = null;
-
-            function setupScale() {
-                if (!wrap || !sonoImg || !sonoImg.naturalWidth || !serverDuration) return;
-                const containerHeight = wrap.clientHeight;
-                const renderedWidth = sonoImg.naturalWidth * (containerHeight / sonoImg.naturalHeight);
-                sonoImg.style.width = renderedWidth + 'px';
-                sonoImg.style.height = containerHeight + 'px';
-                const effectiveDuration = Math.max(0.1, serverDuration - END_TRIM_SECONDS);
-                pxPerSec = renderedWidth / effectiveDuration;
-            }
-
-            function updateFrame() {
-                if (pxPerSec > 0 && wrap) {
-                    const containerWidth = wrap.clientWidth;
-                    const playheadX = containerWidth * PLAYHEAD_FRACTION;
-                    const offset = playheadX - audio.currentTime * pxPerSec;
-                    sonoImg.style.transform = `translateX(${offset}px)`;
-                    playhead.style.left = playheadX + 'px';
-                }
-                rafId = requestAnimationFrame(updateFrame);
-            }
-
-            if (sonoImg) {
-                if (sonoImg.complete && sonoImg.naturalWidth) setupScale();
-                sonoImg.addEventListener('load', setupScale);
-            }
-
-            audio.addEventListener('play', () => { if (!rafId) rafId = requestAnimationFrame(updateFrame); });
-            audio.addEventListener('pause', () => { if (rafId) { cancelAnimationFrame(rafId); rafId = null; } });
-            audio.addEventListener('ended', () => { if (rafId) { cancelAnimationFrame(rafId); rafId = null; } });
-
-            if (wrap) {
-                wrap.addEventListener('click', (e) => {
-                    if (pxPerSec <= 0) return;
-                    const rect = wrap.getBoundingClientRect();
-                    const containerWidth = wrap.clientWidth;
-                    const clickX = e.clientX - rect.left;
-                    const currentOffset = containerWidth * PLAYHEAD_FRACTION - audio.currentTime * pxPerSec;
-                    const t = (clickX - currentOffset) / pxPerSec;
-                    audio.currentTime = Math.min(Math.max(t, 0), serverDuration);
-                    if (audio.paused) audio.play();
-                });
-            }
-        }
-
+        document.querySelectorAll('.card-image-wrapper[data-ml]').forEach(boite => {
+            boite.innerHTML = vignette(boite.dataset.ml, JSON.parse(boite.dataset.cadre), 150, '');
+        });
         document.querySelectorAll('.sound-player').forEach(initSoundPlayer);
     </script>
 </body>
