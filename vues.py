@@ -10,6 +10,9 @@ import json
 
 import cadrer
 
+#: les photos des cartes de toutes les pages faites jusqu'ici (cadrer.faire_vignettes)
+vignettes = set()
+
 
 def grouper(photos, iucn=None):
     """les photos d'une galerie par espèce, dans l'ordre où elles apparaissent"""
@@ -36,6 +39,7 @@ def carte(espece, lang, groupe=None, par_lieu=False):
 
     une = {'sci': espece['sci'], 'nom': espece[lang], 'autre': espece['en' if lang == 'fr' else 'fr'],
            **photo(espece['photos'])}
+    vignettes.add(une['ml'])
     if groupe is not None:
         une['g'] = groupe
     if par_lieu:

@@ -18,7 +18,7 @@
     <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.4.1/dist/MarkerCluster.css">
     <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.4.1/dist/MarkerCluster.Default.css">
     
-    <link rel="stylesheet" href="gallery.css?v=3">
+    <link rel="stylesheet" href="gallery.css?v=4">
     <style>
         /* Cluster personnalisé avec icône caméra */
         .cluster-icon {
@@ -194,7 +194,7 @@
 
     <!-- FOOTER -->
     <footer>
-        <p>Data <a href="https://ebird.org" target="_blank">eBird</a> / <a href="https://macaulaylibrary.org" target="_blank">Macaulay Library</a> · Updated: December 26<sup>th</sup>, 2026 (14h25)</p>
+        <p>Data <a href="https://ebird.org" target="_blank">eBird</a> / <a href="https://macaulaylibrary.org" target="_blank">Macaulay Library</a> · Updated: December 26<sup>th</sup>, 2026 (14h52)</p>
         <p>© Étienne Artigau · <a href="https://eartigau.github.io/index_en.html">eartigau.github.io</a></p>
     </footer>
 
@@ -207,7 +207,7 @@
     <script src="https://unpkg.com/leaflet.markercluster@1.4.1/dist/leaflet.markercluster.js"></script>
     <script src="carto-key.js"></script>
     
-    <script src="gallery-common.js?v=3"></script>
+    <script src="gallery-common.js?v=4"></script>
     <script>
         const currentLang = 'en';
         const especes = [{"autre": "Oie cendr\u00e9e", "c": [0.7, 0.2043, 0.3, 0.3379], "lieux": {"\u00c5rike Fyris": {"c": [0.7, 0.2043, 0.3, 0.3379], "ml": "666245773", "n": 1}}, "ml": "666245773", "n": 1, "nom": "Graylag Goose", "sci": "Anser anser"}, {"autre": "Cygne chanteur", "c": [0.0536, 0.3123, 0.4224, 0.4757], "lieux": {"\u00c5rike Fyris": {"c": [0.0536, 0.3123, 0.4224, 0.4757], "ml": "666245475", "n": 2}}, "ml": "666245475", "n": 2, "nom": "Whooper Swan", "sci": "Cygnus cygnus"}, {"autre": "Canard siffleur", "c": [0.0975, 0.0, 0.8878, 1.0], "lieux": {"Uppsala": {"c": [0.0975, 0.0, 0.8878, 1.0], "ml": "666412760", "n": 6}}, "ml": "666412760", "n": 6, "nom": "Eurasian Wigeon", "sci": "Mareca penelope"}, {"autre": "Pigeon ramier", "c": [0.1122, 0.0, 0.8878, 1.0], "lieux": {"Uppsala": {"c": [0.1122, 0.0, 0.8878, 1.0], "ml": "666412828", "n": 1}}, "ml": "666412828", "n": 1, "nom": "Common Wood-Pigeon", "sci": "Columba palumbus"}, {"autre": "Pluvier dor\u00e9", "c": [0.0682, 0.0685, 0.827, 0.9315], "lieux": {"\u00c5rike Fyris": {"c": [0.0682, 0.0685, 0.827, 0.9315], "ml": "666245471", "n": 2}}, "ml": "666245471", "n": 2, "nom": "European Golden-Plover", "sci": "Pluvialis apricaria"}, {"autre": "Choucas des tours", "c": [0.111, 0.0, 0.8878, 1.0], "lieux": {"Uppsala": {"c": [0.111, 0.0, 0.8878, 1.0], "ml": "666412763", "n": 1}}, "ml": "666412763", "n": 1, "nom": "Eurasian Jackdaw", "sci": "Coloeus monedula"}, {"autre": "M\u00e9sange bleue", "c": [0.0319, 0.1542, 0.7509, 0.8458], "lieux": {"Uppsala": {"c": [0.0319, 0.1542, 0.7509, 0.8458], "ml": "666413375", "n": 1}}, "ml": "666413375", "n": 1, "nom": "Eurasian Blue Tit", "sci": "Cyanistes caeruleus"}, {"autre": "M\u00e9sange charbonni\u00e8re", "c": [0.2258, 0.1202, 0.764, 0.8606], "lieux": {"Uppsala": {"c": [0.2258, 0.1202, 0.764, 0.8606], "ml": "666412898", "n": 2}}, "ml": "666412898", "n": 2, "nom": "Great Tit", "sci": "Parus major"}, {"autre": "Sittelle torchepot", "c": [0.189, 0.0, 0.6876, 0.7746], "lieux": {"Uppsala": {"c": [0.189, 0.0, 0.6876, 0.7746], "ml": "666413271", "n": 1}}, "ml": "666413271", "n": 1, "nom": "Eurasian Nuthatch", "sci": "Sitta europaea"}, {"autre": "Moineau friquet", "c": [0.0052, 0.041, 0.8346, 0.9401], "lieux": {"Uppsala": {"c": [0.0052, 0.041, 0.8346, 0.9401], "ml": "666412717", "n": 2}}, "ml": "666412717", "n": 2, "nom": "Eurasian Tree Sparrow", "sci": "Passer montanus"}];
@@ -228,7 +228,7 @@
 
         // Les espèces vues en ce lieu, avec leur photo et leur compte de photos là
         function especesDuLieu(lieu) {
-            return especes.filter(sp => sp.lieux[lieu]).map(sp => ({ ...sp, ...sp.lieux[lieu] }));
+            return especes.filter(sp => sp.lieux[lieu]).map(sp => ({ ...sp, ...sp.lieux[lieu], entiere: sp.lieux[lieu].ml !== sp.ml }));
         }
 
         function countPhotosByLocation(lieu) {

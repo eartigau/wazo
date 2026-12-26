@@ -18,7 +18,7 @@
     <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.4.1/dist/MarkerCluster.css">
     <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.4.1/dist/MarkerCluster.Default.css">
     
-    <link rel="stylesheet" href="gallery.css?v=3">
+    <link rel="stylesheet" href="gallery.css?v=4">
     <style>
         /* Cluster personnalisé avec icône caméra */
         .cluster-icon {
@@ -190,7 +190,7 @@
 
     <!-- FOOTER -->
     <footer>
-        <p>Données <a href="https://ebird.org" target="_blank">eBird</a> / <a href="https://macaulaylibrary.org" target="_blank">Macaulay Library</a> · Mise à jour : 26 décembre 2026 (14h25)</p>
+        <p>Données <a href="https://ebird.org" target="_blank">eBird</a> / <a href="https://macaulaylibrary.org" target="_blank">Macaulay Library</a> · Mise à jour : 26 décembre 2026 (14h52)</p>
         <p>© Étienne Artigau · <a href="https://eartigau.github.io/index_fr.html">eartigau.github.io</a></p>
     </footer>
 
@@ -203,7 +203,7 @@
     <script src="https://unpkg.com/leaflet.markercluster@1.4.1/dist/leaflet.markercluster.js"></script>
     <script src="carto-key.js"></script>
     
-    <script src="gallery-common.js?v=3"></script>
+    <script src="gallery-common.js?v=4"></script>
     <script>
         const currentLang = 'fr';
         const especes = [{"autre": "Common Pochard", "c": [0.0, 0.1146, 0.7207, 0.8108], "lieux": {"R\u00e9serve Africaine de Sigean": {"c": [0.0, 0.1146, 0.7207, 0.8108], "ml": "34743351", "n": 1}}, "ml": "34743351", "n": 1, "nom": "Fuligule milouin", "sci": "Aythya ferina"}, {"autre": "Alpine Swift", "c": [0.0995, 0.1206, 0.7131, 0.8022], "lieux": {"Ch\u00e2teau d\u0027Aubenas": {"c": [0.0995, 0.1206, 0.7131, 0.8022], "ml": "34748631", "n": 4}}, "ml": "34748631", "n": 4, "nom": "Martinet \u00e0 ventre blanc", "sci": "Tachymarptis melba"}, {"autre": "Little Tern", "c": [0.5207, 0.4038, 0.3, 0.3375], "lieux": {"Etang du Grazel Sud": {"c": [0.5207, 0.4038, 0.3, 0.3375], "ml": "34744031", "n": 1}}, "ml": "34744031", "n": 1, "nom": "Sterne naine", "sci": "Sternula albifrons"}, {"autre": "Greater Flamingo", "c": [0.0, 0.0, 0.8889, 1.0], "lieux": {"R\u00e9serve Africaine de Sigean": {"c": [0.0, 0.0, 0.8889, 1.0], "ml": "34743421", "n": 1}}, "ml": "34743421", "n": 1, "nom": "Flamant rose", "sci": "Phoenicopterus roseus"}, {"autre": "White Stork", "c": [0.5289, 0.2752, 0.4711, 0.5319], "lieux": {"R\u00e9serve Africaine de Sigean": {"c": [0.5289, 0.2752, 0.4711, 0.5319], "ml": "34743401", "n": 1}}, "ml": "34743401", "n": 1, "nom": "Cigogne blanche", "sci": "Ciconia ciconia"}, {"autre": "Little Owl", "c": [0.326, 0.3239, 0.3, 0.3852], "lieux": {"Cerchiara": {"c": [0.326, 0.3239, 0.3, 0.3852], "ml": "32543471", "n": 1}}, "ml": "32543471", "n": 1, "nom": "Chev\u00eache d\u0027Ath\u00e9na", "sci": "Athene noctua"}, {"autre": "Northern Nutcracker", "c": [0.0, 0.1136, 0.7879, 0.8864], "lieux": {"Davoser See": {"c": [0.0, 0.1136, 0.7879, 0.8864], "ml": "31149401", "n": 4}}, "ml": "31149401", "n": 4, "nom": "Cassenoix mouchet\u00e9", "sci": "Nucifraga caryocatactes"}, {"autre": "Melodious Warbler", "c": [0.4511, 0.3579, 0.4107, 0.4621], "lieux": {"Ancienne Saline, Peyriac-de-Mer": {"c": [0.4511, 0.3579, 0.4107, 0.4621], "ml": "32543541", "n": 1}}, "ml": "32543541", "n": 1, "nom": "Hypola\u00efs polyglotte", "sci": "Hippolais polyglotta"}, {"autre": "Eurasian Crag-Martin", "c": [0.6053, 0.525, 0.3, 0.3375], "lieux": {"Ch\u00e2teau d\u0027Aubenas": {"c": [0.6053, 0.525, 0.3, 0.3375], "ml": "34748641", "n": 1}}, "ml": "34748641", "n": 1, "nom": "Hirondelle de rochers", "sci": "Ptyonoprogne rupestris"}, {"autre": "Sardinian Warbler", "c": [0.4836, 0.4509, 0.3, 0.3375], "lieux": {"Ancienne Saline, Peyriac-de-Mer": {"c": [0.4836, 0.4509, 0.3, 0.3375], "ml": "32543571", "n": 1}}, "ml": "32543571", "n": 1, "nom": "Fauvette m\u00e9lanoc\u00e9phale", "sci": "Curruca melanocephala"}, {"autre": "Common Firecrest", "c": [0.4751, 0.3828, 0.4286, 0.4822], "lieux": {"Saint-Antoine l\u0027Abbaye (commune)": {"c": [0.4751, 0.3828, 0.4286, 0.4822], "ml": "31497461", "n": 1}}, "ml": "31497461", "n": 1, "nom": "Roitelet triple-bandeau", "sci": "Regulus ignicapilla"}, {"autre": "Eurasian Blackbird", "c": [0.0, 0.0, 0.8889, 1.0], "lieux": {"Saint-Antoine l\u0027Abbaye (commune)": {"c": [0.0, 0.0, 0.8889, 1.0], "ml": "31497471", "n": 2}}, "ml": "31497471", "n": 2, "nom": "Merle noir", "sci": "Turdus merula"}, {"autre": "Fieldfare", "c": [0.0, 0.172, 0.736, 0.828], "lieux": {"Kurpark": {"c": [0.0, 0.172, 0.736, 0.828], "ml": "34749151", "n": 1}}, "ml": "34749151", "n": 1, "nom": "Grive litorne", "sci": "Turdus pilaris"}, {"autre": "Tawny Pipit", "c": [0.1061, 0.4087, 0.3, 0.3375], "lieux": {"Dunes de Leucate-Plage": {"c": [0.1061, 0.4087, 0.3, 0.3375], "ml": "32543611", "n": 1}}, "ml": "32543611", "n": 1, "nom": "Pipit rousseline", "sci": "Anthus campestris"}, {"autre": "Common Chaffinch", "c": [0.1111, 0.0, 0.8889, 1.0], "lieux": {"Davoser See": {"c": [0.1111, 0.0, 0.8889, 1.0], "ml": "31149421", "n": 1}}, "ml": "31149421", "n": 1, "nom": "Pinson des arbres", "sci": "Fringilla coelebs"}];
@@ -238,7 +238,7 @@
 
         // Les espèces vues en ce lieu, avec leur photo et leur compte de photos là
         function especesDuLieu(lieu) {
-            return especes.filter(sp => sp.lieux[lieu]).map(sp => ({ ...sp, ...sp.lieux[lieu] }));
+            return especes.filter(sp => sp.lieux[lieu]).map(sp => ({ ...sp, ...sp.lieux[lieu], entiere: sp.lieux[lieu].ml !== sp.ml }));
         }
 
         function countPhotosByLocation(lieu) {

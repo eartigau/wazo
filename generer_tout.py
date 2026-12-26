@@ -1134,6 +1134,12 @@ def generer_toutes_galeries():
         total_galeries += 1
 
     # ========================================
+    # VIGNETTES (de toutes les cartes ci-dessus)
+    # ========================================
+    print(f"\n✂️ Vignettes...")
+    cadrer.faire_vignettes(vues.vignettes)
+
+    # ========================================
     # FICHES D'ESPÈCE (page par photo)
     # ========================================
     if CSV_FILE == donnees.BASE:

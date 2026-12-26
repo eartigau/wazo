@@ -18,7 +18,7 @@
     <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.4.1/dist/MarkerCluster.css">
     <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.4.1/dist/MarkerCluster.Default.css">
     
-    <link rel="stylesheet" href="gallery.css?v=3">
+    <link rel="stylesheet" href="gallery.css?v=4">
     <style>
         /* Cluster personnalisé avec icône caméra */
         .cluster-icon {
@@ -190,7 +190,7 @@
 
     <!-- FOOTER -->
     <footer>
-        <p>Données <a href="https://ebird.org" target="_blank">eBird</a> / <a href="https://macaulaylibrary.org" target="_blank">Macaulay Library</a> · Mise à jour : 26 décembre 2026 (14h25)</p>
+        <p>Données <a href="https://ebird.org" target="_blank">eBird</a> / <a href="https://macaulaylibrary.org" target="_blank">Macaulay Library</a> · Mise à jour : 26 décembre 2026 (14h52)</p>
         <p>© Étienne Artigau · <a href="https://eartigau.github.io/index_fr.html">eartigau.github.io</a></p>
     </footer>
 
@@ -203,7 +203,7 @@
     <script src="https://unpkg.com/leaflet.markercluster@1.4.1/dist/leaflet.markercluster.js"></script>
     <script src="carto-key.js"></script>
     
-    <script src="gallery-common.js?v=3"></script>
+    <script src="gallery-common.js?v=4"></script>
     <script>
         const currentLang = 'fr';
         const especes = [{"autre": "Pacific Golden-Plover", "c": [0.2491, 0.0842, 0.7509, 0.8479], "lieux": {"Ku\u02bbu ali\u02bbi Fishpond": {"c": [0.0, 0.0732, 0.8238, 0.9268], "ml": "34743281", "n": 1}, "Liliuokalani Gardens, Coconut Island and Banyan Drive Hilo": {"c": [0.2491, 0.0842, 0.7509, 0.8479], "ml": "22404881", "n": 3}}, "ml": "22404881", "n": 4, "nom": "Pluvier fauve", "sci": "Pluvialis fulva"}, {"autre": "Wandering Tattler", "c": [0.2443, 0.2732, 0.5516, 0.6206], "lieux": {"Liliuokalani Gardens, Coconut Island and Banyan Drive Hilo": {"c": [0.2443, 0.2732, 0.5516, 0.6206], "ml": "22404861", "n": 2}}, "ml": "22404861", "n": 2, "nom": "Chevalier errant", "sci": "Tringa incana"}, {"autre": "Ruddy Turnstone", "c": [0.1738, 0.0106, 0.8262, 0.9294], "lieux": {"Liliuokalani Gardens, Coconut Island and Banyan Drive Hilo": {"c": [0.1738, 0.0106, 0.8262, 0.9294], "ml": "22405061", "n": 2}}, "ml": "22405061", "n": 2, "nom": "Tournepierre \u00e0 collier", "sci": "Arenaria interpres"}, {"autre": "Black-crowned Night Heron", "c": [0.0234, 0.1727, 0.6232, 0.7011], "lieux": {"Ku\u02bbu ali\u02bbi Fishpond": {"c": [0.0234, 0.1727, 0.6232, 0.7011], "ml": "34743261", "n": 1}}, "ml": "34743261", "n": 1, "nom": "Bihoreau gris", "sci": "Nycticorax nycticorax"}, {"autre": "Omao", "c": [0.2688, 0.3111, 0.5254, 0.5911], "lieux": {"Saddle Road - mile 22": {"c": [0.2688, 0.3111, 0.5254, 0.5911], "ml": "34749121", "n": 1}}, "ml": "34749121", "n": 1, "nom": "Solitaire d\u0027Hawa\u00ef", "sci": "Myadestes obscurus"}, {"autre": "Saffron Finch", "c": [0.3503, 0.2382, 0.6497, 0.7309], "lieux": {"Ku\u02bbu ali\u02bbi Fishpond": {"c": [0.3503, 0.2382, 0.6497, 0.7309], "ml": "34743321", "n": 1}}, "ml": "34743321", "n": 1, "nom": "Sicale bouton-d\u0027or", "sci": "Sicalis flaveola"}];
@@ -226,7 +226,7 @@
 
         // Les espèces vues en ce lieu, avec leur photo et leur compte de photos là
         function especesDuLieu(lieu) {
-            return especes.filter(sp => sp.lieux[lieu]).map(sp => ({ ...sp, ...sp.lieux[lieu] }));
+            return especes.filter(sp => sp.lieux[lieu]).map(sp => ({ ...sp, ...sp.lieux[lieu], entiere: sp.lieux[lieu].ml !== sp.ml }));
         }
 
         function countPhotosByLocation(lieu) {

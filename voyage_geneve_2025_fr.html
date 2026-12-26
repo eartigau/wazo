@@ -18,7 +18,7 @@
     <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.4.1/dist/MarkerCluster.css">
     <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.4.1/dist/MarkerCluster.Default.css">
     
-    <link rel="stylesheet" href="gallery.css?v=3">
+    <link rel="stylesheet" href="gallery.css?v=4">
     <style>
         /* Cluster personnalisé avec icône caméra */
         .cluster-icon {
@@ -190,7 +190,7 @@
 
     <!-- FOOTER -->
     <footer>
-        <p>Données <a href="https://ebird.org" target="_blank">eBird</a> / <a href="https://macaulaylibrary.org" target="_blank">Macaulay Library</a> · Mise à jour : 26 décembre 2026 (14h25)</p>
+        <p>Données <a href="https://ebird.org" target="_blank">eBird</a> / <a href="https://macaulaylibrary.org" target="_blank">Macaulay Library</a> · Mise à jour : 26 décembre 2026 (14h52)</p>
         <p>© Étienne Artigau · <a href="https://eartigau.github.io/index_fr.html">eartigau.github.io</a></p>
     </footer>
 
@@ -203,7 +203,7 @@
     <script src="https://unpkg.com/leaflet.markercluster@1.4.1/dist/leaflet.markercluster.js"></script>
     <script src="carto-key.js"></script>
     
-    <script src="gallery-common.js?v=3"></script>
+    <script src="gallery-common.js?v=4"></script>
     <script>
         const currentLang = 'fr';
         const especes = [{"autre": "Graylag Goose", "c": [0.0, 0.0419, 0.8506, 0.9569], "lieux": {"\u00cele Rousseau": {"c": [0.0, 0.0419, 0.8506, 0.9569], "ml": "645225211", "n": 1}}, "ml": "645225211", "n": 1, "nom": "Oie cendr\u00e9e", "sci": "Anser anser"}, {"autre": "Mute Swan", "c": [0.1602, 0.0, 0.821, 0.9236], "lieux": {"Quai Wilson": {"c": [0.1602, 0.0, 0.821, 0.9236], "ml": "645202618", "n": 1}, "\u00cele Rousseau": {"c": [0.0556, 0.0, 0.8889, 1.0], "ml": "645225223", "n": 1}}, "ml": "645202618", "n": 2, "nom": "Cygne tubercul\u00e9", "sci": "Cygnus olor"}, {"autre": "Red-crested Pochard", "c": [0.0859, 0.0, 0.8889, 1.0], "lieux": {"Jet\u00e9e et Port des P\u00e2quis": {"c": [0.0859, 0.0, 0.8889, 1.0], "ml": "645225416", "n": 2}}, "ml": "645225416", "n": 2, "nom": "Nette rousse", "sci": "Netta rufina"}, {"autre": "Common Merganser", "c": [0.1111, 0.0, 0.8889, 1.0], "lieux": {"Jet\u00e9e et Port des P\u00e2quis": {"c": [0.1111, 0.0, 0.8889, 1.0], "ml": "645225397", "n": 1}}, "ml": "645225397", "n": 1, "nom": "Grand Harle", "sci": "Mergus merganser"}, {"autre": "Common Wood-Pigeon", "c": [0.1111, 0.0, 0.8889, 1.0], "lieux": {"Quai Wilson": {"c": [0.1111, 0.0, 0.8889, 1.0], "ml": "645225321", "n": 1}}, "ml": "645225321", "n": 1, "nom": "Pigeon ramier", "sci": "Columba palumbus"}, {"autre": "Eurasian Coot", "c": [0.0142, 0.0, 0.8889, 1.0], "lieux": {"Jet\u00e9e et Port des P\u00e2quis": {"c": [0.0142, 0.0, 0.8889, 1.0], "ml": "645225399", "n": 1}}, "ml": "645225399", "n": 1, "nom": "Foulque macroule", "sci": "Fulica atra"}, {"autre": "Common Sandpiper", "c": [0.1057, 0.0, 0.8889, 1.0], "lieux": {"Quai Wilson": {"c": [0.1057, 0.0, 0.8889, 1.0], "ml": "645202604", "n": 3}}, "ml": "645202604", "n": 3, "nom": "Chevalier guignette", "sci": "Actitis hypoleucos"}, {"autre": "Black-headed Gull", "c": [0.1111, 0.0, 0.8889, 1.0], "lieux": {"Jet\u00e9e et Port des P\u00e2quis": {"c": [0.1111, 0.0, 0.8889, 1.0], "ml": "645225410", "n": 4}, "Quai Wilson": {"c": [0.1111, 0.0, 0.8889, 1.0], "ml": "645202629", "n": 2}, "\u00cele Rousseau": {"c": [0.1111, 0.0, 0.8889, 1.0], "ml": "645225208", "n": 1}}, "ml": "645225208", "n": 7, "nom": "Mouette rieuse", "sci": "Chroicocephalus ridibundus"}, {"autre": "Great Crested Grebe", "c": [0.1111, 0.0, 0.8889, 1.0], "lieux": {"Quai Wilson": {"c": [0.1111, 0.0, 0.8889, 1.0], "ml": "645225274", "n": 1}}, "ml": "645225274", "n": 1, "nom": "Gr\u00e8be hupp\u00e9", "sci": "Podiceps cristatus"}, {"autre": "Great Cormorant", "c": [0.1981, 0.1431, 0.5119, 0.5758], "lieux": {"\u00cele Rousseau": {"c": [0.1981, 0.1431, 0.5119, 0.5758], "ml": "645225218", "n": 1}}, "ml": "645225218", "n": 1, "nom": "Grand Cormoran", "sci": "Phalacrocorax carbo"}, {"autre": "Common Buzzard", "c": [0.4824, 0.4158, 0.3385, 0.3808], "lieux": {"Observatoire de Gen\u00e8ve": {"c": [0.4824, 0.4158, 0.3385, 0.3808], "ml": "645225451", "n": 1}}, "ml": "645225451", "n": 1, "nom": "Buse variable", "sci": "Buteo buteo"}, {"autre": "House Sparrow", "c": [0.0, 0.0106, 0.8795, 0.9894], "lieux": {"Quai Wilson": {"c": [0.0, 0.0106, 0.8795, 0.9894], "ml": "645202621", "n": 1}}, "ml": "645202621", "n": 1, "nom": "Moineau domestique", "sci": "Passer domesticus"}, {"autre": "Gray Wagtail", "c": [0.4083, 0.2435, 0.5028, 0.5656], "lieux": {"Quai Wilson": {"c": [0.4083, 0.2435, 0.5028, 0.5656], "ml": "645202616", "n": 1}}, "ml": "645202616", "n": 1, "nom": "Bergeronnette des ruisseaux", "sci": "Motacilla cinerea"}, {"autre": "Eurasian Siskin", "c": [0.313, 0.1926, 0.5872, 0.6606], "lieux": {"Observatoire de Gen\u00e8ve": {"c": [0.313, 0.1926, 0.5872, 0.6606], "ml": "645225437", "n": 1}}, "ml": "645225437", "n": 1, "nom": "Tarin des aulnes", "sci": "Spinus spinus"}];
@@ -228,7 +228,7 @@
 
         // Les espèces vues en ce lieu, avec leur photo et leur compte de photos là
         function especesDuLieu(lieu) {
-            return especes.filter(sp => sp.lieux[lieu]).map(sp => ({ ...sp, ...sp.lieux[lieu] }));
+            return especes.filter(sp => sp.lieux[lieu]).map(sp => ({ ...sp, ...sp.lieux[lieu], entiere: sp.lieux[lieu].ml !== sp.ml }));
         }
 
         function countPhotosByLocation(lieu) {

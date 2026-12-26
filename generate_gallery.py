@@ -1105,6 +1105,8 @@ class EBirdGalleryGenerator:
         print(f"   🎙️ Sonogrammes ({total_sounds} sons)...")
         for sp in sounds_list:
             sp['cadre'] = cadrer.vignette(sp['best_photo_ml'])
+            if sp['best_photo_ml']:
+                vues.vignettes.add(sp['best_photo_ml'])
             for sound in sp['all_sounds']:
                 resultat = generer_sonogramme(sound['ml_catalog_number'])
                 sound['sonogram_path'] = resultat['path'] if resultat else None

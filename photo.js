@@ -173,6 +173,31 @@
         return `${PAGE.retour}?species=${encodeURIComponent(especes[ici.e].sci)}`;
     }
 
+    // La grille d'où l'on vient est encore dans la mémoire du navigateur : y retourner est
+    // immédiat, la redemander ne l'est pas. Arrivé d'ailleurs (un lien reçu, un nouvel
+    // onglet), on ouvre la grille à l'espèce.
+    function revenir() {
+        const venu = document.referrer ? new URL(document.referrer) : null;
+        const grille = new URL(PAGE.retour, location.href);
+        if (!venu || venu.origin + venu.pathname !== grille.origin + grille.pathname
+            || venu.searchParams.has('photo') || history.length < 2) {
+            location.href = adresseRetour();
+            return;
+        }
+        try {
+            sessionStorage.setItem(RETOUR, especes[ici.e].sci);
+        } catch { /* stockage interdit : la grille revient où on l'avait laissée */ }
+        const secours = setTimeout(() => { location.href = adresseRetour(); }, 1500);
+        window.addEventListener('pagehide', () => clearTimeout(secours), { once: true });
+        history.back();
+    }
+
+    $('retour').addEventListener('click', (evenement) => {
+        if (!ici || evenement.metaKey || evenement.ctrlKey || evenement.shiftKey) return;
+        evenement.preventDefault();
+        revenir();
+    });
+
     // --------------------------------------------------------------- se déplacer
 
     let attenteCible;
@@ -236,7 +261,7 @@
         if (touche === 'Escape') {
             if (!$('liste').hidden) fermerListe();
             else if (!fiche.hidden) fermerFiche();
-            else location.href = adresseRetour();
+            else revenir();
             return;
         }
         // (dans la liste des espèces ou un lecteur de chant, les touches gardent leur sens)

@@ -24,6 +24,8 @@ document.addEventListener('click', (e) => {
 
 const CDN = 'https://cdn.download.ams.birds.cornell.edu/api/v2/asset/';
 const FORME_VIGNETTE = 4 / 3;
+// L'espèce où l'on était rendu dans la page par photo (sessionStorage)
+const RETOUR = 'wazo-retour';
 
 function html(texte) {
     return String(texte).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -35,9 +37,17 @@ function tailles(ml, rapport, offertes) {
     return offertes.map(t => `${CDN}${ml}/${t} ${Math.round(t * Math.min(1, rapport))}w`).join(', ');
 }
 
-// La vignette d'une photo, large de `largeur` pixels à l'écran : seulement la partie `cadre`
-// (gauche, haut, largeur, hauteur, en fractions de la photo ; voir cadrer.py), dans une boîte
-// .card-image-wrapper. Sans cadre, le milieu de la photo.
+// La vignette d'une carte, déjà découpée : vignettes/<numéro ML>.webp (voir cadrer.py). Si
+// elle manque, la même chose tirée de la photo entière.
+function vignetteFaite(ml, cadre, largeur, nom) {
+    return `<img class="faite" alt="${html(nom || '')}" loading="lazy" decoding="async" src="vignettes/${ml}.webp"` +
+        ` data-ml="${ml}" data-cadre="${html(JSON.stringify(cadre))}" data-largeur="${Math.round(largeur)}"` +
+        ` onerror="this.outerHTML = vignette(this.dataset.ml, JSON.parse(this.dataset.cadre), this.dataset.largeur, this.alt)">`;
+}
+
+// La vignette d'une photo entière, large de `largeur` pixels à l'écran : seulement la partie
+// `cadre` (gauche, haut, largeur, hauteur, en fractions de la photo ; voir cadrer.py), dans
+// une boîte .card-image-wrapper. Sans cadre, le milieu de la photo.
 // Un petit cadre demande une grande photo : 1,5 pixel d'image par pixel suffit, même sur un
 // écran qui en a deux ou trois.
 function besoin(largeur, part) {
@@ -57,7 +67,8 @@ function vignette(ml, cadre, largeur, nom) {
 // ============================================================================
 // Grille d'espèces
 // ============================================================================
-// especes : [{sci, nom, autre, ml, c: cadre, n: nombre de photos, g: groupe}, ...] (vues.carte)
+// especes : [{sci, nom, autre, ml, c: cadre, n: nombre de photos, g: groupe}, ...] (vues.carte) ;
+//           entiere : cette photo-là n'a pas de vignette découpée
 // groupes : {code: {titre, detail, lien, pastille}}, ou null pour une grille sans titres ;
 //           les petits groupes se mettent côte à côte
 // feed    : la page par photo où mène chaque carte
@@ -75,7 +86,7 @@ function grilleEspeces({ conteneur, especes, groupes = null, feed, lang }) {
 
     function carte(sp, largeur) {
         return `<a class="species-card" href="${feed}?photo=${sp.ml}" data-species="${html(sp.sci)}">` +
-            `<span class="card-image-wrapper">${vignette(sp.ml, sp.c, largeur, sp.nom)}` +
+            `<span class="card-image-wrapper">${(sp.entiere || !sp.c ? vignette : vignetteFaite)(sp.ml, sp.c, largeur, sp.nom)}` +
             (sp.n > 1 ? `<span class="photo-count-badge">${sp.n}</span>` : '') +
             `</span><span class="species-common">${html(sp.nom)}</span>` +
             `<span class="species-sci">${html(sp.sci)}</span></a>`;
@@ -127,12 +138,43 @@ function grilleEspeces({ conteneur, especes, groupes = null, feed, lang }) {
     if (parametres.get('photo')) {
         location.replace(`${feed}?photo=${encodeURIComponent(parametres.get('photo'))}`);
     } else if (parametres.get('species')) {
-        const visee = conteneur.querySelector(`.species-card[data-species="${CSS.escape(parametres.get('species'))}"]`);
-        if (visee) {
-            visee.scrollIntoView({ block: 'center' });
-            visee.classList.add('return-highlight');
-            setTimeout(() => visee.classList.remove('return-highlight'), 1600);
-        }
+        pointer(parametres.get('species'));
+    }
+
+    // Échap dans la page par photo revient à cette page telle qu'on l'avait laissée (voir
+    // revenir() dans photo.js), et dit ici l'espèce où l'on était rendu. Si le navigateur n'a
+    // pas gardé la page, elle est refaite : l'espèce est montrée tout de suite, pour ne pas
+    // demander les images du haut de la page, puis à la fin (la recherche a pu être remise).
+    function retour() {
+        let sci = null;
+        try {
+            sci = sessionStorage.getItem(RETOUR);
+        } catch { /* stockage interdit */ }
+        return sci;
+    }
+    if (retour()) {
+        history.scrollRestoration = 'manual';
+        pointer(retour());
+    }
+    window.addEventListener('pageshow', () => {
+        const sci = retour();
+        if (!sci) return;
+        sessionStorage.removeItem(RETOUR);
+        // (pas tout de suite : Safari remettrait la page où elle était)
+        setTimeout(() => { history.scrollRestoration = 'auto'; }, 1000);
+        // (cachée par la recherche ou par le filtre d'un lieu : la page entière)
+        if (!pointer(sci)) location.replace(`${location.pathname}?species=${encodeURIComponent(sci)}`);
+    });
+
+    // Montrer un instant la carte d'une espèce, sans bouger la page si on la voit déjà
+    function pointer(sci) {
+        const visee = conteneur.querySelector(`.species-card[data-species="${CSS.escape(sci)}"]`);
+        if (!visee) return false;
+        const { top, bottom } = visee.getBoundingClientRect();
+        if (top < 60 || bottom > window.innerHeight) visee.scrollIntoView({ block: 'center' });
+        visee.classList.add('return-highlight');
+        setTimeout(() => visee.classList.remove('return-highlight'), 1600);
+        return true;
     }
 
     const haut = document.getElementById('backToTop');
@@ -176,7 +218,9 @@ function rechercheEspeces({ champ, effacer, resultat, especes, grille, lang }) {
     champ.addEventListener('input', chercher);
     champ.addEventListener('keydown', (e) => { if (e.key === 'Escape') vider(); });
     effacer.addEventListener('click', () => { vider(); champ.focus(); });
-    if (champ.value) chercher();    // (le navigateur remet le texte au retour sur la page)
+    // (le navigateur remet le texte au retour sur la page : tout de suite, ou une fois chargée)
+    if (champ.value) chercher();
+    document.addEventListener('readystatechange', () => { if (champ.value && !resultat.textContent) chercher(); });
 }
 
 // ============================================================================

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% if lang == 'fr' %}Toutes les espèces{% else %}All species{% endif %}</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <link rel="stylesheet" href="gallery.css?v=3">
+    <link rel="stylesheet" href="gallery.css?v=4">
 </head>
 <body>
     <!-- NAVIGATION CENTRÉE -->
@@ -68,7 +68,7 @@
     <a href="#" class="back-to-top" id="backToTop">↑</a>
 
     <!-- SCRIPTS -->
-    <script src="gallery-common.js?v=3"></script>
+    <script src="gallery-common.js?v=4"></script>
     <script>
         const lang = '{{ lang }}';
         const especes = {{ cartes|tojson }};

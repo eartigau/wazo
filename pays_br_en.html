@@ -18,7 +18,7 @@
     <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.4.1/dist/MarkerCluster.css">
     <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.4.1/dist/MarkerCluster.Default.css">
     
-    <link rel="stylesheet" href="gallery.css?v=3">
+    <link rel="stylesheet" href="gallery.css?v=4">
     <style>
         /* Cluster personnalisé avec icône caméra */
         .cluster-icon {
@@ -194,7 +194,7 @@
 
     <!-- FOOTER -->
     <footer>
-        <p>Data <a href="https://ebird.org" target="_blank">eBird</a> / <a href="https://macaulaylibrary.org" target="_blank">Macaulay Library</a> · Updated: December 26<sup>th</sup>, 2026 (14h25)</p>
+        <p>Data <a href="https://ebird.org" target="_blank">eBird</a> / <a href="https://macaulaylibrary.org" target="_blank">Macaulay Library</a> · Updated: December 26<sup>th</sup>, 2026 (14h52)</p>
         <p>© Étienne Artigau · <a href="https://eartigau.github.io/index_en.html">eartigau.github.io</a></p>
     </footer>
 
@@ -207,7 +207,7 @@
     <script src="https://unpkg.com/leaflet.markercluster@1.4.1/dist/leaflet.markercluster.js"></script>
     <script src="carto-key.js"></script>
     
-    <script src="gallery-common.js?v=3"></script>
+    <script src="gallery-common.js?v=4"></script>
     <script>
         const currentLang = 'en';
         const especes = [{"autre": "Tourterelle oreillarde", "c": [0.2514, 0.2173, 0.6176, 0.6965], "lieux": {"Foz do Igua\u00e7u": {"c": [0.2514, 0.2173, 0.6176, 0.6965], "ml": "381157001", "n": 1}}, "ml": "381157001", "n": 1, "nom": "Eared Dove", "sci": "Zenaida auriculata"}, {"autre": "Ani \u00e0 bec lisse", "c": [0.1903, 0.2104, 0.6341, 0.7151], "lieux": {"Foz do Igua\u00e7u": {"c": [0.1903, 0.2104, 0.6341, 0.7151], "ml": "381156041", "n": 1}}, "ml": "381156041", "n": 1, "nom": "Smooth-billed Ani", "sci": "Crotophaga ani"}, {"autre": "Chev\u00eache des terriers", "c": [0.0, 0.2628, 0.9939, 0.4957], "lieux": {"Foz do Igua\u00e7u": {"c": [0.0, 0.2628, 0.9939, 0.4957], "ml": "22434721", "n": 1}}, "ml": "22434721", "n": 1, "nom": "Burrowing Owl", "sci": "Athene cunicularia"}, {"autre": "Pic dominicain", "c": [0.5527, 0.4406, 0.3023, 0.341], "lieux": {"Foz do Igua\u00e7u": {"c": [0.5527, 0.4406, 0.3023, 0.341], "ml": "22434691", "n": 1}}, "ml": "22434691", "n": 1, "nom": "White Woodpecker", "sci": "Melanerpes candidus"}, {"autre": "Conure nanday", "c": [0.0155, 0.2781, 0.5808, 0.655], "lieux": {"Foz do Igua\u00e7u": {"c": [0.0155, 0.2781, 0.5808, 0.655], "ml": "22434771", "n": 1}}, "ml": "22434771", "n": 1, "nom": "Nanday Parakeet", "sci": "Aratinga nenday"}, {"autre": "Merle \u00e0 ventre clair", "c": [0.091, 0.4566, 0.4072, 0.4475], "lieux": {"Foz do Igua\u00e7u": {"c": [0.091, 0.4566, 0.4072, 0.4475], "ml": "22434701", "n": 1}}, "ml": "22434701", "n": 1, "nom": "Creamy-bellied Thrush", "sci": "Turdus amaurochalinus"}, {"autre": "Cassique cul-rouge", "c": [0.137, 0.3991, 0.4994, 0.5632], "lieux": {"Foz do Igua\u00e7u": {"c": [0.137, 0.3991, 0.4994, 0.5632], "ml": "22434711", "n": 1}}, "ml": "22434711", "n": 1, "nom": "Red-rumped Cacique", "sci": "Cacicus haemorrhous"}, {"autre": "Tangara coiffe-noire", "c": [0.0775, 0.3667, 0.3811, 0.4122], "lieux": {"Foz do Igua\u00e7u": {"c": [0.0775, 0.3667, 0.3811, 0.4122], "ml": "22434731", "n": 1}}, "ml": "22434731", "n": 1, "nom": "Hooded Tanager", "sci": "Nemosia pileata"}];
@@ -226,7 +226,7 @@
 
         // Les espèces vues en ce lieu, avec leur photo et leur compte de photos là
         function especesDuLieu(lieu) {
-            return especes.filter(sp => sp.lieux[lieu]).map(sp => ({ ...sp, ...sp.lieux[lieu] }));
+            return especes.filter(sp => sp.lieux[lieu]).map(sp => ({ ...sp, ...sp.lieux[lieu], entiere: sp.lieux[lieu].ml !== sp.ml }));
         }
 
         function countPhotosByLocation(lieu) {

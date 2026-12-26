@@ -8,19 +8,24 @@ netteté, forme de la photo. Le résultat va dans la base ebird-db, où
 vignette() et ranger() le prennent. Une photo qui n'a pas été regardée est
 cadrée au centre.
 
+La Macaulay Library ne sert que des photos entières : les vignettes des cartes
+sont donc découpées ici une fois pour toutes, dans vignettes/ (faire_vignettes,
+à chaque génération, pour celles qui manquent ou dont le cadre a changé).
+
     python generer_tout.py cadrer        les nouvelles photos
     python cadrer.py NUMERO ...          regarder de nouveau celles-ci
 """
 
 import io
+import json
 import os
 import sys
 import urllib.request
-from concurrent.futures import ProcessPoolExecutor, as_completed
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor, as_completed
 
 import donnees
 
-URL = 'https://cdn.download.ams.birds.cornell.edu/api/v2/asset/{ml}/1200'
+CDN = 'https://cdn.download.ams.birds.cornell.edu/api/v2/asset/{ml}/{taille}'
 #: un flou plus petit (en pixels) vient de l'accentuation, il n'ajoute rien
 FLOU_MINIMUM = 0.8
 #: combien de photos entre deux écritures dans la base
@@ -98,6 +103,72 @@ def ranger(photos):
 
 
 # ---------------------------------------------------------------------------
+# Les vignettes des cartes
+# ---------------------------------------------------------------------------
+
+#: où elles sont, {ml}.webp, et le cadre de chacune (dans CADRES_FAITS)
+DOSSIER = 'vignettes'
+CADRES_FAITS = os.path.join(DOSSIER, 'cadres.json')
+#: leur taille en pixels : le double de celle d'une carte à l'écran
+TAILLE = (480, 360)
+QUALITE = 74
+
+
+def decouper(ml, cadre):
+    """(ml, None) une fois vignettes/{ml}.webp écrite, ou (ml, l'erreur)"""
+    try:
+        gauche, haut, largeur, hauteur = cadre
+        # la plus petite photo dont le cadre est assez fin
+        part = largeur * min(1.0, rapport(ml))
+        taille = next((t for t in (640, 900, 1200) if t * part >= TAILLE[0]), 1800)
+        image = telecharger(ml, taille)
+        l, h = image.size
+        boite = (gauche * l, haut * h, min(l, (gauche + largeur) * l), min(h, (haut + hauteur) * h))
+        fichier = os.path.join(DOSSIER, f'{ml}.webp')
+        image.resize(TAILLE, 1, box=boite).save(fichier + '.tmp', 'WEBP', quality=QUALITE, method=6)
+        os.replace(fichier + '.tmp', fichier)
+        return ml, None
+    except Exception as erreur:
+        return ml, f'{type(erreur).__name__}: {erreur}'
+
+
+def faire_vignettes(numeros):
+    """les vignettes de ces photos, toutes celles des cartes du site : celles qui
+    manquent ou dont le cadre a changé sont découpées, celles qui ne servent plus
+    sont retirées. Une photo sans vignette est montrée d'après la Macaulay Library
+    (voir vignette() dans gallery-common.js)."""
+    os.makedirs(DOSSIER, exist_ok=True)
+    try:
+        with open(CADRES_FAITS, encoding='utf-8') as f:
+            faits = json.load(f)
+    except FileNotFoundError:
+        faits = {}
+    voulus = {ml: cadre for ml in numeros if (cadre := vignette(ml))}
+    la = {nom[:-5] for nom in os.listdir(DOSSIER) if nom.endswith('.webp')}
+    for ml in la - voulus.keys():
+        os.remove(os.path.join(DOSSIER, f'{ml}.webp'))
+    faits = {ml: faits[ml] for ml in la & voulus.keys() if faits.get(ml) == voulus[ml]}
+    manquent = [ml for ml in voulus if ml not in faits]
+    rates = []
+    if manquent:
+        print(f'   ✂️ {len(manquent)} vignettes à découper')
+        # (deux à la fois : au-delà, la Macaulay Library refuse tout pendant un moment)
+        with ThreadPoolExecutor(2) as pool:
+            for ml, erreur in pool.map(lambda ml: decouper(ml, voulus[ml]), manquent):
+                if erreur:
+                    rates.append((ml, erreur))
+                else:
+                    faits[ml] = voulus[ml]
+    with open(CADRES_FAITS, 'w', encoding='utf-8') as f:
+        f.write('{\n' + ',\n'.join(f'"{ml}": {json.dumps(faits[ml])}' for ml in sorted(faits, key=int)) + '\n}\n')
+    print(f'   ✓ {DOSSIER}/ ({len(faits)} vignettes, {len(la - voulus.keys())} retirées)')
+    for ml, erreur in rates[:10]:
+        print(f'   ⚠️ {ml} : {erreur}')
+    if len(rates) > 10:
+        print(f'   ⚠️ et {len(rates) - 10} autres ; elles seront redemandées la prochaine fois')
+
+
+# ---------------------------------------------------------------------------
 # Regarder les photos
 # ---------------------------------------------------------------------------
 
@@ -111,17 +182,22 @@ def choisir(candidats):
     return max(boites.values(), key=lambda b: b['bird'] ** 2 * b['eye'] * b['size'] ** 0.5, default=None)
 
 
+def telecharger(ml, taille):
+    """la photo, son grand côté réduit à cette taille"""
+    from PIL import Image
+    demande = urllib.request.Request(CDN.format(ml=ml, taille=taille), headers={'User-Agent': 'Mozilla/5.0'})
+    with urllib.request.urlopen(demande, timeout=60) as reponse:
+        return Image.open(io.BytesIO(reponse.read())).convert('RGB')
+
+
 def regarder(ml):
     """(ml, ce que la base garde de cette photo), ou (ml, l'erreur)"""
     try:
         import cv2
         import numpy as np
-        from PIL import Image
         from patchnames import eyes
         cv2.setNumThreads(1)
-        demande = urllib.request.Request(URL.format(ml=ml), headers={'User-Agent': 'Mozilla/5.0'})
-        with urllib.request.urlopen(demande, timeout=60) as reponse:
-            image = Image.open(io.BytesIO(reponse.read())).convert('RGB')
+        image = telecharger(ml, 1200)
         largeur, hauteur = image.size
         vu = {'rapport': largeur / hauteur, 'boite': None}
         oiseau = choisir(eyes.candidates(image, pieces=False))

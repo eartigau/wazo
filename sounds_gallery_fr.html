@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <title>Sons</title>
-    <link rel="stylesheet" href="gallery.css?v=3">
+    <link rel="stylesheet" href="gallery.css?v=4">
     <style>
         .sound-species {
             display: flex;
@@ -5759,10 +5759,11 @@
     </footer>
 
     <!-- SCRIPTS -->
-    <script src="gallery-common.js?v=3"></script>
+    <script src="gallery-common.js?v=4"></script>
     <script>
         document.querySelectorAll('.card-image-wrapper[data-ml]').forEach(boite => {
-            boite.innerHTML = vignette(boite.dataset.ml, JSON.parse(boite.dataset.cadre), 150, '');
+            const cadre = JSON.parse(boite.dataset.cadre);
+            boite.innerHTML = (cadre ? vignetteFaite : vignette)(boite.dataset.ml, cadre, 150, '');
         });
         document.querySelectorAll('.sound-player').forEach(initSoundPlayer);
     </script>

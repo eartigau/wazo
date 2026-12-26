@@ -68,6 +68,11 @@ entier, l'œil visible ; à peu près égales, la plus récente.
 regarde de nouveau une photo. Sans patchnames, les vignettes sont cadrées au
 centre.
 
+La Macaulay Library ne sert que des photos entières. Pour que les grilles restent
+légères (environ 16 Ko par carte), chaque génération découpe dans `vignettes/`
+celles qui manquent ou dont le cadre a changé, et retire celles qui ne servent
+plus. Une carte sans vignette montre la photo entière, cadrée par la page.
+
 ### Adresses et clavier de la page par photo
 
 `species_list_feed_fr.html?photo=<numéro ML>` ouvre une photo ; l'adresse suit la
@@ -80,7 +85,7 @@ adresses (`?s=<rang>`) marchent encore.
 | ↑ ↓ | espèce précédente, suivante |
 | espace, maj + espace | avancer, reculer |
 | i | la fiche de l'espèce |
-| Échap | fermer la fiche, sinon revenir à la galerie |
+| Échap | fermer la fiche, sinon revenir à la galerie, comme on l'avait laissée |
 
 ### Curation des photos
 
@@ -148,6 +153,7 @@ voyages:
 - `gallery_*_fr.html` / `gallery_*_en.html` - Galeries par famille
 - `*_feed_fr.html` / `*_feed_en.html` - Page par photo de chaque galerie, données dans `*_feed_data.json`
 - `especes.json` - Fiches d'espèce
+- `vignettes/` - Vignette de chaque carte, et leurs cadres (`cadres.json`)
 - `lifelist_fr.html` / `lifelist_en.html` - Toutes les observations sur une carte (non liée dans le menu)
 - `admin_photos.html` - Page admin (non liée dans le menu)
 

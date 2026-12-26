@@ -18,7 +18,7 @@
     <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.4.1/dist/MarkerCluster.css">
     <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.4.1/dist/MarkerCluster.Default.css">
     
-    <link rel="stylesheet" href="gallery.css?v=3">
+    <link rel="stylesheet" href="gallery.css?v=4">
     <style>
         /* Cluster personnalisé avec icône caméra */
         .cluster-icon {
@@ -194,7 +194,7 @@
 
     <!-- FOOTER -->
     <footer>
-        <p>Data <a href="https://ebird.org" target="_blank">eBird</a> / <a href="https://macaulaylibrary.org" target="_blank">Macaulay Library</a> · Updated: December 26<sup>th</sup>, 2026 (14h25)</p>
+        <p>Data <a href="https://ebird.org" target="_blank">eBird</a> / <a href="https://macaulaylibrary.org" target="_blank">Macaulay Library</a> · Updated: December 26<sup>th</sup>, 2026 (14h52)</p>
         <p>© Étienne Artigau · <a href="https://eartigau.github.io/index_en.html">eartigau.github.io</a></p>
     </footer>
 
@@ -207,7 +207,7 @@
     <script src="https://unpkg.com/leaflet.markercluster@1.4.1/dist/leaflet.markercluster.js"></script>
     <script src="carto-key.js"></script>
     
-    <script src="gallery-common.js?v=3"></script>
+    <script src="gallery-common.js?v=4"></script>
     <script>
         const currentLang = 'en';
         const especes = [{"autre": "Tal\u00e8ve takah\u00e9", "c": [0.6274, 0.4888, 0.3, 0.3422], "lieux": {"Kapiti Island": {"c": [0.6274, 0.4888, 0.3, 0.3422], "ml": "155111851", "n": 1}}, "ml": "155111851", "n": 1, "nom": "South Island Takahe", "sci": "Porphyrio hochstetteri"}, {"autre": "Nestor k\u00e9a", "c": [0.5777, 0.2027, 0.3916, 0.4406], "lieux": {"Rainbow Ski Field, St Arnaud": {"c": [0.5777, 0.2027, 0.3916, 0.4406], "ml": "42637401", "n": 1}}, "ml": "42637401", "n": 1, "nom": "Kea", "sci": "Nestor notabilis"}, {"autre": "Nestor superbe", "c": [0.196, 0.0503, 0.4577, 0.5294], "lieux": {"Kapiti Island": {"c": [0.196, 0.0503, 0.4577, 0.5294], "ml": "155111871", "n": 1}}, "ml": "155111871", "n": 1, "nom": "New Zealand Kaka", "sci": "Nestor meridionalis"}, {"autre": "Cr\u00e9adion de Lesson", "c": [0.0556, 0.0, 0.8889, 1.0], "lieux": {"Kapiti Island": {"c": [0.0556, 0.0, 0.8889, 1.0], "ml": "34749101", "n": 1}}, "ml": "34749101", "n": 1, "nom": "North Island Saddleback", "sci": "Philesturnus rufusater"}];
@@ -228,7 +228,7 @@
 
         // Les espèces vues en ce lieu, avec leur photo et leur compte de photos là
         function especesDuLieu(lieu) {
-            return especes.filter(sp => sp.lieux[lieu]).map(sp => ({ ...sp, ...sp.lieux[lieu] }));
+            return especes.filter(sp => sp.lieux[lieu]).map(sp => ({ ...sp, ...sp.lieux[lieu], entiere: sp.lieux[lieu].ml !== sp.ml }));
         }
 
         function countPhotosByLocation(lieu) {
