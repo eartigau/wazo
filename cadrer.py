@@ -49,9 +49,13 @@ A_PEU_PRES = 0.95
 # Pour les pages
 # ---------------------------------------------------------------------------
 
-def vignette(ml):
+def vignette(ml, a_la_main=True):
     """la partie de la photo que montre sa vignette : [gauche, haut, largeur,
-    hauteur], en fractions de la photo ; None si la photo n'a pas été regardée"""
+    hauteur], en fractions de la photo ; None si la photo n'a pas été regardée.
+    Un cadre réglé dans la page admin passe avant celui d'ici."""
+    regle = donnees.vignettes().get(ml) if a_la_main else None
+    if regle and regle['cadre']:
+        return list(regle['cadre'])
     vu = donnees.cadres().get(ml)
     if not vu:
         return None
@@ -92,11 +96,16 @@ def valeur(ml):
 
 
 def ranger(photos):
-    """ces photos d'une espèce, celle qui la représente en tête : la favorite la
-    plus récente, sinon celle qui montre le mieux l'oiseau (la plus récente de
+    """ces photos d'une espèce, celle qui la représente en tête : la photo choisie
+    dans la page admin, sinon la favorite la plus récente, sinon celle qui montre le mieux l'oiseau (la plus récente de
     celles qui le montrent à peu près aussi bien) ; les autres gardent leur ordre"""
     if len(photos) < 2:
         return list(photos)
+    choisies = {ml: r['couverture'] for ml, r in donnees.vignettes().items() if r['couverture']}
+    choisie = max((p for p in photos if p['ml_catalog_number'] in choisies),
+                  key=lambda p: choisies[p['ml_catalog_number']], default=None)
+    if choisie:
+        return [choisie] + [p for p in photos if p is not choisie]
     bonnes = [p for p in photos if p.get('curation_status') == 'best']
     if not bonnes:
         valeurs = [valeur(p['ml_catalog_number']) for p in photos]

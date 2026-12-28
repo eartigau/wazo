@@ -89,21 +89,27 @@ adresses (`?s=<rang>`) marchent encore.
 | i | la fiche de l'espèce |
 | Échap | fermer la fiche, sinon revenir à la galerie, comme on l'avait laissée |
 
-### Curation des photos
+### Choisir les photos et leurs cadres
 
-La page `admin_photos.html` permet de gérer vos photos :
+```bash
+wazo_photos        # (fonction du terminal ; sinon : python serve_admin_photos.py)
+```
 
-1. Générez les galeries une première fois
-2. Ouvrez `admin_photos.html` dans un navigateur
-3. Pour chaque photo, choisissez :
-   - ⭐ **Meilleur** : Photo mise en avant (frontispice des voyages/familles, affichée dans la galerie "Meilleures photos")
-   - ✓ **Inclus** : Photo normale (défaut)
-   - ✗ **Rejeté** : Photo exclue des galeries
-4. Cliquez sur "Télécharger photo_curation.csv"
-5. Régénérez les galeries : `python generer_tout.py` prend le fichier dans
-   `~/Downloads` et le garde dans la base
+La page montre la vignette de chaque espèce, telle qu'elle est sur le site. Un clic
+ouvre toutes les photos de l'espèce ; pour celle qu'on choisit :
 
-**Note** : Les photos "best" apparaissent automatiquement dans la galerie "Meilleures photos" (triées par ordre taxonomique) et servent de frontispice pour les voyages et les familles.
+- **En faire la photo de l'espèce** : celle de son onglet, partout où elle est montrée.
+  Sinon c'est la favorite la plus récente, ou la plus nette (voir `cadrer.py`) ;
+- **le cadre** : le glisser, ou l'agrandir par un coin ou à la molette ;
+- **★ favorite** (galerie « Meilleures photos », couverture des voyages et des pays),
+  **✓ acceptée**, **✗ rejetée** (retirée du site).
+
+L'onglet « Photos » donne les mêmes choix photo par photo, et les nouvelles. L'ordre
+« Cadres les moins sûrs d'abord » montre en tête les vignettes à vérifier.
+
+Chaque geste est gardé tout de suite dans la base ebird-db. **Publier** refait les
+vignettes et les pages (une dizaine de secondes) et pousse le site sur GitHub ;
+terminer avec Entrée dans le terminal publie ce qui ne l'est pas encore.
 
 ### Mises à jour
 
@@ -157,7 +163,6 @@ voyages:
 - `especes.json` - Fiches d'espèce
 - `vignettes/` - Vignette de chaque photo, et leurs cadres (`cadres.json`)
 - `lifelist_fr.html` / `lifelist_en.html` - Une carte par espèce, où elle a été vue et photographiée (non liée dans le menu ; données dans `lifelist_data.json`)
-- `admin_photos.html` - Page admin (non liée dans le menu)
 
 ## Structure des fichiers
 
@@ -177,7 +182,7 @@ voyages:
 ├── species_list_template.html
 ├── voyages_index_template.html
 ├── familles_index_template.html
-├── admin_template.html      # Template page admin
+├── serve_admin_photos.py    # Page admin et son serveur local (admin_photos.html, .css, .js)
 ├── lifelist_template.html
 └── traductions_lieux.csv    # Traductions pays/régions
 ```

@@ -58,6 +58,30 @@ def cadres():
         return {}
 
 
+@functools.lru_cache(maxsize=None)
+def vignettes():
+    """ce qui est réglé à la main dans la page admin : la photo qui représente une
+    espèce et le cadre d'une vignette ; vide sans la base ebird-db"""
+    try:
+        return base().vignettes()
+    except SystemExit:
+        return {}
+
+
+def photos():
+    """toutes les photos des listes, rejetées comprises, dans l'ordre de l'export"""
+    db = base().connecter()
+    try:
+        return [dict(r) for r in db.execute(
+            'SELECT m.ml, o.nom, o.latin, COALESCE(t.ordre, o.ordre) AS ordre, l.jour, p.nom AS lieu, c.statut, t.nom_en, t.famille '
+            'FROM obs_medias m JOIN medias d USING (ml) JOIN observations o USING (rang) '
+            'JOIN listes l ON l.sid = o.sid JOIN lieux p USING (lieu) LEFT JOIN curation c USING (ml) '
+            "LEFT JOIN v_taxonomie t ON t.code = o.espece WHERE d.type = 'image' "
+            'ORDER BY m.rang, m.position')]
+    finally:
+        db.close()
+
+
 def codes():
     """le code eBird de chaque espèce des listes, {nom latin: code}"""
     db = base().connecter()

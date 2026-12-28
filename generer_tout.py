@@ -37,12 +37,8 @@ from generate_gallery import (
     EBirdGalleryGenerator,
     verifier_tous_les_medias,
     generer_description_groupe_fr,
-    mettre_au_pluriel,
     formater_plage_dates,
-    formater_date,
-    charger_cache,
-    normaliser_nom_commun,
-    normaliser_nom_scientifique
+    formater_date
 )
 import generate_lifelist
 
@@ -1153,12 +1149,6 @@ def generer_toutes_galeries():
         total_galeries += 1
 
     # ========================================
-    # PAGE ADMIN (numéros ML)
-    # ========================================
-    print(f"\n🔧 Page admin...")
-    generer_page_admin(config)
-    
-    # ========================================
     # RÉSUMÉ
     # ========================================
     print("\n" + "=" * 60)
@@ -1168,7 +1158,7 @@ def generer_toutes_galeries():
 
 
 # ============================================================================
-# PAGE ADMIN
+# CURATION, LIFELIST
 # ============================================================================
 
 def charger_curation(fichier_curation: str) -> dict:
@@ -1222,89 +1212,6 @@ def envoyer_donnees(config):
         donnees.base().envoyer('Curation et médias du site')
 
 
-def generer_page_admin(config):
-    """Génère la page admin avec toutes les photos et numéros ML"""
-    fichiers = config.get('fichiers', {})
-    CSV_FILE = fichiers.get('donnees_ebird', donnees.BASE)
-    CACHE_FILE = fichiers.get('cache_medias', donnees.BASE)
-    TAXONOMY_FILE = fichiers.get('taxonomie', donnees.BASE)
-    CURATION_FILE = fichiers.get('curation', donnees.BASE)
-    
-    # Charger le cache des médias
-    media_cache = charger_cache(CACHE_FILE)
-    
-    # Charger la curation existante
-    curation = charger_curation(CURATION_FILE)
-    if curation:
-        print(f"   📋 Curation chargée: {len(curation)} photos")
-    
-    # Charger la taxonomie pour les noms
-    taxonomy = {}
-    if donnees.existe(TAXONOMY_FILE):
-        for row in donnees.lignes_taxonomie(TAXONOMY_FILE):
-            sci_name = normaliser_nom_scientifique(row.get('SCI_NAME', ''))
-            taxonomy[sci_name] = {
-                'common_name_en': normaliser_nom_commun(row.get('PRIMARY_COM_NAME', '')),
-                'taxon_order': int(row.get('TAXON_ORDER', 999999))
-            }
-
-    # Lire toutes les observations avec photos
-    all_photos = []
-    for row in donnees.lignes(CSV_FILE, avec_medias=True):
-        ml_string = row.get('ML Catalog Numbers') or ''
-        ml_string = ml_string.strip()
-        if not ml_string:
-            continue
-
-        # Nettoyer les noms dès la lecture : enlever tout segment entre parenthèses
-        # (nom commun) ou crochets (nom scientifique), ex. "Cormoran impérial
-        # (groupe atriceps)" -> "Cormoran impérial"
-        scientific_name = normaliser_nom_scientifique(row.get('Scientific Name', ''))
-        common_name_fr = normaliser_nom_commun(row.get('Common Name', ''))
-        common_name_en = taxonomy.get(scientific_name, {}).get('common_name_en', common_name_fr)
-        date_raw = row.get('Date', '')
-        
-        for ml in ml_string.replace(',', ' ').split():
-            ml = ml.strip()
-            if ml:
-                # Ne garder que les images
-                media_status = media_cache.get(ml, {}).get('status', 'unknown')
-                if media_status != 'image':
-                    continue
-                
-                # Déterminer le statut de curation
-                status = curation.get(ml, 'include')
-                
-                all_photos.append({
-                    'ml_catalog_number': ml,
-                    'scientific_name': scientific_name,
-                    'common_name_fr': common_name_fr,
-                    'common_name_en': common_name_en,
-                    'date_raw': date_raw,
-                    'status': status
-                })
-
-    # Trier par date décroissante
-    all_photos.sort(key=lambda x: x.get('date_raw', ''), reverse=True)
-    
-    # Générer la page
-    env = Environment(loader=FileSystemLoader('.'))
-    template = env.get_template('admin_template.html')
-    
-    html = template.render(photos=all_photos)
-    
-    with open('admin_photos.html', 'w', encoding='utf-8') as f:
-        f.write(html)
-    
-    # Stats
-    photo_best = sum(1 for p in all_photos if p['status'] == 'best')
-    photo_include = sum(1 for p in all_photos if p['status'] == 'include')
-    photo_reject = sum(1 for p in all_photos if p['status'] == 'reject')
-    
-    print(f"   ✓ admin_photos.html")
-    print(f"     📷 {len(all_photos)} photos: ⭐{photo_best} best, ✓{photo_include} inclus, ✗{photo_reject} rejetés")
-
-
 # ============================================================================
 # VÉRIFICATION DES MÉDIAS
 # ============================================================================
@@ -1354,24 +1261,11 @@ médias, curation) :
 
 Options:
   python generer_tout.py           - Génère toutes les galeries
-  python generer_tout.py admin     - Génère uniquement la page admin (rapide)
+  python generer_tout.py admin     - Choisir les photos et leurs cadres (comme wazo_photos)
   python generer_tout.py lifelist  - Génère uniquement la lifelist
   python generer_tout.py verifier  - Vérifie les médias en ligne
   python generer_tout.py cadrer    - Cherche l'oiseau dans les nouvelles photos
 """)
-
-
-def generer_admin_seulement():
-    """Génère uniquement la page admin pour la curation des photos"""
-    print("=" * 60)
-    print("🔧 GÉNÉRATION PAGE ADMIN UNIQUEMENT")
-    print("=" * 60)
-    
-    config = charger_config()
-    generer_page_admin(config)
-    
-    print("\n✅ Page admin générée: admin.html")
-    print("   Ouvrez ce fichier dans votre navigateur pour gérer vos photos.")
 
 
 if __name__ == '__main__':
@@ -1384,7 +1278,8 @@ if __name__ == '__main__':
             cadrer.cadrer()
             envoyer_donnees(charger_config())
         elif commande == 'admin':
-            generer_admin_seulement()
+            import serve_admin_photos
+            serve_admin_photos.servir()
         elif commande == 'lifelist':
             generer_lifelist(charger_config())
         elif commande == 'help' or commande == '--help' or commande == '-h':

@@ -93,13 +93,24 @@ button { cursor: pointer; }
     align-items: flex-end;
     justify-content: space-between;
     gap: 28px;
-    padding: 80px 26px calc(18px + var(--marge-bas));
-    background: linear-gradient(transparent, rgba(0, 0, 0, .35) 45%, rgba(0, 0, 0, .8));
+    padding: 0 26px calc(18px + var(--marge-bas));
+    isolation: isolate;
+    text-shadow: 0 0 5px rgba(0, 0, 0, .75), 0 1px 2px rgba(0, 0, 0, .6);
     pointer-events: none;
 }
 
 .legende a, .legende button { pointer-events: auto; }
-.legende .textes { min-width: 0; }
+/* (une ombre qui épouse le texte, le reste de la photo reste intact) */
+.legende .textes { position: relative; min-width: 0; }
+.legende .textes::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: -5px -16px;
+    border-radius: 20px;
+    background: rgba(0, 0, 0, .5);
+    filter: blur(12px);
+}
 .legende .nom { font-size: 24px; font-weight: 700; line-height: 1.25; }
 .legende .latin { margin-left: 8px; font-size: 15px; font-style: italic; opacity: .82; }
 .legende .lieu { margin-top: 3px; opacity: .92; }
@@ -115,8 +126,11 @@ button { cursor: pointer; }
 }
 .legende .chant:hover { background: rgba(255, 255, 255, .32); }
 
-/* les autres photos de l'espèce */
+/* les autres photos de l'espèce, dans leur halo */
 .bande {
+    border-radius: 6px;
+    background: rgba(0, 0, 0, .4);
+    box-shadow: 0 0 14px 7px rgba(0, 0, 0, .4);
     display: flex;
     flex: 0 1 auto;
     gap: 6px;
@@ -358,14 +372,15 @@ body.avec-fiche #ecran { right: var(--fiche); }
         bottom: auto;
         display: block;
         padding: 12px 16px 0;
-        background: none;
+        text-shadow: none;
         transition: top .2s ease;
     }
+    .legende .textes::before { content: none; }         /* (sur le noir, hors de la photo) */
     .legende .nom { font-size: 20px; }
     .legende .latin { display: block; margin: 0; font-size: 14px; }
     .legende .lieu { margin-top: 4px; }
 
-    .bande { max-width: none; margin: 9px -16px 0; padding: 3px 16px; }
+    .bande { max-width: none; margin: 9px -16px 0; padding: 3px 16px; background: none; box-shadow: none; }
     .mini .card-image-wrapper { width: 54px; }
 
     #fiche {
@@ -384,7 +399,7 @@ body.avec-fiche #ecran { right: var(--fiche); }
 /* téléphone couché, fenêtre basse */
 @media (max-height: 520px) and (orientation: landscape) {
     :root { --fiche: 300px; }
-    .legende { padding: 50px 18px calc(10px + var(--marge-bas)); }
+    .legende { padding: 0 18px calc(10px + var(--marge-bas)); }
     .legende .nom { font-size: 18px; }
     .legende .latin { font-size: 13px; }
     .mini .card-image-wrapper { width: 50px; }
