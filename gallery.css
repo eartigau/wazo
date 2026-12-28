@@ -921,6 +921,11 @@ a.family-link:hover {
     color: #4a574a;
 }
 
+.family-detail::before {
+    content: '· ';
+    font-weight: 800;
+}
+
 .family-count {
     flex: none;
     font-size: 12px;
