@@ -876,16 +876,29 @@ a.dropdown-toggle.dropdown-link:hover {
     }
 }
 
+/* Une barre à bouts ronds, large comme la famille, en marque le début : on voit où finit
+   l'une et où commence l'autre quand elles sont côte à côte */
 .family-title {
+    position: relative;
     display: flex;
     align-items: baseline;
     gap: 8px;
+    padding-top: 11px;
     margin-bottom: 6px;
     font-size: 14px;
     font-weight: 700;
     line-height: 1.4;
     color: var(--forest-green-dark);
     white-space: nowrap;
+}
+
+.family-title::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 5px;
+    border-radius: 3px;
+    background: var(--sage);
 }
 
 .family-link {
